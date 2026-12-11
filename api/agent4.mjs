@@ -25,7 +25,7 @@ async function rpc(fn, body) {
   });
   const data = await r.json().catch(() => null);
   if (!r.ok) {
-    const e = new Error(data?.message || `supabase ${r.status}`);
+    const e = new Error(`${r.status} ${data?.code || ""} ${data?.message || (data ? "" : "not JSON")}`.trim());
     // The function isn't there yet (setup.sql not run), or the Supabase project is paused (5xx, HTML instead of JSON).
     e.notReady = r.status === 404 || r.status >= 500 || !data || data?.code === "PGRST202" || data?.code === "42883" || data?.code === "42P01";
     throw e;
@@ -50,7 +50,7 @@ export default async function handler(req, res) {
       return send(res, 200, { open: true, items: Array.isArray(items) ? items : [] });
     } catch (e) {
       console.error("agent4 gallery failed", e.message);
-      return send(res, 200, { open: false, items: [] });
+      return send(res, 200, { open: false, items: [], detail: String(e.message).slice(0, 160) });
     }
   }
   if (req.method !== "POST") return send(res, 405, { error: "Use POST." });
