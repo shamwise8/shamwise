@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Gas for your deploy · team1 Thailand</title>
+<meta name="robots" content="noindex,nofollow" />
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="icon" href="/favicon.svg" />
+<style>
+  :root { --bg:#0a0a0a; --panel:#131313; --line:#2a2a2a; --ink:#f5f5f5; --muted:#a8a8a8; --dim:#8a8a8a; --red:#E84142; --ok:#3ecf8e; --bad:#ff6b6b; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 32px 18px 48px; }
+  .kicker { color: var(--red); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 6px 0 8px; }
+  p { color: var(--muted); font-size: 15px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 18px; }
+  label { display: block; font-size: 13px; color: var(--dim); margin: 14px 0 6px; }
+  label:first-child { margin-top: 0; }
+  input { width: 100%; background: var(--bg); border: 1px solid var(--line); color: var(--ink); font: inherit; border-radius: 10px; padding: 12px; }
+  input.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
+  button { margin-top: 16px; width: 100%; min-height: 50px; border: 0; border-radius: 10px; background: var(--red); color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  input:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .msg { margin-top: 14px; font-size: 15px; min-height: 1.5em; }
+  .msg.ok { color: var(--ok); } .msg.bad { color: var(--bad); }
+  .msg a { color: var(--ink); }
+  ol { color: var(--muted); font-size: 15px; padding-left: 20px; margin-top: 8px; }
+  li + li { margin-top: 6px; }
+  .status { font-size: 13px; color: var(--dim); margin-top: 14px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">team1 Thailand · Build day</div>
+  <h1>Gas for your deploy</h1>
+  <p>Get a little AVAX to deploy your app on Avalanche. One claim per wallet.</p>
+
+  <div class="card">
+    <ol>
+      <li>Open <b>MetaMask</b> or <b>Rabby</b> in Chrome and copy your address. It starts with 0x.</li>
+      <li>Use the wallet you will deploy with. Agent4 can't sign with Tangem.</li>
+      <li>Type the code shown on the screen in the room.</li>
+    </ol>
+  </div>
+
+  <form class="card" id="f" autocomplete="off">
+    <label for="addr">Your wallet address</label>
+    <input id="addr" class="mono" placeholder="0x…" spellcheck="false" autocapitalize="off" required />
+    <label for="code">Code from the screen</label>
+    <input id="code" spellcheck="false" autocapitalize="characters" required />
+    <button id="go" type="submit">Claim gas</button>
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+  </form>
+  <div id="status" class="status"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const say = (html, cls = "") => { $("msg").className = "msg " + cls; $("msg").innerHTML = html; };
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+async function status() {
+  try {
+    const s = await fetch("/api/gas").then((r) => r.json());
+    if (!s.open) { $("status").textContent = s.reason || "The faucet is closed right now."; return; }
+    $("status").textContent = `${s.amount} AVAX per wallet` + (s.claimsLeft != null ? ` · about ${s.claimsLeft} claims left` : "");
+  } catch { $("status").textContent = ""; }
+}
+
+$("f").onsubmit = async (e) => {
+  e.preventDefault();
+  $("go").disabled = true;
+  say("Sending…");
+  try {
+    const r = await fetch("/api/gas", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ address: $("addr").value.trim(), code: $("code").value }) });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.ok) {
+      const done = d.status === "confirmed" ? "Sent" : "On its way";
+      say(`${done}: ${esc(d.amount)} AVAX. It shows in your wallet within a minute. <a href="${esc(d.link)}" target="_blank" rel="noopener">See it on Snowtrace</a>`, "ok");
+      status();
+    } else {
+      say(esc(d.error || "Something went wrong. Try again."), "bad");
+      $("go").disabled = false;
+    }
+  } catch {
+    say("No connection. Try again.", "bad");
+    $("go").disabled = false;
+  }
+};
+status();
+</script>
+</body>
+</html>
