@@ -29,6 +29,7 @@
   ol { color: var(--muted); font-size: 15px; padding-left: 20px; margin-top: 8px; }
   li + li { margin-top: 6px; }
   .status { font-size: 13px; color: var(--dim); margin-top: 14px; }
+  .status .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; user-select: all; }
 </style>
 </head>
 <body>
@@ -63,8 +64,9 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 async function status() {
   try {
     const s = await fetch("/api/gas").then((r) => r.json());
-    if (!s.open) { $("status").textContent = s.reason || "The faucet is closed right now."; return; }
-    $("status").textContent = `${s.amount} AVAX per wallet` + (s.claimsLeft != null ? ` · about ${s.claimsLeft} claims left` : "");
+    const line = !s.open ? (s.reason || "The faucet is closed right now.")
+      : `${s.amount} AVAX per wallet` + (s.claimsLeft != null ? ` · about ${s.claimsLeft} claims left` : "");
+    $("status").innerHTML = esc(line) + (s.faucet ? `<br>Faucet wallet: <span class="mono">${esc(s.faucet)}</span>` : "");
   } catch { $("status").textContent = ""; }
 }
 

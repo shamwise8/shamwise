@@ -9,8 +9,11 @@
 //   - the faucet's balance is the total cap: when it runs out, claims stop
 //
 // Env (Vercel project settings):
-//   GAS_FAUCET_KEY    required. Private key of a NEW wallet used only for this faucet. Sam pastes it himself.
-//   GAS_CLAIM_CODE    required. The code announced in the room. Change it to close or reopen claims.
+//   GAS_FAUCET_KEY    optional. Private key of the faucet wallet. Without it, the key is derived from X_CLIENT_SECRET
+//                     (already in Vercel), so the faucet works with no setup: fund the address the page shows.
+//                     Sam chose this for convenience; the budget is under 1 AVAX. Rotating X_CLIENT_SECRET moves the faucet
+//                     to a new address, so empty it first.
+//   GAS_CLAIM_CODE    optional, default TEAM1. The code announced in the room. Change it to close or reopen claims.
 //   GAS_AMOUNT        optional, AVAX per claim, default 0.02
 //   GAS_OPEN          optional, set to 0 to close the faucet without removing the key
 //   GAS_RPC_URL       optional, default https://api.avax.network/ext/bc/C/rpc
@@ -18,6 +21,7 @@
 import { createPublicClient, createWalletClient, http, isAddress, getAddress, parseEther, formatEther } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { avalanche } from "viem/chains";
+import { createHash } from "node:crypto";
 
 const env = (k, d = "") => (process.env[k] ?? d).trim();
 const RPC = () => env("GAS_RPC_URL", "https://api.avax.network/ext/bc/C/rpc");
@@ -31,6 +35,7 @@ const norm = (s) => String(s ?? "").toLowerCase().replace(/\s+/g, "");
 
 function account() {
   let k = env("GAS_FAUCET_KEY");
+  if (!k && env("X_CLIENT_SECRET")) k = createHash("sha256").update("shamwise-gas-faucet:" + env("X_CLIENT_SECRET")).digest("hex");
   if (!k) return null;
   if (!k.startsWith("0x")) k = "0x" + k;
   try { return privateKeyToAccount(k); } catch { return null; }
@@ -55,14 +60,16 @@ const send = (res, code, body) => { res.statusCode = code; res.setHeader("Conten
 export default async function handler(req, res) {
   const acct = account();
   const amount = AMOUNT();
-  const open = !!acct && !!env("GAS_CLAIM_CODE") && env("GAS_OPEN", "1") !== "0";
+  const CODE = env("GAS_CLAIM_CODE", "TEAM1") || "TEAM1";
+  const open = !!acct && env("GAS_OPEN", "1") !== "0";
 
   if (req.method === "GET") {
     if (!acct) return send(res, 200, { open: false, reason: "The faucet is not set up yet." });
     try {
       const bal = await reader().getBalance({ address: acct.address });
       const left = bal > FEE_RESERVE ? Number((bal - FEE_RESERVE) / amount) : 0;
-      return send(res, 200, { open: open && left > 0, amount: formatEther(amount), claimsLeft: left, faucet: acct.address });
+      const reason = !open ? "The faucet is closed right now." : left > 0 ? undefined : "The faucet is empty. Ask a mentor.";
+      return send(res, 200, { open: open && left > 0, reason, amount: formatEther(amount), claimsLeft: left, balance: formatEther(bal), faucet: acct.address });
     } catch { return send(res, 200, { open, amount: formatEther(amount), claimsLeft: null, faucet: acct.address }); }
   }
   if (req.method !== "POST") return send(res, 405, { error: "Use POST." });
@@ -71,7 +78,7 @@ export default async function handler(req, res) {
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
   const code = norm(body?.code), raw = String(body?.address ?? "").trim();
-  if (!code || code !== norm(env("GAS_CLAIM_CODE"))) return send(res, 403, { error: "That code is not right. Check the screen." });
+  if (!code || code !== norm(CODE)) return send(res, 403, { error: "That code is not right. Check the screen." });
   if (!isAddress(raw, { strict: false })) return send(res, 400, { error: "That is not a wallet address. It starts with 0x and has 42 characters." });
   const to = getAddress(raw.toLowerCase());
   if (to === acct.address) return send(res, 400, { error: "That is the faucet's own address." });
