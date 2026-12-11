@@ -81,6 +81,21 @@
   .quick a.main { background: var(--red); border-color: var(--red); color: #fff; }
   .quick span { display: block; font-weight: 400; font-size: 12px; color: var(--dim); }
   .quick a.main span { color: #ffd9d9; }
+  .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 12px; }
+  form label { display: block; font-size: 14px; color: var(--muted); margin-top: 12px; }
+  form label small { color: var(--dim); font-size: 12px; }
+  form input, form select { display: block; width: 100%; margin-top: 5px; background: var(--bg); border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 15px; border-radius: 10px; padding: 11px 12px; }
+  form input.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
+  form input:focus-visible, form select:focus-visible, .submit:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .submit { margin-top: 18px; width: 100%; min-height: 50px; border: 0; border-radius: 10px; background: var(--red); color: #fff; font: inherit; font-weight: 650; cursor: pointer; }
+  .submit:disabled { opacity: .5; cursor: not-allowed; }
+  .msg { margin-top: 12px; min-height: 1.5em; font-size: 15px; }
+  .msg.ok { color: var(--ok); } .msg.bad { color: #ff8a8a; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin-top: 10px; }
+  .proj { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .proj .team { font-size: 13px; color: var(--dim); }
+  .proj .pp { color: var(--muted); font-size: 14px; flex: 1; }
+  .proj .lk { display: flex; gap: 12px; flex-wrap: wrap; font-size: 14px; }
   footer { padding: 48px 0 56px; color: var(--dim); font-size: 13px; }
   .totop { color: var(--dim); font-size: 13px; }
 </style>
@@ -93,6 +108,7 @@
   <a href="#steps">Steps</a>
   <a href="#ideas">50 ideas</a>
   <a href="#polish">Make it yours</a>
+  <a href="#submit">Submit</a>
   <a href="#faq">FAQ</a>
   <a href="#links">Links</a>
 </div></nav>
@@ -106,6 +122,7 @@
       <a class="main" href="https://web3.agent4.xyz" target="_blank" rel="noopener">Open Agent4<span>web3.agent4.xyz</span></a>
       <a href="/gas">Get gas<span>0.02 AVAX per wallet</span></a>
       <a href="#ideas">50 ideas<span>copy a prompt</span></a>
+      <a href="#submit">Submit<span>your deployed project</span></a>
       <a href="#faq">FAQ<span>stuck? look here</span></a>
     </div>
     <div class="card">
@@ -171,6 +188,7 @@
       <li><b>Get gas.</b> Go to <a href="/gas"><b>shamwise.com/gas</b></a>, paste your Core address (starts with <code>0x</code>) and the code shown in the room. You get 0.02 AVAX. One claim per wallet.</li>
       <li><b>Deploy.</b> Menu at the top → <b>Deploy</b> → <b>Connect wallet</b> → pick <b>Core</b> → <b>Sign</b>. Whoever signs owns the contract.</li>
       <li><b>Share it.</b> Menu → <b>Publish</b> → <b>Publish</b>. You get a public link under a4w3.app.</li>
+      <li><b>Submit your project</b> in the <a href="#submit">form below</a>, so it shows up in the gallery.</li>
     </ol>
   </section>
 
@@ -220,6 +238,28 @@ My idea: </div>
         <li>Use the pencil and comment buttons in Preview to point at the exact spot you want changed.</li>
       </ul>
     </div>
+  </section>
+
+  <section id="submit">
+    <h2>Submit your project</h2>
+    <p>Deployed? Send it in. One submission per team. Your wallet address stays private: only the organisers see it.</p>
+    <form class="card" id="subForm" novalidate>
+      <div class="fgrid">
+        <label>Workshop<select name="event" required><option value="">Pick one</option><option value="KU">KU First Block</option><option value="CMU">CMU / 4seas, Chiang Mai</option><option value="Other">Other</option></select></label>
+        <label>Team name<input name="team" maxlength="80" required autocomplete="off" /></label>
+        <label>Project name<input name="project" maxlength="80" required autocomplete="off" /></label>
+        <label>Members <small>(first names or handles)</small><input name="members" maxlength="300" autocomplete="off" /></label>
+      </div>
+      <label>One-line pitch <small>(what it does and who it's for)</small><input name="pitch" maxlength="280" autocomplete="off" /></label>
+      <label>Live link <small>(from Publish, optional)</small><input name="link" class="mono" placeholder="https://….a4w3.app" maxlength="300" autocomplete="off" inputmode="url" /></label>
+      <label>Contract address <small>(in Agent4's Deploy panel after you sign)</small><input name="contract" class="mono" placeholder="0x…" maxlength="60" required autocomplete="off" spellcheck="false" /></label>
+      <label>Wallet that deployed it <small>(your Core address, kept private)</small><input name="wallet" class="mono" placeholder="0x…" maxlength="60" required autocomplete="off" spellcheck="false" /></label>
+      <button class="submit" type="submit">Submit project</button>
+      <div class="msg" id="subMsg" role="status" aria-live="polite"></div>
+    </form>
+    <h3 style="margin-top:28px">Gallery</h3>
+    <div class="count" id="galCount">Loading…</div>
+    <div class="gallery" id="gallery"></div>
   </section>
 
   <section id="faq">
@@ -413,6 +453,45 @@ document.addEventListener("click", async e => {
   catch { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
   const old = b.textContent; b.textContent = "Copied"; b.classList.add("done");
   setTimeout(() => { b.textContent = old; b.classList.remove("done"); }, 1500);
+});
+// Submissions
+const galEl = document.getElementById("gallery"), galCount = document.getElementById("galCount");
+const short = a => a.slice(0, 6) + "…" + a.slice(-4);
+const EV = { KU: "KU First Block", CMU: "CMU / 4seas", Other: "Other" };
+async function loadGallery() {
+  try {
+    const d = await (await fetch("/api/agent4", { cache: "no-store" })).json();
+    const items = d.items || [];
+    galCount.textContent = !d.open ? "Submissions open on build day." : items.length ? `${items.length} project${items.length === 1 ? "" : "s"} so far` : "No projects yet. Be the first.";
+    galEl.innerHTML = items.map(i => `<article class="proj">
+      <div class="team">${esc(EV[i.event] || i.event)} · ${esc(i.team)}</div>
+      <h3>${esc(i.project)}</h3>
+      ${i.pitch ? `<p class="pp">${esc(i.pitch)}</p>` : '<p class="pp"></p>'}
+      ${i.members ? `<div class="team">${esc(i.members)}</div>` : ""}
+      <div class="lk">${/^https:\/\//i.test(i.link) ? `<a href="${esc(i.link)}" target="_blank" rel="noopener">Open app</a>` : ""}
+        <a href="https://snowtrace.io/address/${esc(i.contract)}" target="_blank" rel="noopener">Contract ${esc(short(i.contract))}</a></div>
+    </article>`).join("");
+  } catch { galCount.textContent = "Could not load the gallery."; }
+}
+loadGallery();
+// The idea list renders after first paint, so jump to a linked section again once it is in place.
+if (location.hash) addEventListener("load", () => document.querySelector(location.hash)?.scrollIntoView());
+setInterval(() => { if (!document.hidden) loadGallery(); }, 30000);
+
+const form = document.getElementById("subForm"), msg = document.getElementById("subMsg");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  const btn = form.querySelector(".submit");
+  btn.disabled = true; msg.className = "msg"; msg.textContent = "Checking your contract on Avalanche…";
+  try {
+    const r = await fetch("/api/agent4", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error(d.error || "Could not save. Try again, or ask a mentor.");
+    msg.className = "msg ok"; msg.textContent = "Submitted. Your project is in the gallery below.";
+    form.reset(); loadGallery();
+  } catch (err) { msg.className = "msg bad"; msg.textContent = err.message; }
+  btn.disabled = false;
 });
 </script>
 </body>
