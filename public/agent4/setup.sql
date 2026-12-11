@@ -53,3 +53,6 @@ $$;
 
 grant execute on function public.agent4_submit(jsonb) to anon;
 grant execute on function public.agent4_gallery() to anon;
+
+-- Tell the API to pick up the new functions right away.
+notify pgrst, 'reload schema';
