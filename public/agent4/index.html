@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Agent4 build manual · team1 Thailand</title>
+<meta name="description" content="Build your first Avalanche app with Agent4: setup, 50 project ideas with prompts, FAQ and links." />
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="icon" href="/favicon.svg" />
+<style>
+  :root { --bg:#0a0a0a; --panel:#131313; --panel2:#181818; --line:#2a2a2a; --ink:#f5f5f5; --muted:#b0b0b0; --dim:#8a8a8a; --red:#E84142; --ok:#3ecf8e; --amber:#f0b44c; }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 18px; }
+  nav { position: sticky; top: 0; z-index: 5; background: rgba(10,10,10,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
+  nav a { flex: none; color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 11px; border-radius: 999px; }
+  nav a:hover { color: var(--ink); background: var(--panel); }
+  header { padding: 44px 0 8px; }
+  .kicker { color: var(--red); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
+  h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.1; margin: 8px 0 12px; letter-spacing: -.01em; }
+  h2 { font-size: 24px; line-height: 1.2; margin: 0 0 6px; }
+  h3 { font-size: 17px; margin: 0 0 4px; }
+  section { padding: 40px 0 8px; }
+  p, li { color: var(--muted); }
+  p + p { margin-top: 10px; }
+  .lead { font-size: 18px; max-width: 640px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 14px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
+  .grid2 .card { margin-top: 0; }
+  .yes { color: var(--ok); font-weight: 600; }
+  .no { color: var(--dim); }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin-top: 14px; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 14px 16px 14px 56px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  ol.steps > li + li { margin-top: 8px; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 16px; top: 13px; width: 26px; height: 26px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+  ol.steps b, .card b { color: var(--ink); }
+  ul.plain { padding-left: 20px; margin-top: 8px; }
+  ul.plain li + li { margin-top: 4px; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; }
+  code { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: var(--ink); }
+  .warn { border-color: #5a2424; background: #1a1010; }
+  .warn b { color: #ff8a8a; }
+  /* ideas */
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tools input { flex: 1 1 240px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: inherit; border-radius: 10px; padding: 10px 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { background: var(--panel); border: 1px solid var(--line); color: var(--muted); font: inherit; font-size: 13px; border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .count { font-size: 13px; color: var(--dim); margin-top: 10px; }
+  .idea { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-top: 10px; }
+  .idea .top { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .idea .num { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .tag { font-size: 12px; border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); color: var(--muted); }
+  .tag.easy { color: var(--ok); border-color: #1f4d3a; }
+  .tag.medium { color: var(--amber); border-color: #5a4520; }
+  .tag.tested { color: #fff; background: var(--red); border-color: var(--red); }
+  .idea .pitch { color: var(--ink); margin-top: 4px; }
+  .idea dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin-top: 8px; font-size: 14px; }
+  .idea dt { color: var(--dim); }
+  .idea dd { color: var(--muted); margin: 0; }
+  .prompt { position: relative; margin-top: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px 12px 12px; font-size: 14px; color: var(--ink); white-space: pre-wrap; }
+  .copy { margin-top: 8px; background: var(--red); color: #fff; border: 0; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; cursor: pointer; min-height: 40px; }
+  .copy.done { background: var(--ok); color: #062a1b; }
+  .copy:focus-visible, .chip:focus-visible, .tools input:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  /* faq */
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; margin-top: 8px; }
+  summary { cursor: pointer; padding: 14px 0; font-weight: 600; color: var(--ink); list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--dim); }
+  details[open] summary::after { content: "−"; }
+  details > div { padding: 0 0 14px; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin-top: 14px; }
+  .links a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; }
+  .links a:hover { border-color: #444; }
+  .links span { display: block; font-size: 13px; color: var(--dim); }
+  .quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 18px; }
+  .quick a { display: block; text-align: center; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 12px; background: var(--panel); border: 1px solid var(--line); }
+  .quick a.main { background: var(--red); border-color: var(--red); color: #fff; }
+  .quick span { display: block; font-weight: 400; font-size: 12px; color: var(--dim); }
+  .quick a.main span { color: #ffd9d9; }
+  footer { padding: 48px 0 56px; color: var(--dim); font-size: 13px; }
+  .totop { color: var(--dim); font-size: 13px; }
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#start">Start</a>
+  <a href="#need">What you need</a>
+  <a href="#wallet">Wallet</a>
+  <a href="#steps">Steps</a>
+  <a href="#ideas">50 ideas</a>
+  <a href="#polish">Make it yours</a>
+  <a href="#faq">FAQ</a>
+  <a href="#links">Links</a>
+</div></nav>
+
+<main class="wrap">
+  <header id="start">
+    <div class="kicker">team1 Thailand · Build day</div>
+    <h1>Build your first app on Avalanche</h1>
+    <p class="lead">You describe an idea in plain English. Agent4 writes the smart contract, tests it, designs the page and builds it. You try it for free, then put it live on Avalanche.</p>
+    <div class="quick">
+      <a class="main" href="https://web3.agent4.xyz" target="_blank" rel="noopener">Open Agent4<span>web3.agent4.xyz</span></a>
+      <a href="/gas">Get gas<span>0.02 AVAX per wallet</span></a>
+      <a href="#ideas">50 ideas<span>copy a prompt</span></a>
+      <a href="#faq">FAQ<span>stuck? look here</span></a>
+    </div>
+    <div class="card">
+      <p><b>The whole day in one line:</b> pick an idea below → paste its prompt into <a href="https://web3.agent4.xyz" target="_blank" rel="noopener">web3.agent4.xyz</a> → answer the agent's questions → try it in Preview → deploy and share.</p>
+      <p>No coding needed. A first working app takes about 10 minutes. Spend the rest of the time making it yours.</p>
+    </div>
+  </header>
+
+  <section id="need">
+    <h2>What you need</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Bring</h3>
+        <ul class="plain">
+          <li>A <b>laptop with Chrome</b> (Brave or Edge also work). One per team is enough.</li>
+          <li>A <b>Google account</b>, or a laptop with fingerprint or screen lock for a passkey.</li>
+          <li>The <b>Core wallet extension</b> in that Chrome. Install it before the day: see below.</li>
+          <li>A charger, and a phone hotspot in case the wifi is slow.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>You don't need</h3>
+        <ul class="plain">
+          <li>Coding skills</li>
+          <li>GitHub or Vercel</li>
+          <li>A code editor or terminal</li>
+          <li>A ChatGPT or Claude account</li>
+          <li>Your own AVAX (we give you gas)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="wallet">
+    <h2>Set up your wallet (before the day)</h2>
+    <p>You only need the wallet at the end, to put your app live. Building and testing need no wallet.</p>
+    <ol class="steps">
+      <li>In Chrome, go to <a href="https://core.app" target="_blank" rel="noopener">core.app</a> and install the <b>browser extension</b>. Only use the official site.</li>
+      <li>Sign up with your email and follow the steps.</li>
+      <li>Click the puzzle-piece button in Chrome and <b>pin Core</b> to the toolbar.</li>
+    </ol>
+    <div class="card">
+      <p><b>Already have Core on your phone?</b> You still need the browser extension on your laptop. Agent4 can only sign with a wallet in the same browser. Phone wallets and Tangem can't sign here.</p>
+      <p><b>Can't install Core?</b> MetaMask or Rabby also work.</p>
+    </div>
+    <div class="card warn">
+      <p><b>Never type your recovery phrase or private key into any website or chat.</b> Agent4 never asks for it. Mentors will never ask for it.</p>
+    </div>
+  </section>
+
+  <section id="steps">
+    <h2>Steps</h2>
+    <ol class="steps">
+      <li>Go to <a href="https://web3.agent4.xyz" target="_blank" rel="noopener"><b>web3.agent4.xyz</b></a>. Not agent4.xyz: that one is for design and 3D.</li>
+      <li><b>Sign in.</b> Continue with agent4 → Continue with Google. No Google? Choose <b>Create with a passkey</b>.</li>
+      <li><b>Get credits.</b> Click your name (top right) → <b>Redeem a coupon</b> → type <code>AGENT4ROCKS</code>. You get 5,000 credits, far more than you need.</li>
+      <li><b>Start.</b> Copy a prompt from the <a href="#ideas">ideas</a>, paste it into the box and press the <b>↑ arrow</b>. Enter does not send it. For another project: menu ☰ → New project.</li>
+      <li><b>Answer the questions.</b> The agent stops with a question card. Pick an answer for each (its suggestion is marked <b>PICK</b>), then press <b>Send answers</b>. It waits until you do.</li>
+      <li><b>Wait 5 to 12 minutes.</b> It writes the contract, tests it, draws the page and builds it. Read its summary at the end.</li>
+      <li><b>Open Preview.</b> Menu at the top → <b>Preview</b> → <b>Start preview</b>. The first start takes about a minute.</li>
+      <li><b>Turn on the Wallet button</b> so it reads <b>Wallet · local chain</b>. Now use your app. This is free test money on a copy of Avalanche.</li>
+      <li><b>Make it yours.</b> Type changes in the chat: "make the button green", "add a Thai title", "show the newest first". Check Preview after each one.</li>
+      <li><b>Get gas.</b> Go to <a href="/gas"><b>shamwise.com/gas</b></a>, paste your Core address (starts with <code>0x</code>) and the code shown in the room. You get 0.02 AVAX. One claim per wallet.</li>
+      <li><b>Deploy.</b> Menu at the top → <b>Deploy</b> → <b>Connect wallet</b> → pick <b>Core</b> → <b>Sign</b>. Whoever signs owns the contract.</li>
+      <li><b>Share it.</b> Menu → <b>Publish</b> → <b>Publish</b>. You get a public link under a4w3.app.</li>
+    </ol>
+  </section>
+
+  <section id="ideas">
+    <h2>50 project ideas</h2>
+    <p>Each one is one smart contract and one page. Copy the prompt, paste it into Agent4 and change the names and details to fit your club or faculty. Ideas marked <span class="tag tested">tested</span> were built by us on Agent4 and worked first time.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search ideas: vote, NFT, café, game…" aria-label="Search ideas" />
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="polish">
+    <h2>Make it yours with AI</h2>
+    <p>Have your own idea? Two ways to turn it into a good prompt.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>1. Just tell Agent4</h3>
+        <p>Write your idea in a few English sentences and send it. Agent4 asks questions before it builds. Answer them and it fills in the rest.</p>
+      </div>
+      <div class="card">
+        <h3>2. Polish it first</h3>
+        <p>Paste the text below into ChatGPT, Claude, Gemini or any AI, add your idea at the end (Thai is fine), and paste its answer into Agent4.</p>
+      </div>
+    </div>
+    <div class="prompt" id="polishText">I'm building a small app on Avalanche C-Chain with Agent4, an AI that writes the smart contract and the website for me. Turn my idea into one clear prompt for it.
+
+Rules:
+- One smart contract and one web page.
+- Say who can do what: the owner, members, or anyone.
+- Say what the page shows.
+- Use AVAX for any payments. No token sales, no real-world money, no outside data except the built-in randomness.
+- Write it in English, under 120 words.
+- End with: "Keep it simple: one contract, one page."
+
+My idea: </div>
+    <button class="copy" data-copy="polishText">Copy</button>
+    <div class="card">
+      <h3>Tips that work</h3>
+      <ul class="plain">
+        <li>Start small. Get the first version working in Preview, then add one feature at a time.</li>
+        <li>Say who does what: "the owner can…", "anyone can…", "each wallet can… once".</li>
+        <li>Say what the page shows: "the page shows the top 10, newest first".</li>
+        <li>Put Thai text in quotes: <code>a title that says "ลงทะเบียนเข้างาน"</code>.</li>
+        <li>Use the pencil and comment buttons in Preview to point at the exact spot you want changed.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details><summary>Do I need to know how to code?</summary><div><p>No. You describe the app and Agent4 writes the code. You can read the code in the Code panel if you're curious.</p></div></details>
+    <details><summary>Do I need GitHub, Vercel or a ChatGPT/Claude account?</summary><div><p>No. The code, the testing, the deploy and the hosting all happen inside Agent4. An AI chat is only optional help for writing prompts.</p></div></details>
+    <details><summary>Does it cost money?</summary><div><p>Building uses Agent4 credits: the code <code>AGENT4ROCKS</code> gives you 5,000, and a whole build uses only a few. Putting the app live on Avalanche costs a small amount of real AVAX for gas, which you claim free at <a href="/gas">shamwise.com/gas</a>.</p></div></details>
+    <details><summary>Can I use the Fuji testnet?</summary><div><p>No. Agent4 only deploys to main networks. Test for free instead: in Preview, turn on <b>Wallet · local chain</b>. It's a copy of Avalanche with a test wallet, so you can try as often as you like.</p></div></details>
+    <details><summary>Which wallet should I use?</summary><div><p>The <b>Core</b> browser extension. MetaMask and Rabby also work. Phone wallets and Tangem can't sign in Agent4, because it only connects to wallets in the same browser.</p></div></details>
+    <details><summary>I don't see my wallet when I press Connect wallet</summary><div><p>Check the extension is installed in this Chrome and unlocked, then refresh the page. You can also connect from <b>Settings → Wallet</b> in Agent4.</p></div></details>
+    <details><summary>The wallet popup doesn't show up</summary><div><p>Click the Core icon in the Chrome toolbar. The request is waiting there.</p></div></details>
+    <details><summary>My wallet shows 0 after I claimed gas</summary><div><p>Make sure the wallet is on <b>Avalanche C-Chain</b>. Core shows it by default. In MetaMask, pick Avalanche from the network menu at the top left.</p></div></details>
+    <details><summary>Can I write my prompt in Thai?</summary><div><p>English works best. Write the idea in Thai, then use "Polish it first" above to get an English prompt. Put any Thai words for the page in quotes.</p></div></details>
+    <details><summary>The agent isn't doing anything</summary><div><p>Scroll the chat. It's probably waiting on a question card: pick your answers and press <b>Send answers</b>. If your prompt is still in the box, press the <b>↑ arrow</b>.</p></div></details>
+    <details><summary>Preview says "Could not read … from Avalanche"</summary><div><p>Turn on the Wallet button in Preview so it reads <b>Wallet · local chain</b>. The app isn't on mainnet yet, so it needs the local copy.</p></div></details>
+    <details><summary>Deploy says "The code changed after this plan was written"</summary><div><p>Ask the agent: "write the deploy plan again". Then go back to Deploy.</p></div></details>
+    <details><summary>My Thai text gets cut short</summary><div><p>Text limits count bytes, and a Thai letter takes 3. Ask the agent: "count characters, not bytes" or "raise the text limit".</p></div></details>
+    <details><summary>Who owns the app after deploy?</summary><div><p>The wallet that signs the deploy. That wallet gets the owner buttons, like opening a draw or withdrawing money. Deploy from the wallet of the person who will run it.</p></div></details>
+    <details><summary>The faucet says "already claimed" or "empty"</summary><div><p>Each wallet can claim once. If your team already claimed, deploy from that wallet. If it's empty, tell a mentor.</p></div></details>
+    <details><summary>Can I keep working after today?</summary><div><p>Yes. Your projects stay in your Agent4 account. Sign in again any time.</p></div></details>
+    <details><summary>Someone asked for my recovery phrase</summary><div><p>Don't give it. Nobody legit needs it, not Agent4 and not a mentor. If you already typed it somewhere, make a new wallet and move your AVAX to it.</p></div></details>
+  </section>
+
+  <section id="links">
+    <h2>Links</h2>
+    <div class="links">
+      <a href="https://web3.agent4.xyz" target="_blank" rel="noopener">Agent4 Web3<span>web3.agent4.xyz: build here</span></a>
+      <a href="/gas">Gas faucet<span>shamwise.com/gas: 0.02 AVAX per wallet</span></a>
+      <a href="https://core.app" target="_blank" rel="noopener">Core wallet<span>core.app: install the browser extension</span></a>
+      <a href="https://snowtrace.io" target="_blank" rel="noopener">Snowtrace<span>See your contract and transactions on Avalanche</span></a>
+      <a href="https://build.avax.network" target="_blank" rel="noopener">Avalanche Builder Hub<span>Docs and courses for what comes next</span></a>
+      <a href="#ideas">50 ideas<span>Back to the prompts</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <p>team1 Thailand · Avalanche. Questions on the day: ask any mentor.</p>
+    <p><a class="totop" href="#start">Back to top</a></p>
+  </footer>
+</main>
+
+<script>
+const IDEAS = [
+  // [category, name, pitch, who, whyChain, difficulty, prompt, tested]
+  ["Payments", "Busker Tip Jar", "Tip a campus musician or performer with one tap.", "Performers at faculty events and their audience", "Tips go straight to the performer, with a public record", "Easy",
+   "A tip jar for campus performers on Avalanche C-Chain. A performer registers with a name. Anyone can send AVAX tips to a performer with a short thank-you note. The page shows each performer, their total tips and the latest 10 notes. Performers can withdraw their own tips. Keep it simple: one contract, one page."],
+  ["Payments", "Mookata Bill Splitter", "Split a group dinner bill and see who has paid.", "Friend groups and club dinners", "Everyone sees who paid, so nobody chases anyone on LINE", "Easy",
+   "A bill splitter on Avalanche C-Chain. One person creates a bill with a title, a total in AVAX and a list of friends' wallet addresses. Each friend pays their equal share. The page shows who has paid and who hasn't. When everyone has paid, the creator can withdraw the money. If someone never pays, the creator can cancel and friends who paid can take their share back. Keep it simple: one contract, one page.", true],
+  ["Payments", "Group Gift Pot", "Friends chip in for a birthday gift, with a refund if the goal isn't reached.", "Friend groups, class reps", "The money is locked until the goal is met, so nobody holds it", "Medium",
+   "A group gift pot on Avalanche C-Chain. Someone creates a pot with a gift name, a goal in AVAX, a receiver wallet and a deadline. Friends chip in any amount with a name. If the goal is reached, the receiver can withdraw. If the deadline passes without reaching the goal, everyone can take their money back. The page shows progress, who chipped in and time left. Keep it simple: one contract, one page."],
+  ["Payments", "Pay It Forward Coffee", "Buy a coffee for the next student who needs one.", "Campus cafés and generous students", "Anyone can see how many drinks are waiting and how many were given", "Easy",
+   "A pay-it-forward coffee board on Avalanche C-Chain. Anyone can buy a drink for a stranger by paying 0.01 AVAX to the café. Each paid drink adds 1 to the waiting count. The café owner can mark a drink as given, which takes 1 from the count. The page shows drinks waiting, drinks given and the latest messages from buyers. The owner can withdraw the money. Keep it simple: one contract, one page."],
+  ["Payments", "Payment Request Link", "Ask a friend to pay you back with one link.", "Anyone who lends money to friends", "The request and the payment are matched on chain, so no screenshots", "Easy",
+   "Payment requests on Avalanche C-Chain. Anyone can create a request with an amount in AVAX and a note, for example 'concert ticket'. Each request gets its own page link. Anyone can pay it, and it is marked paid with who paid. The creator sees all their requests, paid and unpaid, and the money goes straight to them. Keep it simple: one contract, one page."],
+
+  ["Campus life", "Lost & Found Board", "Post what you lost or found on campus, and mark it returned.", "All students", "Nobody can delete or fake posts, and returns are on record", "Easy",
+   "A campus lost and found board on Avalanche C-Chain. Anyone can post an item with a type (lost or found), a short description and a place on campus. The poster can mark it as returned. The page shows open items first, with filters for lost and found. Keep it simple: one contract, one page."],
+  ["Campus life", "Class Check-in", "A teacher opens check-in with a code, and students check in from their wallets.", "Teachers, TAs and club leaders", "Attendance can't be edited later, and students own their record", "Medium",
+   "An attendance check-in on Avalanche C-Chain. The owner creates a session with a name and a secret code and opens it for 15 minutes. Students check in by typing the code. Each wallet can check in once per session. The page shows sessions and how many checked in, and each student can see their own attendance count. Keep it simple: one contract, one page."],
+  ["Campus life", "Textbook Swap", "Give away or swap old textbooks with juniors.", "Students at the end of each term", "Listings and handovers are public, so it's easy to trust strangers", "Easy",
+   "A textbook swap board on Avalanche C-Chain. Anyone can list a book with a title, a course code, a condition (good, ok, worn) and a pickup place. Another student can request it. The lister picks one request and marks the book as given. The page shows available books with a search by course code, and my listings and requests. Keep it simple: one contract, one page."],
+  ["Campus life", "Study Room Booking", "Book a study room by the hour, with no double bookings.", "Students and library staff", "The schedule is shared and nobody can overwrite someone else's booking", "Medium",
+   "A study room booking app on Avalanche C-Chain. The owner adds rooms with a name. Anyone can book a room for a one-hour slot on a date. A slot can only be booked once. The booker can cancel their own booking. Each wallet can hold at most 2 bookings per day. The page shows a day view with rooms and free or taken slots. Keep it simple: one contract, one page."],
+  ["Campus life", "Canteen Ratings", "Rate the canteen stalls and find the best kaprao on campus.", "Hungry students", "One rating per wallet per stall, so shops can't flood their own score", "Easy",
+   "Canteen stall ratings on Avalanche C-Chain. The owner adds stalls with a name and a canteen. Anyone can rate a stall from 1 to 5 with a short comment. Each wallet can rate each stall once and can update its rating. The page shows stalls ranked by average rating, with the number of ratings and the latest comments. Keep it simple: one contract, one page."],
+
+  ["Clubs & voting", "Club Vote", "Quick yes/no polls for club decisions, one member one vote.", "KUBC, faculty clubs, dorm committees", "Votes can't be changed or counted twice, and anyone can check", "Easy",
+   "A club voting app on Avalanche C-Chain. The owner adds member wallets. Members can create a yes/no poll with a question and an end time. Each member votes once per poll. The page shows open polls, live counts and the result after the end time. Keep it simple: one contract, one page."],
+  ["Clubs & voting", "Club Treasury", "A shared club wallet where spending needs 3 committee approvals.", "Club committees handling event money", "No single person can move club money alone", "Medium",
+   "A club treasury on Avalanche C-Chain. Anyone can deposit AVAX. Five committee wallets are set at the start. A committee member proposes a payment with an amount, a receiver and a reason. It is paid when 3 of the 5 approve. The page shows the balance, open proposals and paid ones. Keep it simple: one contract, one page."],
+  ["Clubs & voting", "Membership Card", "A club membership card NFT that shows if you're a member this year.", "Clubs that collect yearly fees", "Anyone can check membership, and the card can't be faked", "Medium",
+   "A club membership card NFT on Avalanche C-Chain. The owner sets a yearly fee in AVAX. Anyone can pay to get a membership card for the current year. Each card shows the member's name and year, and is locked to the wallet. The page has a 'check a wallet' box that says if a wallet is a member this year, plus a member count. The owner can withdraw fees. Keep it simple: one contract, one page."],
+  ["Clubs & voting", "Idea Box", "Members post ideas for the club and upvote the best ones.", "Clubs planning their next event", "Every member gets one vote per idea, and the ranking is public", "Easy",
+   "A club idea box on Avalanche C-Chain. The owner adds member wallets. Members can post an idea with a title and a short description. Each member can upvote an idea once. The owner can mark an idea as done. The page shows ideas ranked by votes, with done ideas in a separate list. Keep it simple: one contract, one page."],
+  ["Clubs & voting", "Budget Split Vote", "Members split 10 points across projects to decide the budget.", "Student councils, club committees", "Points can't be spent twice, and the final split is public", "Medium",
+   "A budget vote on Avalanche C-Chain. The owner adds member wallets and project proposals with a name and a cost. Each member has 10 points to spread across projects, and can change their split until the end time. The page shows each project's total points as a bar, my points left and the final ranking after the end time. Keep it simple: one contract, one page."],
+
+  ["NFTs & badges", "Workshop Badge", "A free badge NFT that proves you came.", "Workshop attendees and organisers", "The badge lives in your wallet and can't be faked", "Easy",
+   "A free attendance badge NFT on Avalanche C-Chain for an event called \"First Block\". Each wallet can claim one badge while claiming is open. Badges are locked to the wallet that claimed them. The owner can open and close claiming from the page. The page shows a badge picture, a Claim button and how many have been claimed. Keep it simple: one contract, one page.", true],
+  ["NFTs & badges", "Campus Photo Drop", "A small NFT collection of campus photos with a fixed supply.", "Photo clubs and students who want a keepsake", "Limited supply, and each photo's owner is public", "Medium",
+   "An NFT drop on Avalanche C-Chain of 20 campus photos. Use the NFT drop starter. Each mint costs 0.01 AVAX, and each wallet can mint up to 2. The owner can withdraw the money. The page shows a grid of the photos, how many are left and a Mint button. Use placeholder images I can swap later. Keep it simple."],
+  ["NFTs & badges", "Course Certificate", "Issue a certificate NFT that anyone can verify.", "Clubs, bootcamps, short courses", "Employers can check it's real without emailing anyone", "Easy",
+   "Course certificates on Avalanche C-Chain. The owner issues a certificate to a wallet with the person's name, the course name and the date. Certificates are locked to the wallet. Anyone can paste a wallet address into the page to see its certificates. The page also shows the latest certificates issued. Keep it simple: one contract, one page."],
+  ["NFTs & badges", "Skill Badges", "Mentors give badges like 'first contract' or 'first deploy'.", "Students learning to build", "A record of skills you can show anywhere, owned by you", "Easy",
+   "Skill badges on Avalanche C-Chain. The owner adds mentor wallets and badge types with a name and an emoji, for example 'First contract 🧱'. Mentors can give a badge to a student wallet once. Badges are locked to the wallet. The page shows a profile for any wallet with its badges, and a leaderboard by badge count. Keep it simple: one contract, one page."],
+  ["NFTs & badges", "Event Guestbook", "Everyone at the event leaves a message on a shared wall.", "Any event or club day", "Messages stay forever and can't be edited by anyone", "Easy",
+   "An event guestbook on Avalanche C-Chain. Anyone can sign it with a name and a message up to 140 characters. Each wallet can sign once. The owner can hide a message if it's rude. The page shows the newest messages first as cards, and the total number of signatures. Keep it simple: one contract, one page."],
+
+  ["Games", "Lucky Draw", "A fair raffle for club prizes, picked by on-chain randomness.", "Club events and fairs", "Nobody, not even the organiser, can rig who wins", "Medium",
+   "A lucky draw on Avalanche C-Chain. The owner opens a draw with a prize name. Anyone can enter once with their wallet. When the owner closes it, a winner is picked using the project's built-in randomness. The page shows entrants, the winner and past draws. Keep it simple: one contract, one page.", true],
+  ["Games", "Coin Flip Streak", "Call heads or tails once a day and build the longest streak.", "Anyone who wants a quick daily game", "Results and the leaderboard are public and can't be faked", "Medium",
+   "A daily coin flip game on Avalanche C-Chain. Each wallet can play once a day, guessing heads or tails. Use the project's built-in randomness for the flip. A correct guess adds 1 to your streak, and a wrong guess resets it to 0. The page shows your streak and a top-10 leaderboard. No money involved. Keep it simple: one contract, one page."],
+  ["Games", "Daily Quiz", "One question a day, and the first 10 right answers score points.", "Clubs, classes, quiz fans", "The answer is locked in before anyone plays, so it's fair", "Medium",
+   "A daily quiz on Avalanche C-Chain. The owner posts a question with 4 choices and locks in the right answer secretly (store only a hash). Each wallet can answer once per question. After the owner reveals the answer, the first 10 correct wallets get 1 point each. The page shows today's question, past questions with answers, and a points leaderboard. No money involved. Keep it simple: one contract, one page."],
+  ["Games", "Pixel Wall", "A shared 32×32 canvas where each wallet paints one pixel a minute.", "Everyone at the event", "The whole drawing history is public, pixel by pixel", "Medium",
+   "A shared pixel wall on Avalanche C-Chain. The wall is 32 by 32 pixels. Anyone can paint one pixel with one of 16 colours. Each wallet can paint once per minute. The page shows the wall as a big grid, a colour picker, a timer until I can paint again, and how many pixels I've painted. No money involved. Keep it simple: one contract, one page."],
+  ["Games", "Rock Paper Scissors", "Challenge a friend, with moves hidden until both have played.", "Friends killing time between sessions", "Neither player can see the other's move first", "Medium",
+   "Rock paper scissors on Avalanche C-Chain, with no money. A player creates a game against a friend's wallet and locks in a hidden move. The friend plays their move. Then the first player reveals, and the contract decides the winner. If the first player doesn't reveal within 10 minutes, the friend wins. The page shows my games, whose turn it is and a win count leaderboard. Keep it simple: one contract, one page."],
+
+  ["Loyalty & rewards", "Coffee Stamp Card", "A digital stamp card where 9 stamps get a free drink.", "Campus cafés and their regulars", "The card can't be lost or faked", "Easy",
+   "A coffee stamp card on Avalanche C-Chain. The shop owner gives a stamp to a customer's wallet address. At 9 stamps, the customer can redeem a free drink and the card resets. The page has a shop view (give stamp) and a customer view (my stamps, redeem). Keep it simple: one contract, one page."],
+  ["Loyalty & rewards", "Club Points", "Earn points for helping at events and spend them on merch.", "Club members and organisers", "Points are a real token you own, and every award is on record", "Easy",
+   "A club points token on Avalanche C-Chain. Use the Token starter. The owner can award points to a member's wallet with a reason. Members can spend points on items from a short list (t-shirt 50, sticker 10), and spending burns the points. The page shows my points, a leaderboard and the shop. Keep it simple."],
+  ["Loyalty & rewards", "Invite a Friend", "Invite a friend to the club and you both get points.", "Clubs growing their members", "Invites are recorded once, so nobody can fake referrals", "Easy",
+   "Referral points on Avalanche C-Chain. Anyone can join once with their wallet, and can enter the wallet of the friend who invited them. When someone joins with an inviter, both get 10 points. A wallet can only join once and can't invite itself. The page shows my points, who I invited and a top-10 inviter leaderboard. Keep it simple: one contract, one page."],
+  ["Loyalty & rewards", "Gym Streak", "Check in at the gym every day and earn streak badges.", "Campus gym and sports clubs", "Streaks are public and can't be faked after the fact", "Easy",
+   "A daily check-in streak on Avalanche C-Chain. Each wallet can check in once a day. Checking in on back-to-back days grows your streak, and missing a day resets it. At 7, 30 and 100 days you unlock a badge. The page shows my streak, my badges and a leaderboard of current streaks. Keep it simple: one contract, one page."],
+  ["Loyalty & rewards", "Recycling Rewards", "Drop off bottles and earn points for every kilo.", "Campus green clubs and recycling points", "Every kilo is on record, so totals are easy to trust", "Easy",
+   "Recycling rewards on Avalanche C-Chain. The owner adds staff wallets for drop-off points. Staff record kilos of recycling for a student's wallet, and the student earns 10 points per kilo. The page shows the campus total in kilos, my kilos and points, and a top-10 leaderboard. Keep it simple: one contract, one page."],
+
+  ["Tickets & events", "Free RSVP with Seats", "RSVP to a free talk with limited seats, and give your seat back if you can't come.", "Event organisers and clubs", "The guest list is public, and nobody can hold extra seats", "Easy",
+   "An RSVP app on Avalanche C-Chain. The owner creates an event with a name, a date and a number of seats. Each wallet can take one seat and can cancel to free it. The page shows events, seats left and my RSVPs. Keep it simple: one contract, one page."],
+  ["Tickets & events", "Event Ticket NFT", "A ticket you own as an NFT, marked used at the door.", "Club parties and paid events", "Tickets can't be copied, and each one can only be used once", "Medium",
+   "NFT event tickets on Avalanche C-Chain. The owner creates an event with a ticket price in AVAX and a maximum number of tickets. Anyone can buy a ticket NFT. At the door, the owner marks a ticket as used, and it can't be used again. The page shows the event, tickets left, my tickets and a door view for the owner. Keep it simple: one contract, one page."],
+  ["Tickets & events", "Waitlist", "When an event is full, join the waitlist and move up when someone drops out.", "Popular workshops and trips", "The queue order is public and nobody can cut in", "Medium",
+   "An event signup with a waitlist on Avalanche C-Chain. The owner creates an event with a number of seats. Each wallet can sign up once. When seats are full, new signups go on a waitlist in order. When someone cancels, the first person on the waitlist gets the seat. The page shows seats taken, the waitlist with positions, and my status. Keep it simple: one contract, one page."],
+  ["Tickets & events", "Speaker Q&A", "Ask the speaker questions and upvote the best ones.", "Talks, panels, town halls", "One vote per wallet, so the top question is the real top", "Easy",
+   "A live Q&A board on Avalanche C-Chain. The owner creates a session with a title. Anyone can post a question up to 200 characters. Each wallet can upvote a question once. The owner can mark a question as answered. The page shows open questions ranked by votes, refreshes every few seconds, and lists answered ones below. Keep it simple: one contract, one page."],
+  ["Tickets & events", "Event Feedback", "Rate the event out of 5 and leave one comment.", "Organisers who want honest feedback", "One rating per wallet, and organisers can't delete bad reviews", "Easy",
+   "Event feedback on Avalanche C-Chain. The owner creates an event. Anyone can rate it from 1 to 5 with a comment up to 200 characters. Each wallet can rate each event once. The page shows the average rating, a bar for each star count, and the latest comments. Keep it simple: one contract, one page."],
+
+  ["Social good", "Open Donation Box", "Raise money for a cause where every baht in and out is public.", "Volunteer groups and their donors", "Donors can see exactly where the money went", "Easy",
+   "A transparent donation box on Avalanche C-Chain. The owner creates a campaign with a title and a goal in AVAX. Anyone can donate with a short message. The owner can withdraw only by writing what the money is for. The page shows progress to the goal, donations and every withdrawal with its reason. Keep it simple: one contract, one page."],
+  ["Social good", "Volunteer Hours", "Log volunteer hours that an organiser confirms.", "Students who need activity hours", "Hours are confirmed once and can't be edited", "Easy",
+   "A volunteer hours log on Avalanche C-Chain. A student submits hours with an activity name and a date. An organiser wallet approves or rejects each one. The page shows my approved total, my pending entries and an organiser view to approve. Keep it simple: one contract, one page."],
+  ["Social good", "Leftover Food Board", "Shops post leftover food at closing, and students claim it.", "Canteens, bakeries, students on a budget", "Claims are first come, first served, and visible to all", "Easy",
+   "A leftover food board on Avalanche C-Chain. The owner adds shop wallets. A shop posts food with a description, a number of portions and a pickup time. Anyone can claim one portion per post. The shop can mark a post as finished. The page shows open posts with portions left, and my claims. Keep it simple: one contract, one page."],
+  ["Social good", "Petition", "Start a petition and collect one signature per wallet.", "Student councils and campaigners", "Signatures can't be faked or counted twice", "Easy",
+   "A petition app on Avalanche C-Chain. Anyone can start a petition with a title, a short text and a goal number. Anyone can sign a petition once with an optional name. The page shows petitions with progress bars, the latest signers, and a 'goal reached' label when it's met. Keep it simple: one contract, one page."],
+  ["Social good", "Tree Planting Log", "Groups log trees they planted, and checkers confirm them.", "Green clubs and CSR projects", "Each tree is counted once and confirmed by someone else", "Easy",
+   "A tree planting log on Avalanche C-Chain. Anyone can log a planting with a number of trees, a place and a date. The owner adds checker wallets who can confirm or reject each log. The page shows confirmed trees in total, a list of plantings with their status, and a leaderboard of groups. Keep it simple: one contract, one page."],
+
+  ["Creators", "Fan Club Pass", "A limited fan pass NFT that unlocks a members-only section.", "Campus bands, artists, streamers", "Fans really own the pass and can show it anywhere", "Medium",
+   "A fan club pass on Avalanche C-Chain. The creator sets a price in AVAX and a maximum of 100 passes. Anyone can buy one pass per wallet. The page shows passes left and a Buy button. Wallets that hold a pass see a members-only section with messages the creator posts. The creator can withdraw the money. Keep it simple: one contract, one page."],
+  ["Creators", "Commission Board", "Artists take paid requests, and the money is held until delivery.", "Student artists and their clients", "The client pays up front, but the artist only gets it on delivery", "Medium",
+   "A commission board on Avalanche C-Chain. An artist posts an offer with a title and a price in AVAX. A client orders it and the money is held by the contract. The artist marks it delivered with a link. The client confirms and the artist gets paid. If the artist doesn't deliver in 7 days, the client can take the money back. The page shows offers, my orders and their status. Keep it simple: one contract, one page."],
+  ["Creators", "Story Chain", "Write a story together, one sentence per wallet per hour.", "Writing clubs, anyone at the event", "Every line is signed by its writer and stays forever", "Easy",
+   "A shared story on Avalanche C-Chain. Anyone can add the next sentence, up to 200 characters. Each wallet can add one sentence per hour. The owner can start a new story with a title. The page shows the current story as one flowing text, who wrote each line on hover, and past stories. Keep it simple: one contract, one page."],
+  ["Creators", "Shoutout Wall", "Pay a little to post a shoutout on a creator's wall.", "Creators and their fans", "Fans pay the creator directly, with no platform cut", "Easy",
+   "A shoutout wall on Avalanche C-Chain. A creator registers with a name. Fans post a shoutout up to 140 characters by paying at least 0.01 AVAX, which goes to the creator. Bigger payments show higher on the wall. The creator can hide a shoutout. The page shows each creator's wall and total received. Keep it simple: one contract, one page."],
+  ["Creators", "Meme Contest", "Submit a meme link, vote once, and the top meme wins.", "Clubs and online communities", "Votes are one per wallet and the winner is decided by the contract", "Medium",
+   "A meme contest on Avalanche C-Chain. The owner opens a contest with a theme and an end time. Anyone can submit one meme as an image link with a caption. Each wallet can vote for one meme. After the end time, the meme with the most votes is the winner. The page shows a grid of memes with vote counts and the winner. No money involved. Keep it simple: one contract, one page."],
+
+  ["Sharing & trading", "Item Rental", "Rent a camera or tent with a deposit that comes back on return.", "Clubs and friends with gear to share", "The deposit is held by the contract, not by either person", "Medium",
+   "An item rental app on Avalanche C-Chain. An owner lists an item with a name, a daily price and a deposit in AVAX. A renter pays the deposit plus days times price. When the item comes back, the owner marks it returned and the deposit goes back to the renter. If it isn't returned, the owner keeps the deposit after 3 extra days. The page shows items, my rentals and my listings. Keep it simple: one contract, one page."],
+  ["Sharing & trading", "Dorm Marketplace", "Buy and sell stuff in the dorm, with payment held until pickup.", "Dorm residents", "The buyer's money is safe until they confirm they got the item", "Medium",
+   "A dorm marketplace on Avalanche C-Chain. A seller lists an item with a title, a price in AVAX and a pickup place. A buyer pays and the money is held by the contract. When the buyer confirms pickup, the seller gets paid. Either side can cancel before pickup and the buyer gets a refund. The page shows items for sale, my buys and my sales. Keep it simple: one contract, one page."],
+  ["Sharing & trading", "Skill Swap", "Teach an hour of something, earn an hour of time credit.", "Students swapping tutoring, design, language practice", "Time credits are fair and visible to everyone", "Medium",
+   "A skill swap on Avalanche C-Chain. Each new wallet starts with 2 time credits. Anyone can post a skill they can teach. A learner books a session and pays 1 credit. After the session, the learner confirms and the teacher gets the credit. The page shows skills on offer, my credits and my sessions. No money involved. Keep it simple: one contract, one page."],
+  ["Sharing & trading", "Club Gear Library", "Borrow club gear and see who has what.", "Clubs with shared equipment", "There's always a record of who borrowed what and when", "Easy",
+   "A gear library on Avalanche C-Chain. The owner adds items like 'tripod' or 'speaker'. A member borrows an available item with a return date. The owner marks it returned. The page shows each item as available or borrowed, who has it and when it's due, with overdue items in red. Keep it simple: one contract, one page."],
+  ["Sharing & trading", "Ride Share Board", "Share a ride to Chatuchak or the airport and split the cost.", "Students heading the same way", "Everyone pays their share up front, so nobody is left paying for all", "Medium",
+   "A ride share board on Avalanche C-Chain. A driver posts a ride with a destination, a time, a number of seats and a price per seat in AVAX. Riders join and pay for a seat. The driver gets paid after the ride is marked done. If the driver cancels, riders get their money back. The page shows upcoming rides with seats left, and my rides. Keep it simple: one contract, one page."],
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cats = ["All", ...new Set(IDEAS.map(i => i[0]))];
+let cat = "All", q = "";
+
+const chips = document.getElementById("chips");
+chips.innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === "All"}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+chips.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  cat = b.dataset.cat;
+  chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+  render();
+});
+document.getElementById("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
+
+function render() {
+  const shown = IDEAS.map((i, n) => [i, n + 1]).filter(([i]) =>
+    (cat === "All" || i[0] === cat) && (!q || i.slice(0, 7).join(" ").toLowerCase().includes(q)));
+  document.getElementById("count").textContent = `Showing ${shown.length} of ${IDEAS.length}`;
+  document.getElementById("list").innerHTML = shown.map(([i, n]) => `
+    <article class="idea">
+      <div class="top"><span class="num">${n}</span><h3>${esc(i[1])}</h3>
+        <span class="tag ${i[5].toLowerCase()}">${esc(i[5])}</span>
+        <span class="tag">${esc(i[0])}</span>${i[7] ? '<span class="tag tested">tested</span>' : ''}</div>
+      <p class="pitch">${esc(i[2])}</p>
+      <dl><dt>For</dt><dd>${esc(i[3])}</dd><dt>Why on chain</dt><dd>${esc(i[4])}</dd></dl>
+      <div class="prompt" id="p${n}">${esc(i[6])}</div>
+      <button class="copy" data-copy="p${n}">Copy prompt</button>
+    </article>`).join("") || '<p class="count">No ideas match. Try another word.</p>';
+}
+render();
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".copy"); if (!b) return;
+  const text = document.getElementById(b.dataset.copy).textContent;
+  try { await navigator.clipboard.writeText(text); }
+  catch { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+  const old = b.textContent; b.textContent = "Copied"; b.classList.add("done");
+  setTimeout(() => { b.textContent = old; b.classList.remove("done"); }, 1500);
+});
+</script>
+</body>
+</html>

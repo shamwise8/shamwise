@@ -62,6 +62,16 @@
       "source": "/planner/",
       "destination": "/postbox",
       "permanent": true
+    },
+    {
+      "source": "/build",
+      "destination": "/agent4",
+      "permanent": false
+    },
+    {
+      "source": "/build/",
+      "destination": "/agent4",
+      "permanent": false
     }
   ]
 }
