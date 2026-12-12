@@ -45,7 +45,7 @@ const reader = () => createPublicClient({ chain: chain(), transport: http(RPC(),
 
 // Every address the faucet has ever sent to (successful or still pending), from its own transaction list.
 async function alreadyClaimed(faucet, to) {
-  const url = `${HISTORY()}?module=account&action=txlist&address=${faucet}&startblock=0&endblock=99999999&page=1&offset=10000&sort=desc`;
+  const url = `${HISTORY()}?module=account&action=txlist&address=${faucet}&page=1&offset=10000&sort=desc`;
   const r = await fetch(url, { signal: AbortSignal.timeout(5000) });
   if (!r.ok) throw new Error("history " + r.status);
   const data = await r.json();
