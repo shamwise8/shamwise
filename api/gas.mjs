@@ -14,7 +14,7 @@
 //                     Sam chose this for convenience; the budget is under 1 AVAX. Rotating X_CLIENT_SECRET moves the faucet
 //                     to a new address, so empty it first.
 //   GAS_CLAIM_CODE    optional, default TEAM1. The code announced in the room. Change it to close or reopen claims.
-//   GAS_AMOUNT        optional, AVAX per claim, default 0.02
+//   GAS_AMOUNT        optional, AVAX per claim, default 0.05
 //   GAS_OPEN          optional, set to 0 to close the faucet without removing the key
 //   GAS_RPC_URL       optional, default https://api.avax.network/ext/bc/C/rpc
 //   GAS_HISTORY_URL   optional, Etherscan-style API base, default Routescan for C-Chain
@@ -26,7 +26,7 @@ import { createHash } from "node:crypto";
 const env = (k, d = "") => (process.env[k] ?? d).trim();
 const RPC = () => env("GAS_RPC_URL", "https://api.avax.network/ext/bc/C/rpc");
 const HISTORY = () => env("GAS_HISTORY_URL", "https://api.routescan.io/v2/network/mainnet/evm/43114/etherscan/api");
-const AMOUNT = () => parseEther(env("GAS_AMOUNT", "0.02") || "0.02");
+const AMOUNT = () => parseEther(env("GAS_AMOUNT", "0.05") || "0.05");
 const FEE_RESERVE = parseEther("0.001"); // keep enough for the transfer's own gas
 const EXPLORER = "https://snowtrace.io/tx/";
 
