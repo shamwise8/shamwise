@@ -47,6 +47,7 @@
   html:not(.th) .th, html.th .en { display: none !important; }
   .langbtn { flex: none; margin-left: auto; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
   .langbtn:hover { border-color: #555; }
+  .presbtn { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; } .presbtn + .langbtn { margin-left: 0; } .presbtn span { color: var(--red); font-size: 11px; }
   /* brand */
   header { position: relative; isolation: isolate; }
   header::before { content: ""; position: absolute; inset: -40px -18px auto; height: 260px; background: radial-gradient(420px 200px at 15% 20%, rgba(232,65,66,.22), transparent 70%); pointer-events: none; z-index: -1; }
@@ -149,6 +150,7 @@
     <div class="brand">
       <img class="ava" src="/agent4/img/avalanche-white.svg" alt="Avalanche" width="1835" height="271" />
       <img class="t1" src="/agent4/img/team1-thailand.svg" alt="team1 Thailand" width="1870" height="208" />
+      <a class="langbtn presbtn" href="/agent4/present" title="Presentation mode"><span aria-hidden="true">▶</span> Slides</a>
       <button type="button" class="langbtn" id="langBtn" aria-label="Switch language / เปลี่ยนภาษา"><span class="en">ภาษาไทย</span><span class="th">English</span></button>
     </div>
     <h1><span class="en">Build your first app on Avalanche</span><span class="th">สร้างแอปแรกของคุณบน Avalanche</span></h1>

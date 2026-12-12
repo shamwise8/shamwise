@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Agent4 workshop slides · team1 Thailand</title>
+<meta name="description" content="Slides for the Agent4 workshop: build your first Avalanche app." />
+<meta name="theme-color" content="#0a0a0a" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="/favicon.svg" />
+<style>
+  :root { --bg:#0a0a0a; --panel:#141414; --line:#2a2a2a; --ink:#f5f5f5; --muted:#b4b4b4; --dim:#8a8a8a; --red:#E84142; --ok:#3ecf8e; --amber:#f0b44c; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { background: #000; color: var(--ink); overflow: hidden; font: 22px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "Leelawadee UI", sans-serif; }
+  html:not(.th) .th, html.th .en { display: none !important; }
+  a { color: inherit; }
+
+  /* A fixed 1280x720 stage scaled to fit any screen or projector */
+  #viewport { position: fixed; inset: 0; overflow: hidden; }
+  #stage { width: 1280px; height: 720px; position: absolute; left: 50%; top: 50%; transform-origin: center; }
+  .slide { position: absolute; inset: 0; padding: 64px 80px 84px; display: none; flex-direction: column; overflow: hidden;
+    background: radial-gradient(900px 480px at 8% -10%, rgba(232,65,66,.20), transparent 60%), var(--bg); }
+  .slide.on { display: flex; animation: in .28s ease-out; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .slide.on { animation: none; } }
+
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand .ava { height: 24px; } .brand .t1 { height: 20px; }
+  .corner { position: absolute; top: 30px; right: 40px; opacity: .55; }
+  .corner .ava { height: 14px; } .corner .t1 { height: 12px; }
+
+  .kicker { color: var(--red); font-size: 17px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; margin-bottom: 14px; }
+  h1 { font-size: 76px; line-height: 1.04; letter-spacing: -.02em; }
+  h2 { font-size: 50px; line-height: 1.1; letter-spacing: -.01em; margin-bottom: 30px; }
+  h3 { font-size: 26px; margin-bottom: 10px; }
+  p, li { color: var(--muted); }
+  b, strong { color: var(--ink); }
+  .lead { font-size: 28px; max-width: 900px; color: var(--muted); }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code { background: #222; border: 1px solid #333; border-radius: 8px; padding: 2px 10px; color: var(--ink); font-size: .92em; }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 28px 30px; }
+  .warn { border-color: rgba(232,65,66,.6); background: rgba(232,65,66,.10); }
+  .warn b { color: #ff8b8c; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .cols.wide-left { grid-template-columns: 1.05fr .95fr; align-items: center; }
+  .grow { flex: 1; min-height: 0; }
+
+  /* Numbered steps */
+  ol.steps { list-style: none; padding: 0; display: grid; gap: 22px; counter-reset: s var(--start, 0); }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 58px 1fr; gap: 20px; align-items: start; font-size: 28px; line-height: 1.35; color: var(--ink); }
+  ol.steps li::before { content: counter(s); width: 58px; height: 58px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; font-size: 26px; display: grid; place-items: center; }
+  ol.steps li small { display: block; color: var(--muted); font-size: 21px; margin-top: 4px; }
+  ul.plain { list-style: none; padding: 0; display: grid; gap: 12px; font-size: 25px; }
+  ul.plain li { padding-left: 34px; position: relative; color: var(--ink); }
+  ul.plain li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 800; }
+  ul.plain.no li::before { content: "✕"; color: var(--dim); }
+
+  .shot { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
+  .big-url { display: inline-flex; align-items: center; gap: 16px; background: #fff; color: #0a0a0a; border-radius: 18px; padding: 18px 30px; font-size: 40px; font-weight: 800; text-decoration: none; letter-spacing: -.01em; }
+  .big-url .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--red); }
+  .code-huge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 110px; font-weight: 800; letter-spacing: .08em; color: #fff; background: #1a1a1a; border: 2px dashed var(--red); border-radius: 24px; padding: 8px 40px; display: inline-block; }
+
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 8px; }
+  .flow .card { padding: 24px 20px; position: relative; }
+  .flow .n { width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; display: grid; place-items: center; margin-bottom: 16px; }
+  .flow b { font-size: 25px; display: block; line-height: 1.25; }
+  .flow small { display: block; color: var(--muted); font-size: 18px; margin-top: 8px; }
+
+  .examples { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .ex { text-decoration: none; display: block; }
+  .ex img { width: 100%; aspect-ratio: 1200/820; object-fit: cover; object-position: top; border-radius: 14px; border: 1px solid var(--line); display: block; }
+  .ex b { display: block; font-size: 23px; margin-top: 14px; }
+  .ex span { color: var(--dim); font-size: 17px; }
+
+  .ideas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .ideas .card { padding: 20px 22px; }
+  .ideas b { font-size: 23px; display: block; }
+  .ideas small { color: var(--muted); font-size: 18px; line-height: 1.35; display: block; margin-top: 6px; }
+
+  .fixes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; }
+  .fixes .card { padding: 20px 24px; }
+  .fixes .card > b { display: block; font-size: 23px; margin-bottom: 6px; }
+  .fixes p { font-size: 20px; }
+
+  .timer { display: inline-flex; align-items: center; gap: 16px; margin-top: 26px; }
+  .timer button, .bar button, .bar a { font: inherit; }
+  .timer button { background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 10px 22px; font-size: 20px; font-weight: 600; cursor: pointer; }
+  .timer output { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 44px; font-weight: 800; min-width: 150px; }
+
+  .title-slide { justify-content: center; }
+  .title-slide h1 { font-size: 92px; margin: 40px 0 22px; max-width: 1000px; }
+
+  /* Bottom bar, outside the scaled stage so it stays readable */
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 10px 14px; z-index: 10;
+    background: linear-gradient(transparent, rgba(0,0,0,.75)); opacity: .25; transition: opacity .2s; }
+  .bar:hover, .bar:focus-within, body.show-bar .bar { opacity: 1; }
+  .bar button, .bar a { background: rgba(30,30,30,.9); border: 1px solid #333; color: var(--ink); border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .bar button:hover, .bar a:hover { border-color: #666; }
+  .bar .count { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; min-width: 64px; text-align: center; }
+  .bar .sp { flex: 1; }
+  .bar .keys { color: var(--dim); font-size: 13px; }
+  @media (max-width: 700px) { .bar .keys { display: none; } }
+  #prog { position: fixed; left: 0; top: 0; height: 4px; background: var(--red); z-index: 11; transition: width .25s; }
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="viewport"><div id="stage">
+
+  <!-- 1 Title -->
+  <section class="slide title-slide">
+    <div class="brand">
+      <img class="ava" src="/agent4/img/avalanche-white.svg" alt="Avalanche" />
+      <img class="t1" src="/agent4/img/team1-thailand.svg" alt="team1 Thailand" />
+    </div>
+    <h1><span class="en">Build your first app on Avalanche</span><span class="th">สร้างแอปแรกของคุณบน Avalanche</span></h1>
+    <p class="lead"><span class="en">Describe an idea. Agent4 writes the smart contract and the page. Test it free, then put it live.</span><span class="th">เล่าไอเดียของคุณ แล้ว Agent4 จะเขียนสมาร์ตคอนแทรกต์และหน้าเว็บให้ ทดลองได้ฟรี แล้วค่อยขึ้นใช้งานจริง</span></p>
+    <div style="margin-top:44px; display:flex; align-items:center; gap:26px">
+      <a class="big-url" href="/agent4" target="_blank"><span class="dot"></span>shamwise.com/agent4</a>
+      <p style="font-size:22px"><span class="en">Open the manual on your laptop.<br>Everything today is in there.</span><span class="th">เปิดคู่มือบนโน้ตบุ๊กของคุณ<br>ทุกอย่างของวันนี้อยู่ในนั้น</span></p>
+    </div>
+  </section>
+
+  <!-- 2 Flow -->
+  <section class="slide">
+    <div class="kicker"><span class="en">Today</span><span class="th">วันนี้</span></div>
+    <h2><span class="en">From idea to live app, no coding</span><span class="th">จากไอเดียสู่แอปจริง ไม่ต้องเขียนโค้ด</span></h2>
+    <div class="flow">
+      <div class="card"><div class="n">1</div><b><span class="en">Pick an idea</span><span class="th">เลือกไอเดีย</span></b><small><span class="en">50 ready prompts</span><span class="th">พรอมต์พร้อมใช้ 50 แบบ</span></small></div>
+      <div class="card"><div class="n">2</div><b><span class="en">Paste the prompt</span><span class="th">วางพรอมต์</span></b><small><span class="en">into Agent4</span><span class="th">ลงใน Agent4</span></small></div>
+      <div class="card"><div class="n">3</div><b><span class="en">Answer questions</span><span class="th">ตอบคำถาม</span></b><small><span class="en">then wait 5–12 min</span><span class="th">แล้วรอ 5–12 นาที</span></small></div>
+      <div class="card"><div class="n">4</div><b><span class="en">Test in Preview</span><span class="th">ทดสอบใน Preview</span></b><small><span class="en">free test money</span><span class="th">ใช้เงินทดสอบฟรี</span></small></div>
+      <div class="card"><div class="n">5</div><b><span class="en">Deploy &amp; publish</span><span class="th">ดีพลอยและเผยแพร่</span></b><small><span class="en">live on Avalanche</span><span class="th">ขึ้นจริงบน Avalanche</span></small></div>
+    </div>
+    <p class="lead" style="margin-top:40px"><span class="en">Work in teams. One laptop per team is enough.</span><span class="th">ทำเป็นทีม ทีมละหนึ่งเครื่องก็พอ</span></p>
+  </section>
+
+  <!-- 3 Examples -->
+  <section class="slide">
+    <div class="kicker"><span class="en">Built with Agent4</span><span class="th">สร้างด้วย Agent4</span></div>
+    <h2><span class="en">What you can build today</span><span class="th">สิ่งที่คุณสร้างได้วันนี้</span></h2>
+    <div class="examples">
+      <a class="ex" href="https://first-block.a4w3.app" target="_blank" rel="noopener"><img src="/agent4/img/ex-first-block.jpg" alt="First Block" /><b>First Block</b><span><span class="en">Attendance badge</span><span class="th">เหรียญเข้าร่วมงาน</span></span></a>
+      <a class="ex" href="https://campus-guestbook.a4w3.app" target="_blank" rel="noopener"><img src="/agent4/img/ex-campus-guestbook.jpg" alt="Campus Guestbook" /><b>Campus Guestbook</b><span><span class="en">A message wall</span><span class="th">กำแพงข้อความ</span></span></a>
+      <a class="ex" href="https://lucky-draw.a4w3.app" target="_blank" rel="noopener"><img src="/agent4/img/ex-lucky-draw.jpg" alt="Lucky Draw" /><b>Lucky Draw</b><span><span class="en">A fair raffle</span><span class="th">จับฉลากที่ยุติธรรม</span></span></a>
+      <a class="ex" href="https://even-split.a4w3.app" target="_blank" rel="noopener"><img src="/agent4/img/ex-even-split.jpg" alt="Even Split" /><b>Even Split</b><span><span class="en">Split a bill in AVAX</span><span class="th">หารบิลด้วย AVAX</span></span></a>
+    </div>
+    <p class="lead" style="margin-top:34px; font-size:24px"><span class="en">Each one is a single prompt plus a few small changes. Click to open.</span><span class="th">แต่ละอันมาจากพรอมต์เดียว บวกการแก้เล็กน้อย กดเพื่อเปิดดู</span></p>
+  </section>
+
+  <!-- 4 What you need -->
+  <section class="slide">
+    <div class="kicker"><span class="en">Before we start</span><span class="th">ก่อนเริ่ม</span></div>
+    <h2><span class="en">What you need</span><span class="th">สิ่งที่ต้องมี</span></h2>
+    <div class="cols">
+      <div class="card">
+        <h3><span class="en">Bring</span><span class="th">เตรียมมา</span></h3>
+        <ul class="plain">
+          <li><span class="en">A laptop with Chrome</span><span class="th">โน้ตบุ๊กที่มี Chrome</span></li>
+          <li><span class="en">A Google account, or a passkey</span><span class="th">บัญชี Google หรือ passkey</span></li>
+          <li><span class="en">The Core wallet extension</span><span class="th">ส่วนขยาย Core wallet</span></li>
+          <li><span class="en">A charger</span><span class="th">ที่ชาร์จ</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="en">No need for</span><span class="th">ไม่ต้องมี</span></h3>
+        <ul class="plain no">
+          <li><span class="en">Coding skills</span><span class="th">ทักษะเขียนโค้ด</span></li>
+          <li>GitHub, Vercel, ChatGPT <span class="en">or</span><span class="th">หรือ</span> Claude</li>
+          <li><span class="en">Your own AVAX (we give you gas)</span><span class="th">AVAX ของตัวเอง (เราแจกค่าแก๊สให้)</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Core -->
+  <section class="slide">
+    <div class="kicker"><span class="en">Wallet</span><span class="th">วอลเล็ต</span></div>
+    <h2><span class="en">Set up Core</span><span class="th">ติดตั้ง Core</span></h2>
+    <div class="cols wide-left">
+      <ol class="steps">
+        <li><span><span class="en">Install the Core <b>browser extension</b></span><span class="th">ติดตั้ง<b>ส่วนขยาย</b> Core</span><small>core.app</small></span></li>
+        <li><span><span class="en">Sign up with your email</span><span class="th">สมัครด้วยอีเมล</span></span></li>
+        <li><span><span class="en"><b>Pin Core</b> to the Chrome toolbar</span><span class="th"><b>ปักหมุด Core</b> ไว้ที่แถบเครื่องมือ Chrome</span><small><span class="en">The puzzle icon, top right</span><span class="th">ไอคอนจิ๊กซอว์ มุมขวาบน</span></small></span></li>
+      </ol>
+      <div style="display:grid; gap:18px">
+        <div class="card"><p style="font-size:22px"><span class="en">Core on your phone isn't enough. Agent4 needs the extension in the same browser. MetaMask or Rabby also work.</span><span class="th">Core บนมือถืออย่างเดียวไม่พอ Agent4 ต้องใช้ส่วนขยายในเบราว์เซอร์เดียวกัน ใช้ MetaMask หรือ Rabby แทนได้</span></p></div>
+        <div class="card warn"><p style="font-size:22px"><span class="en"><b>Never type your recovery phrase into any site or chat.</b> Nobody needs it.</span><span class="th"><b>ห้ามพิมพ์ recovery phrase ลงในเว็บหรือแชตใดๆ</b> ไม่มีใครต้องใช้มัน</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Steps 1-3 -->
+  <section class="slide">
+    <div class="kicker"><span class="en">Steps 1–3</span><span class="th">ขั้นที่ 1–3</span></div>
+    <h2><span class="en">Sign in and get credits</span><span class="th">เข้าสู่ระบบและรับเครดิต</span></h2>
+    <div class="cols wide-left">
+      <ol class="steps">
+        <li><span><span class="en">Open</span><span class="th">เปิด</span> <b>web3.agent4.xyz</b><small><span class="en">Not agent4.xyz</span><span class="th">ไม่ใช่ agent4.xyz</span></small></span></li>
+        <li><span><span class="en"><b>Sign in</b> with Google, or a passkey</span><span class="th"><b>เข้าสู่ระบบ</b>ด้วย Google หรือ passkey</span></span></li>
+        <li><span><span class="en">Your name (top right) → <b>Redeem a coupon</b></span><span class="th">กดชื่อของคุณ (มุมขวาบน) → <b>Redeem a coupon</b></span><small><span class="en">One per team</span><span class="th">ทีมละคนก็พอ</span></small></span></li>
+      </ol>
+      <div style="text-align:center">
+        <div class="code-huge">TEAM1</div>
+        <img class="shot" src="/agent4/img/credits.jpg" alt="Redeem a coupon" style="margin-top:26px; max-height:260px; width:auto; max-width:100%; margin-left:auto; margin-right:auto" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Ideas -->
+  <section class="slide">
+    <div class="kicker"><span class="en">Pick an idea</span><span class="th">เลือกไอเดีย</span></div>
+    <h2><span class="en">50 ideas, each with a ready prompt</span><span class="th">50 ไอเดีย พร้อมพรอมต์ให้คัดลอก</span></h2>
+    <div class="ideas">
+      <div class="card"><b>Busker Tip Jar</b><small><span class="en">Tip a campus musician with one tap</span><span class="th">ทิปนักดนตรีในมหาลัยได้ในคลิกเดียว</span></small></div>
+      <div class="card"><b>Mookata Bill Splitter</b><small><span class="en">Split a group dinner and see who paid</span><span class="th">หารค่าอาหารกลุ่ม และดูว่าใครจ่ายแล้ว</span></small></div>
+      <div class="card"><b>Lost &amp; Found Board</b><small><span class="en">Post what you lost or found on campus</span><span class="th">โพสต์ของหายหรือของที่เจอในมหาลัย</span></small></div>
+      <div class="card"><b>Club Vote</b><small><span class="en">One member, one vote</span><span class="th">สมาชิกหนึ่งคน หนึ่งเสียง</span></small></div>
+      <div class="card"><b>Coffee Stamp Card</b><small><span class="en">9 stamps get a free drink</span><span class="th">สะสม 9 แสตมป์ รับเครื่องดื่มฟรี</span></small></div>
+      <div class="card"><b>Event Ticket NFT</b><small><span class="en">A ticket you own, marked used at the door</span><span class="th">ตั๋วที่คุณเป็นเจ้าของ สแกนใช้ที่หน้างาน</span></small></div>
+    </div>
+    <p class="lead" style="margin-top:30px; font-size:25px"><span class="en">Find them all at</span><span class="th">ดูทั้งหมดที่</span> <b>shamwise.com/agent4</b> → <b><span class="en">50 ideas</span><span class="th">50 ไอเดีย</span></b>. <span class="en">Copy a prompt, change the details to fit your club.</span><span class="th">คัดลอกพรอมต์ แล้วปรับให้เข้ากับชมรมของคุณ</span></p>
+  </section>
+
+  <!-- 8 Steps 4-6 -->
+  <section class="slide">
+    <div class="kicker"><span class="en">Steps 4–6</span><span class="th">ขั้นที่ 4–6</span></div>
+    <h2><span class="en">Let Agent4 build it</span><span class="th">ให้ Agent4 สร้างให้</span></h2>
+    <ol class="steps" style="--start:3">
+      <li><span><span class="en"><b>Paste your prompt</b> and press <b>↑</b></span><span class="th"><b>วางพรอมต์</b> แล้วกด <b>↑</b></span><small><span class="en">Enter doesn't send</span><span class="th">กด Enter ไม่ส่ง</span></small></span></li>
+      <li><span><span class="en"><b>Answer the question card</b>, then press <b>Send answers</b></span><span class="th"><b>ตอบการ์ดคำถาม</b> แล้วกด <b>Send answers</b></span><small><span class="en">If it looks stuck, it's probably waiting for you here</span><span class="th">ถ้าดูเหมือนค้าง มักจะรอให้คุณตอบตรงนี้</span></small></span></li>
+      <li><span><span class="en"><b>Wait 5–12 minutes</b> while it builds</span><span class="th"><b>รอ 5–12 นาที</b>ระหว่างที่มันสร้าง</span><small><span class="en">Good time to read your idea's prompt again</span><span class="th">ระหว่างนี้ลองอ่านพรอมต์ของคุณอีกรอบ</span></small></span></li>
+    </ol>
+    <div class="timer" data-timer>
+      <button type="button" data-start><span class="en">Start build timer</span><span class="th">เริ่มจับเวลา</span></button>
+      <output>0:00</output>
+      <button type="button" data-reset hidden><span class="en">Reset</span><span class="th">รีเซ็ต</span></button>
+    </div>
+  </section>
+
+  <!-- 9 Steps 7-9 -->
+  <section class="slide">
+    <div class="kicker"><span class="en">Steps 7–9</span><span class="th">ขั้นที่ 7–9</span></div>
+    <h2><span class="en">Test it for free</span><span class="th">ทดสอบฟรี</span></h2>
+    <div class="cols wide-left">
+      <ol class="steps" style="--start:6">
+        <li><span><span class="en">Open <b>Preview</b> → <b>Start preview</b></span><span class="th">เปิด <b>Preview</b> → <b>Start preview</b></span></span></li>
+        <li><span><span class="en">Turn on <b>Wallet · local chain</b></span><span class="th">เปิด <b>Wallet · local chain</b></span><small><span class="en">Free test money, nothing real</span><span class="th">เงินทดสอบฟรี ไม่ใช่เงินจริง</span></small></span></li>
+        <li><span><span class="en"><b>Ask for changes</b> in the chat</span><span class="th"><b>พิมพ์ขอแก้</b>ในแชต</span><small>"make the button green"</small></span></li>
+      </ol>
+      <img class="shot" src="/agent4/img/preview.jpg" alt="Preview with the Wallet button" />
+    </div>
+  </section>
+
+  <!-- 10 Gas -->
+  <section class="slide">
+    <div class="kicker"><span class="en">Step 10</span><span class="th">ขั้นที่ 10</span></div>
+    <h2><span class="en">Get free gas</span><span class="th">รับค่าแก๊สฟรี</span></h2>
+    <div class="cols wide-left">
+      <div>
+        <a class="big-url" href="/gas" target="_blank"><span class="dot"></span>shamwise.com/gas</a>
+        <ul class="plain" style="margin-top:34px">
+          <li><span class="en">Paste your <b>Core address</b></span><span class="th">วาง<b>ที่อยู่ Core</b> ของคุณ</span></li>
+          <li><span class="en">Code</span><span class="th">โค้ด</span> <code>TEAM1</code></li>
+          <li><span class="en">You get <b>0.03 AVAX</b>, enough to deploy</span><span class="th">ได้รับ <b>0.03 AVAX</b> พอสำหรับดีพลอย</span></li>
+        </ul>
+      </div>
+      <div style="display:grid; gap:18px">
+        <div class="card"><p style="font-size:22px"><span class="en"><b>Shows 0?</b> Switch Core's network to <b>Avalanche C-Chain</b>.</span><span class="th"><b>ขึ้น 0?</b> เปลี่ยนเครือข่ายใน Core เป็น <b>Avalanche C-Chain</b></span></p></div>
+        <div class="card"><p style="font-size:22px"><span class="en"><b>One claim per wallet.</b> Deploy from the wallet that claimed.</span><span class="th"><b>รับได้วอลเล็ตละครั้ง</b> ดีพลอยจากวอลเล็ตที่รับค่าแก๊ส</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 Deploy -->
+  <section class="slide">
+    <div class="kicker"><span class="en">Steps 11–12</span><span class="th">ขั้นที่ 11–12</span></div>
+    <h2><span class="en">Go live</span><span class="th">ขึ้นใช้งานจริง</span></h2>
+    <ol class="steps" style="--start:10">
+      <li><span><b>Deploy</b> → <b>Connect wallet</b> → <b>Core</b> → <b>Sign</b><small><span class="en">Approve in Core, then wait for <b>Confirmed</b>. Don't reload meanwhile.</span><span class="th">กดยืนยันใน Core แล้วรอจนขึ้น <b>Confirmed</b> ระหว่างนั้นห้ามรีโหลดหน้า</span></small></span></li>
+      <li><span><b>Publish</b> → <b>Publish</b><small><span class="en">You get a link like <b>your-app.a4w3.app</b> to share</span><span class="th">คุณจะได้ลิงก์ เช่น <b>your-app.a4w3.app</b> ไว้แชร์</span></small></span></li>
+    </ol>
+    <img class="shot" src="/agent4/img/deploy.jpg" alt="The Deploy panel" style="margin-top:30px; height:250px; object-fit:cover; object-position:top" />
+  </section>
+
+  <!-- 12 Submit -->
+  <section class="slide">
+    <div class="kicker"><span class="en">Step 13</span><span class="th">ขั้นที่ 13</span></div>
+    <h2><span class="en">Submit your project</span><span class="th">ส่งผลงาน</span></h2>
+    <div class="cols wide-left">
+      <div>
+        <a class="big-url" href="/agent4#submit" target="_blank"><span class="dot"></span>shamwise.com/agent4</a>
+        <p class="lead" style="margin-top:22px; font-size:24px"><span class="en">Scroll to <b>Submit</b>. One per team.</span><span class="th">เลื่อนไปที่ <b>ส่งผลงาน</b> ทีมละหนึ่งครั้ง</span></p>
+      </div>
+      <div class="card">
+        <h3><span class="en">You'll need</span><span class="th">สิ่งที่ต้องใช้</span></h3>
+        <ul class="plain">
+          <li><span class="en">Team and project name</span><span class="th">ชื่อทีมและชื่อโปรเจกต์</span></li>
+          <li><span class="en">Your a4w3.app link</span><span class="th">ลิงก์ a4w3.app ของคุณ</span></li>
+          <li><span class="en">Contract address</span><span class="th">ที่อยู่คอนแทรกต์</span> <small style="color:var(--dim)"><span class="en">(Deploy panel)</span><span class="th">(ในแผง Deploy)</span></small></li>
+          <li><span class="en">The wallet that deployed it</span><span class="th">วอลเล็ตที่ใช้ดีพลอย</span> <small style="color:var(--dim)"><span class="en">(kept private)</span><span class="th">(ไม่เปิดเผย)</span></small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 Fixes -->
+  <section class="slide">
+    <div class="kicker"><span class="en">Stuck?</span><span class="th">ติดปัญหา?</span></div>
+    <h2><span class="en">Quick fixes</span><span class="th">วิธีแก้ด่วน</span></h2>
+    <div class="fixes">
+      <div class="card"><b><span class="en">The agent seems stuck</span><span class="th">เอเจนต์ดูเหมือนค้าง</span></b><p><span class="en">Answer the question card → <b>Send answers</b></span><span class="th">ตอบการ์ดคำถาม → <b>Send answers</b></span></p></div>
+      <div class="card"><b><span class="en">Wallet missing in Connect wallet</span><span class="th">กด Connect wallet แล้วไม่เจอวอลเล็ต</span></b><p><span class="en">Unlock Core and refresh the page</span><span class="th">ปลดล็อก Core แล้วรีเฟรชหน้า</span></p></div>
+      <div class="card"><b><span class="en">Wallet popup doesn't appear</span><span class="th">หน้าต่างวอลเล็ตไม่ขึ้น</span></b><p><span class="en">Click the Core icon in the toolbar</span><span class="th">กดไอคอน Core ที่แถบเครื่องมือ</span></p></div>
+      <div class="card"><b>"Could not read … from Avalanche"</b><p><span class="en">Turn on <b>Wallet · local chain</b> in Preview</span><span class="th">เปิด <b>Wallet · local chain</b> ใน Preview</span></p></div>
+      <div class="card"><b>"The code changed after this plan was written"</b><p><span class="en">Type: <b>write the deploy plan again</b></span><span class="th">พิมพ์ว่า <b>write the deploy plan again</b></span></p></div>
+      <div class="card"><b><span class="en">Thai text gets cut off</span><span class="th">ข้อความภาษาไทยถูกตัด</span></b><p><span class="en">Type: <b>count characters, not bytes</b></span><span class="th">พิมพ์ว่า <b>count characters, not bytes</b></span></p></div>
+    </div>
+    <p class="lead" style="margin-top:24px; font-size:23px"><span class="en">Still stuck? Raise your hand. A mentor will come over.</span><span class="th">ยังติดอยู่? ยกมือได้เลย พี่เมนเทอร์จะไปช่วย</span></p>
+  </section>
+
+  <!-- 14 Thanks -->
+  <section class="slide title-slide">
+    <div class="brand">
+      <img class="ava" src="/agent4/img/avalanche-white.svg" alt="Avalanche" />
+      <img class="t1" src="/agent4/img/team1-thailand.svg" alt="team1 Thailand" />
+    </div>
+    <h1 style="font-size:80px"><span class="en">You shipped an app on Avalanche</span><span class="th">คุณสร้างแอปบน Avalanche สำเร็จแล้ว</span></h1>
+    <div class="cols" style="margin-top:10px; max-width:1060px">
+      <div class="card"><h3><span class="en">Keep building</span><span class="th">สร้างต่อ</span></h3><p style="font-size:22px"><span class="en">Sign in to Agent4 any time. Your projects are still there.</span><span class="th">เข้าสู่ระบบ Agent4 ได้ทุกเมื่อ โปรเจกต์ของคุณยังอยู่</span></p></div>
+      <div class="card"><h3><span class="en">Learn next</span><span class="th">เรียนรู้ต่อ</span></h3><p style="font-size:22px">Avalanche Builder Hub<br><b>go.team1.network/thailand-builder</b></p></div>
+    </div>
+  </section>
+
+</div></div>
+
+<div class="bar" role="toolbar" aria-label="Slide controls">
+  <button type="button" id="prev" aria-label="Previous slide">←</button>
+  <span class="count" id="count" aria-live="polite"></span>
+  <button type="button" id="next" aria-label="Next slide">→</button>
+  <span class="sp"></span>
+  <span class="keys"><span class="en">← → move · F fullscreen · T Thai</span><span class="th">← → เลื่อน · F เต็มจอ · T ภาษา</span></span>
+  <button type="button" id="lang"><span class="en">ภาษาไทย</span><span class="th">English</span></button>
+  <button type="button" id="fs"><span class="en">Fullscreen</span><span class="th">เต็มจอ</span></button>
+  <a href="/agent4"><span class="en">Manual</span><span class="th">คู่มือ</span></a>
+</div>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll(".slide")];
+  const stage = document.getElementById("stage");
+  const N = slides.length;
+  let i = 0;
+
+  // Language, shared with the manual
+  function setLang(l) {
+    document.documentElement.classList.toggle("th", l === "th");
+    document.documentElement.lang = l;
+    try { localStorage.setItem("a4lang", l); } catch {}
+  }
+  const q = new URLSearchParams(location.search).get("lang");
+  let lang = q === "th" || q === "en" ? q : null;
+  if (!lang) { try { const v = localStorage.getItem("a4lang"); if (v === "th" || v === "en") lang = v; } catch {} }
+  setLang(lang || ((navigator.language || "").toLowerCase().startsWith("th") ? "th" : "en"));
+  const toggleLang = () => setLang(document.documentElement.classList.contains("th") ? "en" : "th");
+
+  // Fit the 1280x720 stage to the window
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    stage.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+  }
+  addEventListener("resize", fit); fit();
+
+  function go(n, push = true) {
+    i = Math.max(0, Math.min(N - 1, n));
+    slides.forEach((s, k) => s.classList.toggle("on", k === i));
+    document.getElementById("count").textContent = (i + 1) + " / " + N;
+    document.getElementById("prog").style.width = ((i + 1) / N * 100) + "%";
+    if (push) history.replaceState(null, "", "#" + (i + 1));
+  }
+  const fromHash = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= N ? n - 1 : 0; };
+  addEventListener("hashchange", () => go(fromHash(), false));
+  go(fromHash(), false);
+
+  const next = () => go(i + 1), prev = () => go(i - 1);
+  document.getElementById("next").onclick = next;
+  document.getElementById("prev").onclick = prev;
+  document.getElementById("lang").onclick = toggleLang;
+  function fullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+  }
+  document.getElementById("fs").onclick = fullscreen;
+
+  addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const el = e.target instanceof Element ? e.target : document.body;
+    if (el.closest("input, textarea")) return;
+    const k = e.key;
+    if (k === "ArrowRight" || k === "PageDown" || k === " " || k === "ArrowDown" || k === "Enter" && !el.closest("button, a")) { e.preventDefault(); next(); }
+    else if (k === "ArrowLeft" || k === "PageUp" || k === "ArrowUp" || k === "Backspace") { e.preventDefault(); prev(); }
+    else if (k === "Home") go(0);
+    else if (k === "End") go(N - 1);
+    else if (k === "f" || k === "F") fullscreen();
+    else if (k === "t" || k === "T") toggleLang();
+    else if (/^[1-9]$/.test(k)) go(+k - 1);
+  });
+
+  // Swipe on phones and tablets
+  let x0 = null;
+  addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) dx < 0 ? next() : prev();
+  });
+
+  // Show the control bar briefly when the mouse moves
+  let hideT;
+  addEventListener("mousemove", () => {
+    document.body.classList.add("show-bar");
+    clearTimeout(hideT); hideT = setTimeout(() => document.body.classList.remove("show-bar"), 2000);
+  });
+
+  // Build timer
+  document.querySelectorAll("[data-timer]").forEach(t => {
+    const out = t.querySelector("output"), start = t.querySelector("[data-start]"), reset = t.querySelector("[data-reset]");
+    let t0 = null, iv = null;
+    const tick = () => { const s = Math.floor((Date.now() - t0) / 1000); out.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); out.style.color = s >= 720 ? "var(--amber)" : ""; };
+    start.onclick = () => { if (iv) return; t0 = Date.now(); iv = setInterval(tick, 1000); tick(); start.hidden = true; reset.hidden = false; };
+    reset.onclick = () => { clearInterval(iv); iv = null; out.textContent = "0:00"; out.style.color = ""; start.hidden = false; reset.hidden = true; };
+  });
+})();
+</script>
+</body>
+</html>
