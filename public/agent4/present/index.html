@@ -6,6 +6,15 @@
 <title>Agent4 workshop slides · team1 Thailand</title>
 <meta name="description" content="Slides for the Agent4 workshop: build your first Avalanche app." />
 <meta name="theme-color" content="#0a0a0a" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Agent4 workshop slides · team1 Thailand" />
+<meta property="og:description" content="Slides for the Agent4 workshop: build your first Avalanche app." />
+<meta property="og:url" content="https://www.shamwise.com/agent4/present" />
+<meta property="og:image" content="https://www.shamwise.com/agent4/img/first-block-ku.jpg" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://www.shamwise.com/agent4/img/first-block-ku.jpg" />
 <meta name="robots" content="noindex" />
 <link rel="icon" href="/favicon.svg" />
 <style>
@@ -96,6 +105,9 @@
   .qr img { width: 290px; height: 290px; display: block; background: #fff; padding: 18px; border-radius: 22px; box-shadow: 0 0 0 1px #333, 0 20px 60px rgba(232,65,66,.18); }
   .qr figcaption { margin-top: 14px; font-size: 20px; font-weight: 700; color: var(--ink); }
   .title-slide.with-qr h1, .title-slide.with-qr .lead, .title-slide.with-qr .cols { max-width: 780px !important; }
+  .cover { padding: 0; background: #000; }
+  body.on-cover .bar:not(:hover):not(:focus-within), body.on-cover #prog { opacity: 0; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
   /* Bottom bar, outside the scaled stage so it stays readable */
   .bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 10px 14px; z-index: 10;
     background: linear-gradient(transparent, rgba(0,0,0,.75)); opacity: .25; transition: opacity .2s; }
@@ -112,6 +124,11 @@
 <body>
 <div id="prog"></div>
 <div id="viewport"><div id="stage">
+
+  <!-- 0 Cover -->
+  <section class="slide cover">
+    <img src="/agent4/img/first-block-ku.webp" alt="The First Block, Kasetsart University. Sat 12 Dec, 11:00 to 16:00, Bangkok. team1 Thailand x Kasetsart University Blockchain Club. Partners: Agent4 and Tangem." />
+  </section>
 
   <!-- 1 Title -->
   <section class="slide title-slide with-qr">
@@ -349,7 +366,7 @@
   <span class="count" id="count" aria-live="polite"></span>
   <button type="button" id="next" aria-label="Next slide">→</button>
   <span class="sp"></span>
-  <span class="keys"><span class="en">← → move · F fullscreen · T Thai</span><span class="th">← → เลื่อน · F เต็มจอ · T ภาษา</span></span>
+  <span class="keys"><span class="en">← → move · P photo screen · F fullscreen · T Thai</span><span class="th">← → เลื่อน · P หน้าถ่ายรูป · F เต็มจอ · T ภาษา</span></span>
   <button type="button" id="lang"><span class="en">ภาษาไทย</span><span class="th">English</span></button>
   <button type="button" id="fs"><span class="en">Fullscreen</span><span class="th">เต็มจอ</span></button>
   <a href="/agent4"><span class="en">Manual</span><span class="th">คู่มือ</span></a>
@@ -384,6 +401,7 @@
   function go(n, push = true) {
     i = Math.max(0, Math.min(N - 1, n));
     slides.forEach((s, k) => s.classList.toggle("on", k === i));
+    document.body.classList.toggle("on-cover", slides[i].classList.contains("cover"));
     document.getElementById("count").textContent = (i + 1) + " / " + N;
     document.getElementById("prog").style.width = ((i + 1) / N * 100) + "%";
     if (push) history.replaceState(null, "", "#" + (i + 1));
@@ -413,6 +431,7 @@
     else if (k === "End") go(N - 1);
     else if (k === "f" || k === "F") fullscreen();
     else if (k === "t" || k === "T") toggleLang();
+    else if (k === "p" || k === "P") go(0);
     else if (/^[1-9]$/.test(k)) go(+k - 1);
   });
 
