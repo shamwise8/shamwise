@@ -90,8 +90,12 @@
   .timer output { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 44px; font-weight: 800; min-width: 150px; }
 
   .title-slide { justify-content: center; }
-  .title-slide h1 { font-size: 92px; margin: 40px 0 22px; max-width: 1000px; }
+  .title-slide h1 { font-size: 84px; margin: 40px 0 22px; max-width: 1000px; }
 
+  .qr { position: absolute; right: 80px; top: 50%; transform: translateY(-50%); margin: 0; text-align: center; }
+  .qr img { width: 290px; height: 290px; display: block; background: #fff; padding: 18px; border-radius: 22px; box-shadow: 0 0 0 1px #333, 0 20px 60px rgba(232,65,66,.18); }
+  .qr figcaption { margin-top: 14px; font-size: 20px; font-weight: 700; color: var(--ink); }
+  .title-slide.with-qr h1, .title-slide.with-qr .lead, .title-slide.with-qr .cols { max-width: 780px !important; }
   /* Bottom bar, outside the scaled stage so it stays readable */
   .bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 10px 14px; z-index: 10;
     background: linear-gradient(transparent, rgba(0,0,0,.75)); opacity: .25; transition: opacity .2s; }
@@ -110,7 +114,9 @@
 <div id="viewport"><div id="stage">
 
   <!-- 1 Title -->
-  <section class="slide title-slide">
+  <section class="slide title-slide with-qr">
+    <figure class="qr"><img src="/agent4/img/qr-agent4.svg" alt="QR code for shamwise.com/agent4" /><figcaption><span class="en">Scan for the manual</span><span class="th">สแกนเพื่อเปิดคู่มือ</span></figcaption></figure>
+
     <div class="brand">
       <img class="ava" src="/agent4/img/avalanche-white.svg" alt="Avalanche" />
       <img class="t1" src="/agent4/img/team1-thailand.svg" alt="team1 Thailand" />
@@ -322,7 +328,9 @@
   </section>
 
   <!-- 14 Thanks -->
-  <section class="slide title-slide">
+  <section class="slide title-slide with-qr">
+    <figure class="qr"><img src="/agent4/img/qr-agent4.svg" alt="QR code for shamwise.com/agent4" /><figcaption><span class="en">Scan for the manual</span><span class="th">สแกนเพื่อเปิดคู่มือ</span></figcaption></figure>
+
     <div class="brand">
       <img class="ava" src="/agent4/img/avalanche-white.svg" alt="Avalanche" />
       <img class="t1" src="/agent4/img/team1-thailand.svg" alt="team1 Thailand" />
