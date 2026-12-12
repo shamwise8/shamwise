@@ -46,6 +46,7 @@ async function creatorOf(contract) {
 // Corrected live links, keyed by contract (lowercase), for teams that submitted a wrong link
 const LINK_FIX = {
   "0xb4209482f07e029ca62ab38d2de0a0211e57e980": "https://nisit-map.a4w3.app", // NisitKUmap
+  "0xe24f9523e6e9017dc23e658bd9a5ccd1a0fe9016": "https://bahtbridge.a4w3.app", // Bahtbridge (was a sandbox preview link)
 };
 
 export default async function handler(req, res) {
