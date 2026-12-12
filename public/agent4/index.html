@@ -11,16 +11,16 @@
   :root { --bg:#0a0a0a; --panel:#131313; --panel2:#181818; --line:#2a2a2a; --ink:#f5f5f5; --muted:#b0b0b0; --dim:#8a8a8a; --red:#E84142; --ok:#3ecf8e; --amber:#f0b44c; }
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: 64px; }
-  body { background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "Leelawadee UI", sans-serif; }
   a { color: var(--ink); text-underline-offset: 3px; }
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 18px; }
   nav { position: sticky; top: 0; z-index: 5; background: rgba(10,10,10,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   nav .wrap { display: flex; gap: 4px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
   nav a { flex: none; color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 11px; border-radius: 999px; }
   nav a:hover { color: var(--ink); background: var(--panel); }
-  header { padding: 44px 0 8px; }
+  header { padding: 36px 0 8px; }
   .kicker { color: var(--red); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
-  h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.1; margin: 8px 0 12px; letter-spacing: -.01em; }
+  h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.15; margin: 22px 0 12px; letter-spacing: -.01em; }
   h2 { font-size: 24px; line-height: 1.2; margin: 0 0 6px; }
   h3 { font-size: 17px; margin: 0 0 4px; }
   section { padding: 40px 0 8px; }
@@ -43,6 +43,22 @@
   code { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: var(--ink); }
   .warn { border-color: #5a2424; background: #1a1010; }
   .warn b { color: #ff8a8a; }
+  /* language */
+  html:not(.th) .th, html.th .en { display: none !important; }
+  .langbtn { flex: none; margin-left: auto; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .langbtn:hover { border-color: #555; }
+  /* brand */
+  header { position: relative; isolation: isolate; }
+  header::before { content: ""; position: absolute; inset: -40px -18px auto; height: 260px; background: radial-gradient(420px 200px at 15% 20%, rgba(232,65,66,.22), transparent 70%); pointer-events: none; z-index: -1; }
+  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  @media (max-width: 480px) { .brand img { height: 15px; } .brand img + .x + img { height: 13px; } .langbtn { padding: 5px 11px; font-size: 13px; } }
+  .brand img { height: 20px; width: auto; }
+  .brand img + .x + img { height: 17px; }
+  .brand .x { color: var(--dim); font-size: 14px; }
+  .brand.small { margin-bottom: 12px; opacity: .8; }
+  .brand.small img { height: 14px; } .brand.small img + .x + img { height: 12px; }
+  .flow { margin-top: 16px; font-size: 15px; }
+  .tips { margin-top: 14px; }
   /* step ticks */
   .stepbtn { position: absolute; left: 10px; top: 7px; width: 38px; height: 38px; border-radius: 50%; background: transparent; border: 0; cursor: pointer; }
   .stepbtn:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
@@ -54,7 +70,7 @@
   .progress .bar i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .2s; }
   .progress button { background: none; border: 0; color: var(--dim); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; padding: 4px; }
   .hint { font-size: 13px; color: var(--dim); margin-top: 6px; }
-  .shot { display: block; width: 100%; max-width: 560px; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; }
+  .shot { display: block; width: 100%; height: auto; max-width: 560px; margin-top: 10px; border: 1px solid var(--line); border-radius: 10px; }
   /* ideas */
   .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .tools input { flex: 1 1 240px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); font: inherit; border-radius: 10px; padding: 10px 12px; }
@@ -92,12 +108,12 @@
   .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin-top: 14px; }
   .links a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; }
   .links a:hover { border-color: #444; }
-  .links span { display: block; font-size: 13px; color: var(--dim); }
+  .links small { display: block; font-size: 13px; color: var(--dim); }
   .quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 18px; }
   .quick a { display: block; text-align: center; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 12px; background: var(--panel); border: 1px solid var(--line); }
   .quick a.main { background: var(--red); border-color: var(--red); color: #fff; }
-  .quick span { display: block; font-weight: 400; font-size: 12px; color: var(--dim); }
-  .quick a.main span { color: #ffd9d9; }
+  .quick small { display: block; font-weight: 400; font-size: 12px; color: var(--dim); }
+  .quick a.main small { color: #ffd9d9; }
   .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 12px; }
   form label { display: block; font-size: 14px; color: var(--muted); margin-top: 12px; }
   form label small { color: var(--dim); font-size: 12px; }
@@ -119,125 +135,117 @@
 </head>
 <body>
 <nav aria-label="Sections"><div class="wrap">
-  <a href="#start">Start</a>
-  <a href="#need">What you need</a>
-  <a href="#wallet">Wallet</a>
-  <a href="#steps">Steps</a>
-  <a href="#ideas">50 ideas</a>
-  <a href="#polish">Make it yours</a>
-  <a href="#submit">Submit</a>
+  <a href="#start"><span class="en">Start</span><span class="th">เริ่ม</span></a>
+  <a href="#need"><span class="en">What you need</span><span class="th">สิ่งที่ต้องมี</span></a>
+  <a href="#wallet"><span class="en">Wallet</span><span class="th">วอลเล็ต</span></a>
+  <a href="#steps"><span class="en">Steps</span><span class="th">ขั้นตอน</span></a>
+  <a href="#ideas"><span class="en">50 ideas</span><span class="th">50 ไอเดีย</span></a>
+  <a href="#polish"><span class="en">Own idea</span><span class="th">ไอเดียของคุณ</span></a>
+  <a href="#submit"><span class="en">Submit</span><span class="th">ส่งผลงาน</span></a>
   <a href="#faq">FAQ</a>
-  <a href="#links">Links</a>
+  <a href="#links"><span class="en">Links</span><span class="th">ลิงก์</span></a>
 </div></nav>
 
 <main class="wrap">
   <header id="start">
-    <div class="kicker">team1 Thailand · Build day</div>
-    <h1>Build your first app on Avalanche</h1>
-    <p class="lead">You describe an idea in plain English. Agent4 writes the smart contract, tests it, designs the page and builds it. You try it for free, then put it live on Avalanche.</p>
+    <div class="brand">
+      <img src="/agent4/img/team1-thailand.svg" alt="team1 Thailand" width="1870" height="208" />
+      <span class="x">×</span>
+      <img src="/agent4/img/avalanche.svg" alt="Avalanche" width="1835" height="271" />
+      <button type="button" class="langbtn" id="langBtn" aria-label="Switch language / เปลี่ยนภาษา"><span class="en">ภาษาไทย</span><span class="th">English</span></button>
+    </div>
+    <h1><span class="en">Build your first app on Avalanche</span><span class="th">สร้างแอปแรกของคุณบน Avalanche</span></h1>
+    <p class="lead en">Describe an idea. Agent4 writes the smart contract and the page. Test it free, then put it live.</p>
+    <p class="lead th">เล่าไอเดียของคุณ แล้ว Agent4 จะเขียนสมาร์ตคอนแทรกต์และหน้าเว็บให้ ทดลองได้ฟรี แล้วค่อยขึ้นใช้งานจริง</p>
     <div class="quick">
-      <a class="main" href="https://web3.agent4.xyz" target="_blank" rel="noopener">Open Agent4<span>web3.agent4.xyz</span></a>
-      <a href="/gas">Get gas<span>0.03 AVAX per wallet</span></a>
-      <a href="#ideas">50 ideas<span>copy a prompt</span></a>
-      <a href="#submit">Submit<span>your deployed project</span></a>
-      <a href="#faq">FAQ<span>stuck? look here</span></a>
+      <a class="main" href="https://web3.agent4.xyz" target="_blank" rel="noopener"><span class="en">Open Agent4</span><span class="th">เปิด Agent4</span><small>web3.agent4.xyz</small></a>
+      <a href="/gas"><span class="en">Get gas</span><span class="th">รับค่าแก๊ส</span><small><span class="en">0.03 AVAX per wallet</span><span class="th">0.03 AVAX ต่อวอลเล็ต</span></small></a>
+      <a href="#ideas"><span class="en">50 ideas</span><span class="th">50 ไอเดีย</span><small><span class="en">copy a prompt</span><span class="th">คัดลอกพรอมต์</span></small></a>
+      <a href="#submit"><span class="en">Submit</span><span class="th">ส่งผลงาน</span><small><span class="en">your project</span><span class="th">โปรเจกต์ของคุณ</span></small></a>
     </div>
-    <div class="card">
-      <p><b>The whole day in one line:</b> pick an idea below → paste its prompt into <a href="https://web3.agent4.xyz" target="_blank" rel="noopener">web3.agent4.xyz</a> → answer the agent's questions → try it in Preview → deploy and share.</p>
-      <p>No coding needed. A first working app takes about 10 minutes. Spend the rest of the time making it yours.</p>
-    </div>
+    <p class="flow en">Pick an idea → paste the prompt → answer questions → test in Preview → deploy. No coding needed.</p>
+    <p class="flow th">เลือกไอเดีย → วางพรอมต์ → ตอบคำถาม → ทดสอบใน Preview → ดีพลอย ไม่ต้องเขียนโค้ด</p>
   </header>
 
   <section id="need">
-    <h2>What you need</h2>
+    <h2><span class="en">What you need</span><span class="th">สิ่งที่ต้องมี</span></h2>
     <div class="grid2">
       <div class="card">
-        <h3>Bring</h3>
+        <h3><span class="en">Bring</span><span class="th">เตรียมมา</span></h3>
         <ul class="plain">
-          <li>A <b>laptop with Chrome</b> (Brave or Edge also work). One per team is enough.</li>
-          <li>A <b>Google account</b>, or a laptop with fingerprint or screen lock for a passkey.</li>
-          <li>The <b>Core wallet extension</b> in that Chrome. Install it before the day: see below.</li>
-          <li>A charger, and a phone hotspot in case the wifi is slow.</li>
+          <li><span class="en">A laptop with Chrome (one per team)</span><span class="th">โน้ตบุ๊กที่มี Chrome (ทีมละเครื่องก็พอ)</span></li>
+          <li><span class="en">A Google account, or a passkey</span><span class="th">บัญชี Google หรือ passkey</span></li>
+          <li><span class="en">The Core wallet extension (below)</span><span class="th">ส่วนขยาย Core wallet (ดูด้านล่าง)</span></li>
+          <li><span class="en">A charger</span><span class="th">ที่ชาร์จ</span></li>
         </ul>
       </div>
       <div class="card">
-        <h3>You don't need</h3>
+        <h3><span class="en">No need for</span><span class="th">ไม่ต้องมี</span></h3>
         <ul class="plain">
-          <li>Coding skills</li>
-          <li>GitHub or Vercel</li>
-          <li>A code editor or terminal</li>
-          <li>A ChatGPT or Claude account</li>
-          <li>Your own AVAX (we give you gas)</li>
+          <li><span class="en">Coding skills</span><span class="th">ทักษะเขียนโค้ด</span></li>
+          <li>GitHub, Vercel, ChatGPT <span class="en">or</span><span class="th">หรือ</span> Claude</li>
+          <li><span class="en">Your own AVAX (we give you gas)</span><span class="th">AVAX ของตัวเอง (เราแจกค่าแก๊สให้)</span></li>
         </ul>
       </div>
     </div>
   </section>
 
   <section id="wallet">
-    <h2>Set up your wallet (before the day)</h2>
-    <p>You only need the wallet at the end, to put your app live. Building and testing need no wallet.</p>
-    <div class="progress" data-for="w"><span></span><div class="bar"><i></i></div><button type="button">Reset</button></div>
+    <h2><span class="en">Set up Core (before the day)</span><span class="th">ติดตั้ง Core (ก่อนวันงาน)</span></h2>
+    <div class="progress" data-for="w"><span></span><div class="bar"><i></i></div><button type="button"></button></div>
     <ol class="steps" data-key="w">
-      <li>In Chrome, go to <a href="https://core.app" target="_blank" rel="noopener">core.app</a> and install the <b>browser extension</b>. Only use the official site.</li>
-      <li>Sign up with your email and follow the steps.</li>
-      <li>Click the puzzle-piece button in Chrome and <b>pin Core</b> to the toolbar.</li>
+      <li><span class="en">Install the Core <b>browser extension</b> from</span><span class="th">ติดตั้ง<b>ส่วนขยาย</b> Core จาก</span> <a href="https://core.app" target="_blank" rel="noopener">core.app</a></li>
+      <li><span class="en">Sign up with your email.</span><span class="th">สมัครด้วยอีเมล</span></li>
+      <li><span class="en"><b>Pin Core</b> to the Chrome toolbar (puzzle icon).</span><span class="th"><b>ปักหมุด Core</b> ไว้ที่แถบเครื่องมือ Chrome (ไอคอนจิ๊กซอว์)</span></li>
     </ol>
     <div class="card">
-      <p><b>Already have Core on your phone?</b> You still need the browser extension on your laptop. Agent4 can only sign with a wallet in the same browser. Phone wallets and Tangem can't sign here.</p>
-      <p><b>Can't install Core?</b> MetaMask or Rabby also work.</p>
+      <p class="en">Core on your phone isn't enough: Agent4 needs the extension in the same browser. MetaMask or Rabby also work.</p>
+      <p class="th">Core บนมือถืออย่างเดียวไม่พอ Agent4 ต้องใช้ส่วนขยายในเบราว์เซอร์เดียวกัน ใช้ MetaMask หรือ Rabby แทนได้</p>
     </div>
     <div class="card warn">
-      <p><b>Never type your recovery phrase or private key into any website or chat.</b> Agent4 never asks for it. Mentors will never ask for it.</p>
+      <p class="en"><b>Never type your recovery phrase into any site or chat.</b> Nobody needs it.</p>
+      <p class="th"><b>ห้ามพิมพ์ recovery phrase ลงในเว็บหรือแชตใดๆ</b> ไม่มีใครต้องใช้มัน</p>
     </div>
   </section>
 
   <section id="steps">
-    <h2>Steps</h2>
-    <p class="hint">Tap a step's number when you finish it. Your ticks stay on this device.</p>
-    <div class="progress" data-for="s"><span></span><div class="bar"><i></i></div><button type="button">Reset</button></div>
+    <h2><span class="en">Steps</span><span class="th">ขั้นตอน</span></h2>
+    <p class="hint"><span class="en">Tap a number when you finish a step.</span><span class="th">แตะตัวเลขเมื่อทำขั้นนั้นเสร็จ</span></p>
+    <div class="progress" data-for="s"><span></span><div class="bar"><i></i></div><button type="button"></button></div>
     <ol class="steps" data-key="s">
-      <li>Go to <a href="https://web3.agent4.xyz" target="_blank" rel="noopener"><b>web3.agent4.xyz</b></a>. Not agent4.xyz: that one is for design and 3D.</li>
-      <li><b>Sign in.</b> Continue with agent4 → Continue with Google. No Google? Choose <b>Create with a passkey</b>.</li>
-      <li><b>Get credits.</b> Click your name (top right) → <b>Redeem a coupon</b> → type <code>TEAM1</code>. You get 2,000 credits, far more than you need. One person per team is enough.<img class="shot" src="/agent4/img/credits.jpg" alt="The account menu: your credits, and the Redeem a coupon button" loading="lazy" width="874" height="432"></li>
-      <li><b>Start.</b> Copy a prompt from the <a href="#ideas">ideas</a>, paste it into the box and press the <b>↑ arrow</b>. Enter does not send it. For another project: menu ☰ → New project.</li>
-      <li><b>Answer the questions.</b> The agent stops with a question card. Pick an answer for each (its suggestion is marked <b>PICK</b>), then press <b>Send answers</b>. It waits until you do.</li>
-      <li><b>Wait 5 to 12 minutes.</b> It writes the contract, tests it, draws the page and builds it. Read its summary at the end.</li>
-      <li><b>Open Preview.</b> Menu at the top → <b>Preview</b> → <b>Start preview</b>. The first start takes about a minute.</li>
-      <li><b>Turn on the Wallet button</b> so it reads <b>Wallet · local chain</b>. Now use your app. This is free test money on a copy of Avalanche.<img class="shot" src="/agent4/img/preview.jpg" alt="Preview showing the app, with the Wallet button at the top right" loading="lazy" width="1100" height="720"></li>
-      <li><b>Make it yours.</b> Type changes in the chat: "make the button green", "add a Thai title", "show the newest first". Check Preview after each one.</li>
-      <li><b>Get gas.</b> Go to <a href="/gas"><b>shamwise.com/gas</b></a>, paste your Core address (starts with <code>0x</code>) and the code <code>TEAM1</code>. You get 0.03 AVAX. One claim per wallet.</li>
-      <li><b>Deploy.</b> Menu at the top → <b>Deploy</b> → <b>Connect wallet</b> → pick <b>Core</b> → <b>Sign</b>. Approve it in Core, then wait until the line says <b>Confirmed</b> with an address. Don't reload the page while it says "In your wallet". Whoever signs owns the contract.<img class="shot" src="/agent4/img/deploy.jpg" alt="The Deploy panel: Connect wallet at the top, Sign next to the transaction" loading="lazy" width="1100" height="319"></li>
-      <li><b>Share it.</b> Menu → <b>Publish</b> → <b>Publish</b>. You get a public link under a4w3.app.</li>
-      <li><b>Submit your project</b> in the <a href="#submit">form below</a>, so it shows up in the gallery.</li>
+      <li><span class="en">Open</span><span class="th">เปิด</span> <a href="https://web3.agent4.xyz" target="_blank" rel="noopener"><b>web3.agent4.xyz</b></a> <span class="en">(not agent4.xyz).</span><span class="th">(ไม่ใช่ agent4.xyz)</span></li>
+      <li><span class="en"><b>Sign in</b> with Google, or create a passkey.</span><span class="th"><b>เข้าสู่ระบบ</b>ด้วย Google หรือสร้าง passkey</span></li>
+      <li><span class="en"><b>Get credits:</b> your name (top right) → <b>Redeem a coupon</b> →</span><span class="th"><b>รับเครดิต:</b> กดชื่อของคุณ (มุมขวาบน) → <b>Redeem a coupon</b> →</span> <code>TEAM1</code><span class="en">. One per team.</span><span class="th"> ทีมละคนก็พอ</span><img class="shot" src="/agent4/img/credits.jpg" alt="Redeem a coupon" loading="lazy" width="874" height="432"></li>
+      <li><span class="en"><b>Paste a prompt</b> from the <a href="#ideas">ideas</a> and press <b>↑</b>. Enter doesn't send.</span><span class="th"><b>วางพรอมต์</b>จาก<a href="#ideas">ไอเดีย</a> แล้วกด <b>↑</b> (กด Enter ไม่ส่ง)</span></li>
+      <li><span class="en"><b>Answer the question card</b>, then press <b>Send answers</b>.</span><span class="th"><b>ตอบการ์ดคำถาม</b> แล้วกด <b>Send answers</b></span></li>
+      <li><span class="en"><b>Wait 5–12 minutes</b> while it builds.</span><span class="th"><b>รอ 5–12 นาที</b>ระหว่างที่มันสร้าง</span></li>
+      <li><span class="en">Open <b>Preview</b> → <b>Start preview</b>.</span><span class="th">เปิด <b>Preview</b> → <b>Start preview</b></span></li>
+      <li><span class="en">Turn on <b>Wallet · local chain</b> and try your app. It's free test money.</span><span class="th">เปิด <b>Wallet · local chain</b> แล้วลองใช้แอป เป็นเงินทดสอบฟรี</span><img class="shot" src="/agent4/img/preview.jpg" alt="Preview with the Wallet button" loading="lazy" width="1100" height="720"></li>
+      <li><span class="en"><b>Ask for changes</b> in the chat, like "make the button green".</span><span class="th"><b>พิมพ์ขอแก้</b>ในแชต เช่น "make the button green"</span></li>
+      <li><span class="en"><b>Get gas</b> at</span><span class="th"><b>รับค่าแก๊ส</b>ที่</span> <a href="/gas"><b>shamwise.com/gas</b></a> <span class="en">with your Core address and</span><span class="th">ด้วยที่อยู่ Core และโค้ด</span> <code>TEAM1</code></li>
+      <li><span class="en"><b>Deploy</b> → <b>Connect wallet</b> → <b>Core</b> → <b>Sign</b>. Approve in Core and wait for <b>Confirmed</b>. Don't reload meanwhile.</span><span class="th"><b>Deploy</b> → <b>Connect wallet</b> → <b>Core</b> → <b>Sign</b> แล้วกดยืนยันใน Core รอจนขึ้น <b>Confirmed</b> ระหว่างนั้นห้ามรีโหลดหน้า</span><img class="shot" src="/agent4/img/deploy.jpg" alt="The Deploy panel" loading="lazy" width="1100" height="319"></li>
+      <li><span class="en"><b>Publish</b> → <b>Publish</b> to get your a4w3.app link.</span><span class="th"><b>Publish</b> → <b>Publish</b> เพื่อรับลิงก์ a4w3.app</span></li>
+      <li><span class="en"><a href="#submit"><b>Submit it</b></a> below.</span><span class="th"><a href="#submit"><b>ส่งผลงาน</b></a>ด้านล่าง</span></li>
     </ol>
   </section>
 
   <section id="ideas">
-    <h2>50 project ideas</h2>
-    <p>Each one is one smart contract and one page. Copy the prompt, paste it into Agent4 and change the names and details to fit your club or faculty. Ideas marked <span class="tag tested">tested</span> were built by us on Agent4 and worked first time.</p>
+    <h2><span class="en">50 project ideas</span><span class="th">50 ไอเดียโปรเจกต์</span></h2>
+    <p class="en">Copy a prompt and change the details to fit your club. <span class="tag tested">tested</span> = we built it and it worked.</p>
+    <p class="th">คัดลอกพรอมต์แล้วปรับรายละเอียดให้เข้ากับชมรมของคุณ <span class="tag tested">tested</span> = เราลองสร้างแล้วใช้ได้ พรอมต์เป็นภาษาอังกฤษ เพราะ Agent4 ทำงานได้ดีที่สุดกับภาษาอังกฤษ</p>
     <div class="tools">
-      <input id="q" type="search" placeholder="Search ideas: vote, NFT, café, game…" aria-label="Search ideas" />
+      <input id="q" type="search" aria-label="Search ideas" />
     </div>
     <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
     <div class="count" id="count" aria-live="polite"></div>
     <div id="list"></div>
-    <button class="more" id="more" hidden>Show all ideas</button>
-    <p class="hint">Or pick a category above, or search.</p>
+    <button class="more" id="more" hidden></button>
   </section>
 
   <section id="polish">
-    <h2>Make it yours with AI</h2>
-    <p>Have your own idea? Two ways to turn it into a good prompt.</p>
-    <div class="grid2">
-      <div class="card">
-        <h3>1. Just tell Agent4</h3>
-        <p>Write your idea in a few English sentences and send it. Agent4 asks questions before it builds. Answer them and it fills in the rest.</p>
-      </div>
-      <div class="card">
-        <h3>2. Polish it first</h3>
-        <p>Paste the text below into ChatGPT, Claude, Gemini or any AI, add your idea at the end (Thai is fine), and paste its answer into Agent4.</p>
-      </div>
-    </div>
+    <h2><span class="en">Have your own idea?</span><span class="th">มีไอเดียของตัวเอง?</span></h2>
+    <p class="en">Send a few English sentences to Agent4. Or paste this into any AI with your idea (Thai is fine) and use its answer.</p>
+    <p class="th">ส่งไอเดียเป็นภาษาอังกฤษสั้นๆ ให้ Agent4 ได้เลย หรือวางข้อความนี้ใน AI ตัวไหนก็ได้พร้อมไอเดียของคุณ (ภาษาไทยได้) แล้วนำคำตอบไปใช้</p>
     <div class="prompt" id="polishText">I'm building a small app on Avalanche C-Chain with Agent4, an AI that writes the smart contract and the website for me. Turn my idea into one clear prompt for it.
 
 Rules:
@@ -249,77 +257,72 @@ Rules:
 - End with: "Keep it simple: one contract, one page."
 
 My idea: </div>
-    <button class="copy" data-copy="polishText">Copy</button>
-    <div class="card">
-      <h3>Tips that work</h3>
-      <ul class="plain">
-        <li>Start small. Get the first version working in Preview, then add one feature at a time.</li>
-        <li>Say who does what: "the owner can…", "anyone can…", "each wallet can… once".</li>
-        <li>Say what the page shows: "the page shows the top 10, newest first".</li>
-        <li>Put Thai text in quotes: <code>a title that says "ลงทะเบียนเข้างาน"</code>.</li>
-        <li>Use the pencil and comment buttons in Preview to point at the exact spot you want changed.</li>
-      </ul>
-    </div>
+    <button class="copy" data-copy="polishText"></button>
+    <ul class="plain tips">
+      <li><span class="en">Start small, then add one feature at a time.</span><span class="th">เริ่มจากเล็กๆ แล้วเพิ่มทีละฟีเจอร์</span></li>
+      <li><span class="en">Say who can do what, and what the page shows.</span><span class="th">บอกว่าใครทำอะไรได้ และหน้าเว็บแสดงอะไร</span></li>
+      <li><span class="en">Put Thai text in quotes:</span><span class="th">ใส่ข้อความภาษาไทยในเครื่องหมายคำพูด:</span> <code>a title that says "ลงทะเบียนเข้างาน"</code></li>
+    </ul>
   </section>
 
   <section id="submit">
-    <h2>Submit your project</h2>
-    <p>Deployed? Send it in. One submission per team. Your wallet address stays private: only the organisers see it.</p>
+    <h2><span class="en">Submit your project</span><span class="th">ส่งผลงาน</span></h2>
+    <p><span class="en">One per team. Your wallet address stays private.</span><span class="th">ทีมละหนึ่งครั้ง ที่อยู่วอลเล็ตของคุณจะไม่ถูกเปิดเผย</span></p>
     <form class="card" id="subForm" novalidate>
       <div class="fgrid">
-        <label>Workshop<select name="event" required><option value="">Pick one</option><option value="KU">KU First Block</option><option value="CMU">CMU / 4seas, Chiang Mai</option><option value="Other">Other</option></select></label>
-        <label>Team name<input name="team" maxlength="80" required autocomplete="off" /></label>
-        <label>Project name<input name="project" maxlength="80" required autocomplete="off" /></label>
-        <label>Members <small>(first names or handles)</small><input name="members" maxlength="300" autocomplete="off" /></label>
+        <label><span class="en">Workshop</span><span class="th">เวิร์กช็อป</span><select name="event" required><option value="" id="pickOne">Pick one</option><option value="KU">KU First Block</option><option value="CMU">CMU / 4seas, Chiang Mai</option><option value="Other">Other</option></select></label>
+        <label><span class="en">Team name</span><span class="th">ชื่อทีม</span><input name="team" maxlength="80" required autocomplete="off" /></label>
+        <label><span class="en">Project name</span><span class="th">ชื่อโปรเจกต์</span><input name="project" maxlength="80" required autocomplete="off" /></label>
+        <label><span class="en">Members</span><span class="th">สมาชิก</span><input name="members" maxlength="300" autocomplete="off" /></label>
       </div>
-      <label>One-line pitch <small>(what it does and who it's for)</small><input name="pitch" maxlength="280" autocomplete="off" /></label>
-      <label>Live link <small>(from Publish, optional)</small><input name="link" class="mono" placeholder="https://….a4w3.app" maxlength="300" autocomplete="off" inputmode="url" /></label>
-      <label>Contract address <small>(in Agent4's Deploy panel after you sign)</small><input name="contract" class="mono" placeholder="0x…" maxlength="60" required autocomplete="off" spellcheck="false" /></label>
-      <label>Wallet that deployed it <small>(your Core address, kept private)</small><input name="wallet" class="mono" placeholder="0x…" maxlength="60" required autocomplete="off" spellcheck="false" /></label>
-      <button class="submit" type="submit">Submit project</button>
+      <label><span class="en">One-line pitch</span><span class="th">อธิบายสั้นๆ หนึ่งบรรทัด</span><input name="pitch" maxlength="280" autocomplete="off" /></label>
+      <label><span class="en">Live link</span><span class="th">ลิงก์เว็บ</span> <small><span class="en">(optional)</span><span class="th">(ไม่บังคับ)</span></small><input name="link" class="mono" placeholder="https://….a4w3.app" maxlength="300" autocomplete="off" inputmode="url" /></label>
+      <label><span class="en">Contract address</span><span class="th">ที่อยู่คอนแทรกต์</span> <small><span class="en">(in the Deploy panel)</span><span class="th">(ดูในแผง Deploy)</span></small><input name="contract" class="mono" placeholder="0x…" maxlength="60" required autocomplete="off" spellcheck="false" /></label>
+      <label><span class="en">Wallet that deployed it</span><span class="th">วอลเล็ตที่ใช้ดีพลอย</span> <small><span class="en">(kept private)</span><span class="th">(ไม่เปิดเผย)</span></small><input name="wallet" class="mono" placeholder="0x…" maxlength="60" required autocomplete="off" spellcheck="false" /></label>
+      <button class="submit" type="submit"><span class="en">Submit project</span><span class="th">ส่งผลงาน</span></button>
       <div class="msg" id="subMsg" role="status" aria-live="polite"></div>
     </form>
-    <h3 style="margin-top:28px">Gallery</h3>
-    <div class="count" id="galCount">Loading…</div>
+    <h3 style="margin-top:28px"><span class="en">Gallery</span><span class="th">แกลเลอรี</span></h3>
+    <div class="count" id="galCount">…</div>
     <div class="gallery" id="gallery"></div>
   </section>
 
   <section id="faq">
     <h2>FAQ</h2>
-    <details><summary>Do I need to know how to code?</summary><div><p>No. You describe the app and Agent4 writes the code. You can read the code in the Code panel if you're curious.</p></div></details>
-    <details><summary>Do I need GitHub, Vercel or a ChatGPT/Claude account?</summary><div><p>No. The code, the testing, the deploy and the hosting all happen inside Agent4. An AI chat is only optional help for writing prompts.</p></div></details>
-    <details><summary>Does it cost money?</summary><div><p>Building uses Agent4 credits: the coupon <code>TEAM1</code> gives you 2,000, and a whole build uses only a few. Putting the app live on Avalanche costs a small amount of real AVAX for gas, which you claim free at <a href="/gas">shamwise.com/gas</a>.</p></div></details>
-    <details><summary>Can I use the Fuji testnet?</summary><div><p>No. Agent4 only deploys to main networks. Test for free instead: in Preview, turn on <b>Wallet · local chain</b>. It's a copy of Avalanche with a test wallet, so you can try as often as you like.</p></div></details>
-    <details><summary>Which wallet should I use?</summary><div><p>The <b>Core</b> browser extension. MetaMask and Rabby also work. Phone wallets and Tangem can't sign in Agent4, because it only connects to wallets in the same browser.</p></div></details>
-    <details><summary>I don't see my wallet when I press Connect wallet</summary><div><p>Check the extension is installed in this Chrome and unlocked, then refresh the page. You can also connect from <b>Settings → Wallet</b> in Agent4.</p></div></details>
-    <details><summary>The wallet popup doesn't show up</summary><div><p>Click the Core icon in the Chrome toolbar. The request is waiting there.</p></div></details>
-    <details><summary>My wallet shows 0 after I claimed gas</summary><div><p>Make sure the wallet is on <b>Avalanche C-Chain</b>. Core shows it by default. In MetaMask, pick Avalanche from the network menu at the top left.</p></div></details>
-    <details><summary>Can I write my prompt in Thai?</summary><div><p>English works best. Write the idea in Thai, then use "Polish it first" above to get an English prompt. Put any Thai words for the page in quotes.</p></div></details>
-    <details><summary>The agent isn't doing anything</summary><div><p>Scroll the chat. It's probably waiting on a question card: pick your answers and press <b>Send answers</b>. If your prompt is still in the box, press the <b>↑ arrow</b>.</p></div></details>
-    <details><summary>Preview says "Could not read … from Avalanche"</summary><div><p>Turn on the Wallet button in Preview so it reads <b>Wallet · local chain</b>. The app isn't on mainnet yet, so it needs the local copy.</p></div></details>
-    <details><summary>Deploy says "The code changed after this plan was written"</summary><div><p>Ask the agent: "write the deploy plan again". Then go back to Deploy.</p></div></details>
-    <details><summary>My Thai text gets cut short</summary><div><p>Text limits count bytes, and a Thai letter takes 3. Ask the agent: "count characters, not bytes" or "raise the text limit".</p></div></details>
-    <details><summary>Who owns the app after deploy?</summary><div><p>The wallet that signs the deploy. That wallet gets the owner buttons, like opening a draw or withdrawing money. Deploy from the wallet of the person who will run it.</p></div></details>
-    <details><summary>The faucet says "already claimed" or "empty"</summary><div><p>Each wallet can claim once. If your team already claimed, deploy from that wallet. If it's empty, tell a mentor.</p></div></details>
-    <details><summary>Can I keep working after today?</summary><div><p>Yes. Your projects stay in your Agent4 account. Sign in again any time.</p></div></details>
-    <details><summary>Someone asked for my recovery phrase</summary><div><p>Don't give it. Nobody legit needs it, not Agent4 and not a mentor. If you already typed it somewhere, make a new wallet and move your AVAX to it.</p></div></details>
+    <details><summary><span class="en">Does it cost money?</span><span class="th">มีค่าใช้จ่ายไหม?</span></summary><div><p class="en"><code>TEAM1</code> credits cover the build. Gas to go live is free at <a href="/gas">shamwise.com/gas</a>.</p><p class="th">เครดิตจาก <code>TEAM1</code> พอสำหรับการสร้าง ค่าแก๊สตอนขึ้นจริงรับฟรีได้ที่ <a href="/gas">shamwise.com/gas</a></p></div></details>
+    <details><summary><span class="en">Can I use the Fuji testnet?</span><span class="th">ใช้ Fuji testnet ได้ไหม?</span></summary><div><p class="en">No. Test free with <b>Wallet · local chain</b> in Preview.</p><p class="th">ไม่ได้ ทดสอบฟรีด้วย <b>Wallet · local chain</b> ใน Preview</p></div></details>
+    <details><summary><span class="en">My wallet isn't in Connect wallet</span><span class="th">กด Connect wallet แล้วไม่เจอวอลเล็ต</span></summary><div><p class="en">Unlock Core and refresh the page. Or use <b>Settings → Wallet</b>.</p><p class="th">ปลดล็อก Core แล้วรีเฟรชหน้า หรือไปที่ <b>Settings → Wallet</b></p></div></details>
+    <details><summary><span class="en">The wallet popup doesn't appear</span><span class="th">หน้าต่างวอลเล็ตไม่ขึ้น</span></summary><div><p class="en">Click the Core icon in the Chrome toolbar.</p><p class="th">กดไอคอน Core ที่แถบเครื่องมือ Chrome</p></div></details>
+    <details><summary><span class="en">My wallet shows 0 after claiming gas</span><span class="th">วอลเล็ตแสดง 0 หลังรับค่าแก๊ส</span></summary><div><p class="en">Switch the network to <b>Avalanche C-Chain</b>.</p><p class="th">เปลี่ยนเครือข่ายเป็น <b>Avalanche C-Chain</b></p></div></details>
+    <details><summary><span class="en">Can I write my prompt in Thai?</span><span class="th">เขียนพรอมต์ภาษาไทยได้ไหม?</span></summary><div><p class="en">English works best. Use <a href="#polish">Have your own idea?</a> to turn Thai into an English prompt.</p><p class="th">ภาษาอังกฤษได้ผลดีที่สุด ใช้ส่วน <a href="#polish">มีไอเดียของตัวเอง?</a> เพื่อแปลงเป็นพรอมต์ภาษาอังกฤษ</p></div></details>
+    <details><summary><span class="en">The agent seems stuck</span><span class="th">เอเจนต์ดูเหมือนค้าง</span></summary><div><p class="en">It's probably waiting on a question card. Answer it and press <b>Send answers</b>.</p><p class="th">น่าจะรอให้ตอบการ์ดคำถามอยู่ ตอบแล้วกด <b>Send answers</b></p></div></details>
+    <details><summary>Preview: "Could not read … from Avalanche"</summary><div><p class="en">Turn on <b>Wallet · local chain</b>.</p><p class="th">เปิด <b>Wallet · local chain</b></p></div></details>
+    <details><summary>Deploy: "The code changed after this plan was written"</summary><div><p class="en">Ask the agent: "write the deploy plan again".</p><p class="th">พิมพ์บอกเอเจนต์ว่า "write the deploy plan again"</p></div></details>
+    <details><summary><span class="en">My Thai text gets cut off</span><span class="th">ข้อความภาษาไทยถูกตัด</span></summary><div><p class="en">Ask the agent: "count characters, not bytes".</p><p class="th">บอกเอเจนต์ว่า "count characters, not bytes"</p></div></details>
+    <details><summary><span class="en">Who owns the app?</span><span class="th">ใครเป็นเจ้าของแอป?</span></summary><div><p class="en">The wallet that signs the deploy. It gets the owner buttons.</p><p class="th">วอลเล็ตที่เซ็นตอนดีพลอย และจะได้ปุ่มสำหรับเจ้าของ</p></div></details>
+    <details><summary><span class="en">Faucet says "already claimed" or "empty"</span><span class="th">Faucet ขึ้นว่า "already claimed" หรือ "empty"</span></summary><div><p class="en">One claim per wallet. Deploy from the wallet that claimed, or ask a mentor.</p><p class="th">รับได้วอลเล็ตละครั้ง ดีพลอยจากวอลเล็ตที่รับไปแล้ว หรือถามพี่เมนเทอร์</p></div></details>
+    <details><summary><span class="en">Can I keep building after today?</span><span class="th">ทำต่อหลังวันนี้ได้ไหม?</span></summary><div><p class="en">Yes. Sign in again any time.</p><p class="th">ได้ เข้าสู่ระบบเมื่อไหร่ก็ได้</p></div></details>
+    <details><summary><span class="en">Someone asked for my recovery phrase</span><span class="th">มีคนขอ recovery phrase</span></summary><div><p class="en">Don't give it. Nobody legit needs it.</p><p class="th">อย่าให้ ไม่มีใครที่ไว้ใจได้ต้องใช้มัน</p></div></details>
   </section>
 
   <section id="links">
-    <h2>Links</h2>
+    <h2><span class="en">Links</span><span class="th">ลิงก์</span></h2>
     <div class="links">
-      <a href="https://web3.agent4.xyz" target="_blank" rel="noopener">Agent4 Web3<span>web3.agent4.xyz: build here</span></a>
-      <a href="/gas">Gas faucet<span>shamwise.com/gas: 0.03 AVAX per wallet</span></a>
-      <a href="https://core.app" target="_blank" rel="noopener">Core wallet<span>core.app: install the browser extension</span></a>
-      <a href="https://snowtrace.io" target="_blank" rel="noopener">Snowtrace<span>See your contract and transactions on Avalanche</span></a>
-      <a href="https://build.avax.network" target="_blank" rel="noopener">Avalanche Builder Hub<span>Docs and courses for what comes next</span></a>
-      <a href="#ideas">50 ideas<span>Back to the prompts</span></a>
+      <a href="https://web3.agent4.xyz" target="_blank" rel="noopener">Agent4 Web3<small><span class="en">Build here</span><span class="th">สร้างแอปที่นี่</span></small></a>
+      <a href="/gas"><span class="en">Gas faucet</span><span class="th">รับค่าแก๊ส</span><small>shamwise.com/gas</small></a>
+      <a href="https://core.app" target="_blank" rel="noopener">Core wallet<small>core.app</small></a>
+      <a href="https://snowtrace.io" target="_blank" rel="noopener">Snowtrace<small><span class="en">Your contract on Avalanche</span><span class="th">ดูคอนแทรกต์ของคุณบน Avalanche</span></small></a>
+      <a href="https://build.avax.network" target="_blank" rel="noopener">Avalanche Builder Hub<small><span class="en">What to learn next</span><span class="th">เรียนรู้ต่อ</span></small></a>
     </div>
   </section>
 
   <footer>
-    <p>team1 Thailand · Avalanche. Questions on the day: ask any mentor.</p>
-    <p><a class="totop" href="#start">Back to top</a></p>
+    <div class="brand small">
+      <img src="/agent4/img/team1-thailand.svg" alt="team1 Thailand" width="1870" height="208" />
+      <span class="x">×</span>
+      <img src="/agent4/img/avalanche.svg" alt="Avalanche" width="1835" height="271" />
+    </div>
+    <p><span class="en">Stuck? Ask any mentor.</span><span class="th">ติดตรงไหน ถามพี่เมนเทอร์ได้เลย</span> · <a class="totop" href="#start"><span class="en">Back to top</span><span class="th">กลับขึ้นด้านบน</span></a></p>
   </footer>
 </main>
 
@@ -437,12 +440,28 @@ const IDEAS = [
    "A ride share board on Avalanche C-Chain. A driver posts a ride with a destination, a time, a number of seats and a price per seat in AVAX. Riders join and pay for a seat. The driver gets paid after the ride is marked done. If the driver cancels, riders get their money back. The page shows upcoming rides with seats left, and my rides. Keep it simple: one contract, one page."],
 ];
 
+const TH_PITCH = ["ทิปนักดนตรีหรือนักแสดงในมหาลัยได้ในคลิกเดียว","หารค่าหมูกระทะกับเพื่อน แล้วดูว่าใครจ่ายแล้วบ้าง","เพื่อนๆ ลงขันซื้อของขวัญวันเกิด ถ้าไม่ถึงเป้าก็คืนเงิน","เลี้ยงกาแฟให้เพื่อนนักศึกษาคนต่อไปที่ต้องการ","ทวงเงินเพื่อนด้วยลิงก์เดียว","ประกาศของหายหรือของที่เก็บได้ในมหาลัย แล้วกดว่าคืนแล้ว","อาจารย์เปิดเช็กชื่อด้วยโค้ด นักศึกษาเช็กชื่อจากวอลเล็ต","แจกหรือแลกตำราเก่ากับรุ่นน้อง","จองห้องติวเป็นรายชั่วโมง ไม่มีจองซ้อน","ให้คะแนนร้านในโรงอาหาร หากะเพราที่อร่อยที่สุดในมหาลัย","โหวตใช่/ไม่ใช่เรื่องในชมรม สมาชิกหนึ่งคนหนึ่งเสียง","กระเป๋าเงินกลางของชมรม ใช้เงินได้เมื่อกรรมการอนุมัติ 3 คน","บัตรสมาชิกชมรมแบบ NFT บอกได้ว่าปีนี้เป็นสมาชิกไหม","สมาชิกเสนอไอเดียให้ชมรม แล้วโหวตอันที่ดีที่สุด","สมาชิกแบ่ง 10 คะแนนให้โปรเจกต์ต่างๆ เพื่อตัดสินงบประมาณ","เหรียญตรา NFT ฟรี พิสูจน์ว่าคุณมาร่วมงาน","คอลเลกชัน NFT ภาพในมหาลัยแบบจำนวนจำกัด","ออกใบรับรอง NFT ที่ใครก็ตรวจสอบได้","เมนเทอร์มอบเหรียญตรา เช่น 'first contract' หรือ 'first deploy'","ทุกคนในงานเขียนข้อความลงบนกำแพงเดียวกัน","จับรางวัลชมรมอย่างยุติธรรม ด้วยการสุ่มบนเชน","ทายหัวหรือก้อยวันละครั้ง สะสมสถิติให้ยาวที่สุด","คำถามวันละข้อ 10 คนแรกที่ตอบถูกได้คะแนน","ผืนผ้าใบ 32×32 ที่ทุกวอลเล็ตระบายได้นาทีละพิกเซล","ท้าเพื่อนเป่ายิ้งฉุบ ซ่อนท่าไว้จนกว่าทั้งคู่จะเล่น","บัตรสะสมแสตมป์ดิจิทัล ครบ 9 ดวงรับเครื่องดื่มฟรี","ได้แต้มจากการช่วยงาน แล้วใช้แลกของที่ระลึก","ชวนเพื่อนเข้าชมรม ได้แต้มทั้งคู่","เช็กอินฟิตเนสทุกวัน รับเหรียญตราตามสถิติ","นำขวดมาส่ง ได้แต้มทุกกิโล","ลงชื่อฟังทอล์กฟรีที่นั่งจำกัด และคืนที่นั่งได้ถ้ามาไม่ได้","ตั๋ว NFT ที่เป็นของคุณ ถูกมาร์กว่าใช้แล้วที่หน้างาน","งานเต็มก็ต่อคิวได้ แล้วเลื่อนขึ้นเมื่อมีคนยกเลิก","ถามคำถามวิทยากร แล้วโหวตคำถามที่ดีที่สุด","ให้คะแนนงานเต็ม 5 และเขียนความเห็นหนึ่งข้อ","ระดมทุนเพื่อการกุศล ทุกบาทที่เข้าออกเปิดเผยหมด","บันทึกชั่วโมงจิตอาสาที่ผู้จัดรับรอง","ร้านค้าโพสต์อาหารเหลือตอนปิดร้าน ให้นักศึกษามารับ","เปิดแคมเปญล่ารายชื่อ วอลเล็ตละหนึ่งรายชื่อ","กลุ่มบันทึกต้นไม้ที่ปลูก และมีผู้ตรวจยืนยัน","บัตรแฟนคลับ NFT จำนวนจำกัด ปลดล็อกโซนเฉพาะสมาชิก","ศิลปินรับงานจ้าง เงินถูกพักไว้จนกว่าจะส่งงาน","แต่งเรื่องด้วยกัน วอลเล็ตละหนึ่งประโยคต่อชั่วโมง","จ่ายนิดหน่อยเพื่อโพสต์ข้อความบนกำแพงของครีเอเตอร์","ส่งลิงก์มีม โหวตได้ครั้งเดียว มีมอันดับหนึ่งชนะ","เช่ากล้องหรือเต็นท์ พร้อมมัดจำที่ได้คืนตอนส่งคืน","ซื้อขายของในหอ เงินถูกพักไว้จนกว่าจะรับของ","สอนอะไรสักอย่างหนึ่งชั่วโมง ได้เครดิตเวลาหนึ่งชั่วโมง","ยืมอุปกรณ์ชมรม และดูว่าใครยืมอะไรอยู่","แชร์รถไปจตุจักรหรือสนามบิน แล้วหารค่าใช้จ่าย"];
+const TH_CAT = { "All": "ทั้งหมด", "Payments": "ชำระเงิน", "Campus life": "ชีวิตในมหาลัย", "Clubs & voting": "ชมรมและโหวต", "NFTs & badges": "NFT และเหรียญตรา", "Games": "เกม", "Loyalty & rewards": "สะสมแต้ม", "Tickets & events": "ตั๋วและอีเวนต์", "Social good": "เพื่อสังคม", "Creators": "ครีเอเตอร์", "Sharing & trading": "แบ่งปันและซื้อขาย", "Easy": "ง่าย", "Medium": "ปานกลาง" };
+const STR = {
+  en: { search: "Search ideas: vote, NFT, café, game…", count: (a, b) => `Showing ${a} of ${b}. Tap one to see its prompt.`, more: n => `Show all ${n} ideas`, none: "No ideas match. Try another word.", copyPrompt: "Copy prompt", copy: "Copy", copied: "Copied", done: (n, m) => `${n} of ${m} done`, reset: "Reset", pick: "Pick one", closed: "Submissions open on build day.", nProj: n => `${n} project${n === 1 ? "" : "s"} so far`, noProj: "No projects yet. Be the first.", galErr: "Could not load the gallery.", open: "Open app", contract: "Contract", checking: "Checking your contract on Avalanche…", saveErr: "Could not save. Try again, or ask a mentor.", saved: "Submitted. Your project is in the gallery below." },
+  th: { search: "ค้นหาไอเดีย: vote, NFT, กาแฟ, เกม…", count: (a, b) => `แสดง ${a} จาก ${b} แตะเพื่อดูพรอมต์`, more: n => `ดูทั้งหมด ${n} ไอเดีย`, none: "ไม่พบไอเดีย ลองคำอื่น", copyPrompt: "คัดลอกพรอมต์", copy: "คัดลอก", copied: "คัดลอกแล้ว", done: (n, m) => `เสร็จ ${n} จาก ${m}`, reset: "เริ่มใหม่", pick: "เลือก", closed: "เปิดรับผลงานในวันงาน", nProj: n => `ส่งแล้ว ${n} โปรเจกต์`, noProj: "ยังไม่มีโปรเจกต์ มาเป็นทีมแรกกัน", galErr: "โหลดแกลเลอรีไม่ได้", open: "เปิดแอป", contract: "คอนแทรกต์", checking: "กำลังตรวจคอนแทรกต์บน Avalanche…", saveErr: "บันทึกไม่ได้ ลองใหม่หรือถามพี่เมนเทอร์", saved: "ส่งแล้ว โปรเจกต์ของคุณอยู่ในแกลเลอรีด้านล่าง" }
+};
+let LANG = (() => {
+  const u = new URLSearchParams(location.search).get("lang");
+  if (u === "th" || u === "en") return u;
+  try { const v = localStorage.getItem("a4lang"); if (v === "th" || v === "en") return v; } catch {}
+  return /^th/i.test(navigator.language) ? "th" : "en";
+})();
+const t = k => STR[LANG][k];
+const tc = c => LANG === "th" ? (TH_CAT[c] || c) : c;
+
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cats = ["All", ...new Set(IDEAS.map(i => i[0]))];
 let cat = "All", q = "", all = false;
 
 const chips = document.getElementById("chips");
-chips.innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === "All"}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+const paintChips = () => { chips.innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === cat}" data-cat="${esc(c)}">${esc(tc(c))}</button>`).join(""); };
+paintChips();
 chips.addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
   cat = b.dataset.cat;
@@ -452,26 +471,25 @@ chips.addEventListener("click", e => {
 document.getElementById("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
 
 function render() {
-  const shown = IDEAS.map((i, n) => [i, n + 1]).filter(([i]) =>
-    (cat === "All" || i[0] === cat) && (!q || i.slice(0, 7).join(" ").toLowerCase().includes(q)));
+  const shown = IDEAS.map((i, n) => [i, n + 1]).filter(([i, n]) =>
+    (cat === "All" || i[0] === cat) && (!q || (i.slice(0, 7).join(" ") + " " + TH_PITCH[n - 1] + " " + tc(i[0])).toLowerCase().includes(q)));
   const total = shown.length;
   const cut = !all && cat === "All" && !q ? shown.slice(0, 8) : shown;
-  document.getElementById("count").textContent = `Showing ${cut.length} of ${total}. Tap an idea to see its prompt.`;
+  document.getElementById("count").textContent = t("count")(cut.length, total);
   document.getElementById("list").innerHTML = cut.map(([i, n]) => `
     <details class="idea"><summary>
       <div class="top"><span class="num">${n}</span><h3>${esc(i[1])}</h3>
-        <span class="tag ${i[5].toLowerCase()}">${esc(i[5])}</span>
-        <span class="tag">${esc(i[0])}</span>${i[7] ? '<span class="tag tested">tested</span>' : ''}</div>
-      <p class="pitch">${esc(i[2])}</p></summary>
+        <span class="tag ${i[5].toLowerCase()}">${esc(tc(i[5]))}</span>
+        <span class="tag">${esc(tc(i[0]))}</span>${i[7] ? '<span class="tag tested">tested</span>' : ''}</div>
+      <p class="pitch">${esc(LANG === "th" ? TH_PITCH[n - 1] : i[2])}</p></summary>
       <div class="body">
-      <dl><dt>For</dt><dd>${esc(i[3])}</dd><dt>Why on chain</dt><dd>${esc(i[4])}</dd></dl>
       <div class="prompt" id="p${n}">${esc(i[6])}</div>
-      <button class="copy" data-copy="p${n}">Copy prompt</button>
+      <button class="copy" data-copy="p${n}">${t("copyPrompt")}</button>
       </div>
-    </details>`).join("") || '<p class="count">No ideas match. Try another word.</p>';
+    </details>`).join("") || `<p class="count">${t("none")}</p>`;
   const more = document.getElementById("more");
   more.hidden = cut.length === total;
-  more.textContent = `Show all ${total} ideas`;
+  more.textContent = t("more")(total);
 }
 document.getElementById("more").addEventListener("click", () => { all = true; render(); });
 render();
@@ -481,7 +499,7 @@ document.addEventListener("click", async e => {
   const text = document.getElementById(b.dataset.copy).textContent;
   try { await navigator.clipboard.writeText(text); }
   catch { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
-  const old = b.textContent; b.textContent = "Copied"; b.classList.add("done");
+  const old = b.textContent; b.textContent = t("copied"); b.classList.add("done");
   setTimeout(() => { b.textContent = old; b.classList.remove("done"); }, 1500);
 });
 // Step ticks
@@ -493,7 +511,8 @@ function paintTicks() {
     let n = 0;
     items.forEach((li, i) => { const on = !!ticks[k + i]; if (on) n++; li.classList.toggle("done", on); li.querySelector(".stepbtn").setAttribute("aria-pressed", on); });
     const pg = document.querySelector(`.progress[data-for="${k}"]`);
-    pg.querySelector("span").textContent = `${n} of ${items.length} done`;
+    pg.querySelector("span").textContent = t("done")(n, items.length);
+    pg.querySelector("button").textContent = t("reset");
     pg.querySelector("i").style.width = (100 * n / items.length) + "%";
   });
   try { localStorage.setItem(TICKS, JSON.stringify(ticks)); } catch {}
@@ -518,16 +537,16 @@ async function loadGallery() {
   try {
     const d = await (await fetch("/api/agent4", { cache: "no-store" })).json();
     const items = d.items || [];
-    galCount.textContent = !d.open ? "Submissions open on build day." : items.length ? `${items.length} project${items.length === 1 ? "" : "s"} so far` : "No projects yet. Be the first.";
+    galCount.textContent = !d.open ? t("closed") : items.length ? t("nProj")(items.length) : t("noProj");
     galEl.innerHTML = items.map(i => `<article class="proj">
       <div class="team">${esc(EV[i.event] || i.event)} · ${esc(i.team)}</div>
       <h3>${esc(i.project)}</h3>
       ${i.pitch ? `<p class="pp">${esc(i.pitch)}</p>` : '<p class="pp"></p>'}
       ${i.members ? `<div class="team">${esc(i.members)}</div>` : ""}
-      <div class="lk">${/^https:\/\//i.test(i.link) ? `<a href="${esc(i.link)}" target="_blank" rel="noopener">Open app</a>` : ""}
-        <a href="https://snowtrace.io/address/${esc(i.contract)}" target="_blank" rel="noopener">Contract ${esc(short(i.contract))}</a></div>
+      <div class="lk">${/^https:\/\//i.test(i.link) ? `<a href="${esc(i.link)}" target="_blank" rel="noopener">${t("open")}</a>` : ""}
+        <a href="https://snowtrace.io/address/${esc(i.contract)}" target="_blank" rel="noopener">${t("contract")} ${esc(short(i.contract))}</a></div>
     </article>`).join("");
-  } catch { galCount.textContent = "Could not load the gallery."; }
+  } catch { galCount.textContent = t("galErr"); }
 }
 loadGallery();
 // The idea list renders after first paint, so jump to a linked section again once it is in place.
@@ -539,16 +558,29 @@ form.addEventListener("submit", async e => {
   e.preventDefault();
   const data = Object.fromEntries(new FormData(form));
   const btn = form.querySelector(".submit");
-  btn.disabled = true; msg.className = "msg"; msg.textContent = "Checking your contract on Avalanche…";
+  btn.disabled = true; msg.className = "msg"; msg.textContent = t("checking");
   try {
     const r = await fetch("/api/agent4", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok || !d.ok) throw new Error(d.error || "Could not save. Try again, or ask a mentor.");
-    msg.className = "msg ok"; msg.textContent = "Submitted. Your project is in the gallery below.";
+    if (!r.ok || !d.ok) throw new Error(d.error || t("saveErr"));
+    msg.className = "msg ok"; msg.textContent = t("saved");
     form.reset(); loadGallery();
   } catch (err) { msg.className = "msg bad"; msg.textContent = err.message; }
   btn.disabled = false;
 });
+
+function setLang(l) {
+  LANG = l;
+  document.documentElement.classList.toggle("th", l === "th");
+  document.documentElement.lang = l;
+  try { localStorage.setItem("a4lang", l); } catch {}
+  document.getElementById("q").placeholder = t("search");
+  document.getElementById("pickOne").textContent = t("pick");
+  document.querySelector('[data-copy="polishText"]').textContent = t("copy");
+  paintChips(); render(); paintTicks(); loadGallery();
+}
+document.getElementById("langBtn").addEventListener("click", () => setLang(LANG === "th" ? "en" : "th"));
+setLang(LANG);
 </script>
 </body>
 </html>
