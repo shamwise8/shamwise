@@ -145,6 +145,7 @@
 <body>
 <nav aria-label="Sections"><div class="wrap">
   <a href="#start"><span class="en">Start</span><span class="th">เริ่ม</span></a>
+  <a href="#built"><span class="en">Gallery</span><span class="th">แกลเลอรี</span></a>
   <a href="#need"><span class="en">What you need</span><span class="th">สิ่งที่ต้องมี</span></a>
   <a href="#wallet"><span class="en">Wallet</span><span class="th">วอลเล็ต</span></a>
   <a href="#steps"><span class="en">Steps</span><span class="th">ขั้นตอน</span></a>
@@ -175,6 +176,12 @@
     <p class="flow en">Pick an idea → paste the prompt → answer questions → test in Preview → deploy. No coding needed.</p>
     <p class="flow th">เลือกไอเดีย → วางพรอมต์ → ตอบคำถาม → ทดสอบใน Preview → ดีพลอย ไม่ต้องเขียนโค้ด</p>
   </header>
+
+  <section id="built">
+    <h2><span class="en">Built at the workshops</span><span class="th">ผลงานจากเวิร์กช็อป</span></h2>
+    <div class="count" id="galCount">…</div>
+    <div class="gallery" id="gallery"></div>
+  </section>
 
   <section id="need">
     <h2><span class="en">What you need</span><span class="th">สิ่งที่ต้องมี</span></h2>
@@ -304,9 +311,7 @@ My idea: </div>
       <button class="submit" type="submit"><span class="en">Submit project</span><span class="th">ส่งผลงาน</span></button>
       <div class="msg" id="subMsg" role="status" aria-live="polite"></div>
     </form>
-    <h3 style="margin-top:28px"><span class="en">Gallery</span><span class="th">แกลเลอรี</span></h3>
-    <div class="count" id="galCount">…</div>
-    <div class="gallery" id="gallery"></div>
+    <p class="hint" style="margin-top:14px"><span class="en">Your project appears in the <a href="#built">gallery at the top</a>.</span><span class="th">โปรเจกต์ของคุณจะขึ้นใน<a href="#built">แกลเลอรีด้านบน</a></span></p>
   </section>
 
   <section id="faq">
@@ -466,8 +471,8 @@ const IDEAS = [
 const TH_PITCH = ["ทิปนักดนตรีหรือนักแสดงในมหาลัยได้ในคลิกเดียว","หารค่าหมูกระทะกับเพื่อน แล้วดูว่าใครจ่ายแล้วบ้าง","เพื่อนๆ ลงขันซื้อของขวัญวันเกิด ถ้าไม่ถึงเป้าก็คืนเงิน","เลี้ยงกาแฟให้เพื่อนนักศึกษาคนต่อไปที่ต้องการ","ทวงเงินเพื่อนด้วยลิงก์เดียว","ประกาศของหายหรือของที่เก็บได้ในมหาลัย แล้วกดว่าคืนแล้ว","อาจารย์เปิดเช็กชื่อด้วยโค้ด นักศึกษาเช็กชื่อจากวอลเล็ต","แจกหรือแลกตำราเก่ากับรุ่นน้อง","จองห้องติวเป็นรายชั่วโมง ไม่มีจองซ้อน","ให้คะแนนร้านในโรงอาหาร หากะเพราที่อร่อยที่สุดในมหาลัย","โหวตใช่/ไม่ใช่เรื่องในชมรม สมาชิกหนึ่งคนหนึ่งเสียง","กระเป๋าเงินกลางของชมรม ใช้เงินได้เมื่อกรรมการอนุมัติ 3 คน","บัตรสมาชิกชมรมแบบ NFT บอกได้ว่าปีนี้เป็นสมาชิกไหม","สมาชิกเสนอไอเดียให้ชมรม แล้วโหวตอันที่ดีที่สุด","สมาชิกแบ่ง 10 คะแนนให้โปรเจกต์ต่างๆ เพื่อตัดสินงบประมาณ","เหรียญตรา NFT ฟรี พิสูจน์ว่าคุณมาร่วมงาน","คอลเลกชัน NFT ภาพในมหาลัยแบบจำนวนจำกัด","ออกใบรับรอง NFT ที่ใครก็ตรวจสอบได้","เมนเทอร์มอบเหรียญตรา เช่น 'first contract' หรือ 'first deploy'","ทุกคนในงานเขียนข้อความลงบนกำแพงเดียวกัน","จับรางวัลชมรมอย่างยุติธรรม ด้วยการสุ่มบนเชน","ทายหัวหรือก้อยวันละครั้ง สะสมสถิติให้ยาวที่สุด","คำถามวันละข้อ 10 คนแรกที่ตอบถูกได้คะแนน","ผืนผ้าใบ 32×32 ที่ทุกวอลเล็ตระบายได้นาทีละพิกเซล","ท้าเพื่อนเป่ายิ้งฉุบ ซ่อนท่าไว้จนกว่าทั้งคู่จะเล่น","บัตรสะสมแสตมป์ดิจิทัล ครบ 9 ดวงรับเครื่องดื่มฟรี","ได้แต้มจากการช่วยงาน แล้วใช้แลกของที่ระลึก","ชวนเพื่อนเข้าชมรม ได้แต้มทั้งคู่","เช็กอินฟิตเนสทุกวัน รับเหรียญตราตามสถิติ","นำขวดมาส่ง ได้แต้มทุกกิโล","ลงชื่อฟังทอล์กฟรีที่นั่งจำกัด และคืนที่นั่งได้ถ้ามาไม่ได้","ตั๋ว NFT ที่เป็นของคุณ ถูกมาร์กว่าใช้แล้วที่หน้างาน","งานเต็มก็ต่อคิวได้ แล้วเลื่อนขึ้นเมื่อมีคนยกเลิก","ถามคำถามวิทยากร แล้วโหวตคำถามที่ดีที่สุด","ให้คะแนนงานเต็ม 5 และเขียนความเห็นหนึ่งข้อ","ระดมทุนเพื่อการกุศล ทุกบาทที่เข้าออกเปิดเผยหมด","บันทึกชั่วโมงจิตอาสาที่ผู้จัดรับรอง","ร้านค้าโพสต์อาหารเหลือตอนปิดร้าน ให้นักศึกษามารับ","เปิดแคมเปญล่ารายชื่อ วอลเล็ตละหนึ่งรายชื่อ","กลุ่มบันทึกต้นไม้ที่ปลูก และมีผู้ตรวจยืนยัน","บัตรแฟนคลับ NFT จำนวนจำกัด ปลดล็อกโซนเฉพาะสมาชิก","ศิลปินรับงานจ้าง เงินถูกพักไว้จนกว่าจะส่งงาน","แต่งเรื่องด้วยกัน วอลเล็ตละหนึ่งประโยคต่อชั่วโมง","จ่ายนิดหน่อยเพื่อโพสต์ข้อความบนกำแพงของครีเอเตอร์","ส่งลิงก์มีม โหวตได้ครั้งเดียว มีมอันดับหนึ่งชนะ","เช่ากล้องหรือเต็นท์ พร้อมมัดจำที่ได้คืนตอนส่งคืน","ซื้อขายของในหอ เงินถูกพักไว้จนกว่าจะรับของ","สอนอะไรสักอย่างหนึ่งชั่วโมง ได้เครดิตเวลาหนึ่งชั่วโมง","ยืมอุปกรณ์ชมรม และดูว่าใครยืมอะไรอยู่","แชร์รถไปจตุจักรหรือสนามบิน แล้วหารค่าใช้จ่าย"];
 const TH_CAT = { "All": "ทั้งหมด", "Payments": "ชำระเงิน", "Campus life": "ชีวิตในมหาลัย", "Clubs & voting": "ชมรมและโหวต", "NFTs & badges": "NFT และเหรียญตรา", "Games": "เกม", "Loyalty & rewards": "สะสมแต้ม", "Tickets & events": "ตั๋วและอีเวนต์", "Social good": "เพื่อสังคม", "Creators": "ครีเอเตอร์", "Sharing & trading": "แบ่งปันและซื้อขาย", "Easy": "ง่าย", "Medium": "ปานกลาง" };
 const STR = {
-  en: { search: "Search ideas: vote, NFT, café, game…", count: (a, b) => `Showing ${a} of ${b}. Tap one to see its prompt.`, more: n => `Show all ${n} ideas`, none: "No ideas match. Try another word.", copyPrompt: "Copy prompt", copy: "Copy", copied: "Copied", done: (n, m) => `${n} of ${m} done`, reset: "Reset", pick: "Pick one", closed: "Submissions open on build day.", nProj: n => `${n} project${n === 1 ? "" : "s"} so far`, noProj: "No projects yet. Be the first.", galErr: "Could not load the gallery.", open: "Open app", contract: "Contract", checking: "Checking your contract on Avalanche…", saveErr: "Could not save. Try again, or ask a mentor.", saved: "Submitted. Your project is in the gallery below." },
-  th: { search: "ค้นหาไอเดีย: vote, NFT, กาแฟ, เกม…", count: (a, b) => `แสดง ${a} จาก ${b} แตะเพื่อดูพรอมต์`, more: n => `ดูทั้งหมด ${n} ไอเดีย`, none: "ไม่พบไอเดีย ลองคำอื่น", copyPrompt: "คัดลอกพรอมต์", copy: "คัดลอก", copied: "คัดลอกแล้ว", done: (n, m) => `เสร็จ ${n} จาก ${m}`, reset: "เริ่มใหม่", pick: "เลือก", closed: "เปิดรับผลงานในวันงาน", nProj: n => `ส่งแล้ว ${n} โปรเจกต์`, noProj: "ยังไม่มีโปรเจกต์ มาเป็นทีมแรกกัน", galErr: "โหลดแกลเลอรีไม่ได้", open: "เปิดแอป", contract: "คอนแทรกต์", checking: "กำลังตรวจคอนแทรกต์บน Avalanche…", saveErr: "บันทึกไม่ได้ ลองใหม่หรือถามพี่เมนเทอร์", saved: "ส่งแล้ว โปรเจกต์ของคุณอยู่ในแกลเลอรีด้านล่าง" }
+  en: { search: "Search ideas: vote, NFT, café, game…", count: (a, b) => `Showing ${a} of ${b}. Tap one to see its prompt.`, more: n => `Show all ${n} ideas`, none: "No ideas match. Try another word.", copyPrompt: "Copy prompt", copy: "Copy", copied: "Copied", done: (n, m) => `${n} of ${m} done`, reset: "Reset", pick: "Pick one", closed: "Submissions open on build day.", nProj: n => `${n} project${n === 1 ? "" : "s"} so far`, noProj: "No projects yet. Be the first.", galErr: "Could not load the gallery.", open: "Open app", contract: "Contract", checking: "Checking your contract on Avalanche…", saveErr: "Could not save. Try again, or ask a mentor.", saved: "Submitted. Your project is in the gallery at the top." },
+  th: { search: "ค้นหาไอเดีย: vote, NFT, กาแฟ, เกม…", count: (a, b) => `แสดง ${a} จาก ${b} แตะเพื่อดูพรอมต์`, more: n => `ดูทั้งหมด ${n} ไอเดีย`, none: "ไม่พบไอเดีย ลองคำอื่น", copyPrompt: "คัดลอกพรอมต์", copy: "คัดลอก", copied: "คัดลอกแล้ว", done: (n, m) => `เสร็จ ${n} จาก ${m}`, reset: "เริ่มใหม่", pick: "เลือก", closed: "เปิดรับผลงานในวันงาน", nProj: n => `ส่งแล้ว ${n} โปรเจกต์`, noProj: "ยังไม่มีโปรเจกต์ มาเป็นทีมแรกกัน", galErr: "โหลดแกลเลอรีไม่ได้", open: "เปิดแอป", contract: "คอนแทรกต์", checking: "กำลังตรวจคอนแทรกต์บน Avalanche…", saveErr: "บันทึกไม่ได้ ลองใหม่หรือถามพี่เมนเทอร์", saved: "ส่งแล้ว โปรเจกต์ของคุณอยู่ในแกลเลอรีด้านบน" }
 };
 let LANG = (() => {
   const u = new URLSearchParams(location.search).get("lang");

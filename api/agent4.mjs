@@ -43,11 +43,21 @@ async function creatorOf(contract) {
   } catch { return null; }
 }
 
+// Corrected live links, keyed by contract (lowercase), for teams that submitted a wrong link
+const LINK_FIX = {
+  "0xb4209482f07e029ca62ab38d2de0a0211e57e980": "https://nisit-map.a4w3.app", // NisitKUmap
+};
+
 export default async function handler(req, res) {
   if (req.method === "GET") {
     try {
-      const items = await rpc("agent4_gallery");
-      return send(res, 200, { open: true, items: Array.isArray(items) ? items : [] });
+      const rows = await rpc("agent4_gallery");
+      const items = (Array.isArray(rows) ? rows : [])
+        .filter(i => i.team !== "TEST delete me")
+        .map(i => (LINK_FIX[i.contract] ? { ...i, link: LINK_FIX[i.contract] } : i))
+        // Workshop teams first, team1's own examples last
+        .sort((a, b) => (a.event === "Other") - (b.event === "Other"));
+      return send(res, 200, { open: true, items });
     } catch (e) {
       console.error("agent4 gallery failed", e.message);
       return send(res, 200, { open: false, items: [], detail: String(e.message).slice(0, 160) });
