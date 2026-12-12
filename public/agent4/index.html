@@ -199,12 +199,16 @@
     </div>
     <div class="card" id="nolaptop">
       <h3><span class="en">No laptop? Use an iPad or phone</span><span class="th">ไม่มีโน้ตบุ๊ก? ใช้ iPad หรือมือถือ</span></h3>
-      <p class="en">Building and Preview work in any browser. Only the deploy needs a wallet in the same browser. Pick one:</p>
-      <p class="th">การสร้างและ Preview ใช้เบราว์เซอร์ไหนก็ได้ มีแค่ตอนดีพลอยที่ต้องมีวอลเล็ตในเบราว์เซอร์เดียวกัน เลือกวิธีใดวิธีหนึ่ง:</p>
+      <p class="en">Build and test on your device in Safari or Chrome. Only the deploy needs a laptop, and it takes about a minute:</p>
+      <p class="th">สร้างและทดสอบบนเครื่องของคุณใน Safari หรือ Chrome มีแค่ตอนดีพลอยที่ต้องใช้โน้ตบุ๊ก ใช้เวลาประมาณหนึ่งนาที:</p>
       <ol class="nl">
-        <li><span class="en"><b>Use the wallet's own browser.</b> Open the Core app → <b>Browser</b> → <code>web3.agent4.xyz</code>, sign in with a <b>passkey</b> (Google sign-in is blocked there) and do every step in it.</span><span class="th"><b>ใช้เบราว์เซอร์ในแอปวอลเล็ต</b> เปิดแอป Core → <b>Browser</b> → <code>web3.agent4.xyz</code> เข้าสู่ระบบด้วย <b>passkey</b> (ใช้ Google ในนั้นไม่ได้) แล้วทำทุกขั้นในนั้น</span></li>
-        <li><span class="en"><b>Build on your device, deploy on a laptop.</b> When it's ready: project name (top) → <b>Share</b> → <b>Link to edit</b>, and send the link to a laptop (one link per person). They open it, sign in, and press Deploy. Then you press <b>Publish</b> on your own device: only the owner can publish, and publishing needs no wallet.</span><span class="th"><b>สร้างบนเครื่องของคุณ แล้วดีพลอยบนโน้ตบุ๊ก</b> เมื่อพร้อม: กดชื่อโปรเจกต์ (ด้านบน) → <b>Share</b> → <b>Link to edit</b> แล้วส่งลิงก์ให้คนที่มีโน้ตบุ๊ก (หนึ่งลิงก์ต่อหนึ่งคน) เขาเปิดลิงก์ เข้าสู่ระบบ แล้วกด Deploy จากนั้นคุณกด <b>Publish</b> บนเครื่องของคุณเอง เพราะเจ้าของโปรเจกต์เท่านั้นที่เผยแพร่ได้ และไม่ต้องใช้วอลเล็ต</span></li>
+        <li><span class="en">Do steps 1–9 on your device.</span><span class="th">ทำขั้นที่ 1–9 บนเครื่องของคุณ</span></li>
+        <li><span class="en">Project name (top) → <b>Share</b> → <b>Link to edit</b>, and send the link to a mentor's laptop. One link works for one person.</span><span class="th">กดชื่อโปรเจกต์ (ด้านบน) → <b>Share</b> → <b>Link to edit</b> แล้วส่งลิงก์ให้โน้ตบุ๊กของพี่เมนเทอร์ หนึ่งลิงก์ใช้ได้หนึ่งคน</span></li>
+        <li><span class="en">The laptop opens the link and presses <b>Deploy</b>.</span><span class="th">โน้ตบุ๊กเปิดลิงก์แล้วกด <b>Deploy</b></span></li>
+        <li><span class="en">You press <b>Publish</b> on your device. Only the owner can publish, and it needs no wallet.</span><span class="th">คุณกด <b>Publish</b> บนเครื่องของคุณ เจ้าของโปรเจกต์เท่านั้นที่เผยแพร่ได้ และไม่ต้องใช้วอลเล็ต</span></li>
       </ol>
+      <p class="en" style="margin-top:10px">Wallet apps' built-in browsers can't sign in to Agent4, so don't build there.</p>
+      <p class="th" style="margin-top:10px">เบราว์เซอร์ในแอปวอลเล็ตเข้าสู่ระบบ Agent4 ไม่ได้ อย่าสร้างโปรเจกต์ในนั้น</p>
     </div>
   </section>
 
@@ -319,7 +323,7 @@ My idea: </div>
     <details><summary><span class="en">My Thai text gets cut off</span><span class="th">ข้อความภาษาไทยถูกตัด</span></summary><div><p class="en">Ask the agent: "count characters, not bytes".</p><p class="th">บอกเอเจนต์ว่า "count characters, not bytes"</p></div></details>
     <details><summary><span class="en">Who owns the app?</span><span class="th">ใครเป็นเจ้าของแอป?</span></summary><div><p class="en">The wallet that signs the deploy. It gets the owner buttons.</p><p class="th">วอลเล็ตที่เซ็นตอนดีพลอย และจะได้ปุ่มสำหรับเจ้าของ</p></div></details>
     <details><summary><span class="en">Faucet says "already claimed" or "empty"</span><span class="th">Faucet ขึ้นว่า "already claimed" หรือ "empty"</span></summary><div><p class="en">One claim per wallet. Deploy from the wallet that claimed, or ask a mentor.</p><p class="th">รับได้วอลเล็ตละครั้ง ดีพลอยจากวอลเล็ตที่รับไปแล้ว หรือถามพี่เมนเทอร์</p></div></details>
-    <details><summary><span class="en">I only have an iPad or phone</span><span class="th">มีแค่ iPad หรือมือถือ</span></summary><div><p class="en">Open Agent4 in the Core app's <b>Browser</b> and sign in with a passkey. Or build on your device, send a <b>Link to edit</b> to a laptop to deploy, then publish it yourself. <a href="#nolaptop">How</a></p><p class="th">เปิด Agent4 ใน <b>Browser</b> ของแอป Core แล้วเข้าสู่ระบบด้วย passkey หรือสร้างบนเครื่องของคุณ ส่ง <b>Link to edit</b> ให้โน้ตบุ๊กดีพลอย แล้วเผยแพร่เอง <a href="#nolaptop">วิธีทำ</a></p></div></details>
+    <details><summary><span class="en">I only have an iPad or phone</span><span class="th">มีแค่ iPad หรือมือถือ</span></summary><div><p class="en">Build and test in Safari or Chrome, then send a <b>Link to edit</b> to a mentor's laptop to deploy, and publish it yourself. <a href="#nolaptop">How</a></p><p class="th">สร้างและทดสอบใน Safari หรือ Chrome แล้วส่ง <b>Link to edit</b> ให้โน้ตบุ๊กของพี่เมนเทอร์ดีพลอย จากนั้นเผยแพร่เอง <a href="#nolaptop">วิธีทำ</a></p></div></details>
     <details><summary><span class="en">Can I keep building after today?</span><span class="th">ทำต่อหลังวันนี้ได้ไหม?</span></summary><div><p class="en">Yes. Sign in again any time.</p><p class="th">ได้ เข้าสู่ระบบเมื่อไหร่ก็ได้</p></div></details>
     <details><summary><span class="en">Someone asked for my recovery phrase</span><span class="th">มีคนขอ recovery phrase</span></summary><div><p class="en">Don't give it. Nobody legit needs it.</p><p class="th">อย่าให้ ไม่มีใครที่ไว้ใจได้ต้องใช้มัน</p></div></details>
   </section>
