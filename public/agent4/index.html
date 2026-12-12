@@ -50,13 +50,11 @@
   /* brand */
   header { position: relative; isolation: isolate; }
   header::before { content: ""; position: absolute; inset: -40px -18px auto; height: 260px; background: radial-gradient(420px 200px at 15% 20%, rgba(232,65,66,.22), transparent 70%); pointer-events: none; z-index: -1; }
-  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  @media (max-width: 480px) { .brand img { height: 15px; } .brand img + .x + img { height: 13px; } .langbtn { padding: 5px 11px; font-size: 13px; } }
-  .brand img { height: 20px; width: auto; }
-  .brand img + .x + img { height: 17px; }
-  .brand .x { color: var(--dim); font-size: 14px; }
+  .brand { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  @media (max-width: 480px) { .brand .ava { height: 13px; } .brand .t1 { height: 15px; } .langbtn { padding: 5px 11px; font-size: 13px; } }
+  .brand img { width: auto; } .brand .ava { height: 17px; } .brand .t1 { height: 20px; }
   .brand.small { margin-bottom: 12px; opacity: .8; }
-  .brand.small img { height: 14px; } .brand.small img + .x + img { height: 12px; }
+  .brand.small .ava { height: 12px; } .brand.small .t1 { height: 14px; }
   .flow { margin-top: 16px; font-size: 15px; }
   .tips { margin-top: 14px; }
   /* step ticks */
@@ -149,9 +147,8 @@
 <main class="wrap">
   <header id="start">
     <div class="brand">
-      <img src="/agent4/img/team1-thailand.svg" alt="team1 Thailand" width="1870" height="208" />
-      <span class="x">×</span>
-      <img src="/agent4/img/avalanche.svg" alt="Avalanche" width="1835" height="271" />
+      <img class="ava" src="/agent4/img/avalanche-white.svg" alt="Avalanche" width="1835" height="271" />
+      <img class="t1" src="/agent4/img/team1-thailand.svg" alt="team1 Thailand" width="1870" height="208" />
       <button type="button" class="langbtn" id="langBtn" aria-label="Switch language / เปลี่ยนภาษา"><span class="en">ภาษาไทย</span><span class="th">English</span></button>
     </div>
     <h1><span class="en">Build your first app on Avalanche</span><span class="th">สร้างแอปแรกของคุณบน Avalanche</span></h1>
@@ -318,9 +315,8 @@ My idea: </div>
 
   <footer>
     <div class="brand small">
-      <img src="/agent4/img/team1-thailand.svg" alt="team1 Thailand" width="1870" height="208" />
-      <span class="x">×</span>
-      <img src="/agent4/img/avalanche.svg" alt="Avalanche" width="1835" height="271" />
+      <img class="ava" src="/agent4/img/avalanche-white.svg" alt="Avalanche" width="1835" height="271" />
+      <img class="t1" src="/agent4/img/team1-thailand.svg" alt="team1 Thailand" width="1870" height="208" />
     </div>
     <p><span class="en">Stuck? Ask any mentor.</span><span class="th">ติดตรงไหน ถามพี่เมนเทอร์ได้เลย</span> · <a class="totop" href="#start"><span class="en">Back to top</span><span class="th">กลับขึ้นด้านบน</span></a></p>
   </footer>
