@@ -43,10 +43,16 @@ async function creatorOf(contract) {
   } catch { return null; }
 }
 
-// Corrected live links, keyed by contract (lowercase), for teams that submitted a wrong link
-const LINK_FIX = {
-  "0xb4209482f07e029ca62ab38d2de0a0211e57e980": "https://nisit-map.a4w3.app", // NisitKUmap
-  "0xe24f9523e6e9017dc23e658bd9a5ccd1a0fe9016": "https://bahtbridge.a4w3.app", // Bahtbridge (was a sandbox preview link)
+// Corrected card fields, keyed by contract (lowercase), for teams that submitted a wrong link
+const FIX = {
+  "0xb4209482f07e029ca62ab38d2de0a0211e57e980": { link: "https://nisit-map.a4w3.app" }, // NisitKUmap
+  "0xe24f9523e6e9017dc23e658bd9a5ccd1a0fe9016": { link: "https://bahtbridge.a4w3.app" }, // Bahtbridge (was a sandbox preview link)
+  // Submitted as "Bitvident fund", but this contract is the project's earlier bill splitter
+  "0xb4793d452efb5f50acfcab183d6a13b95c79bec1": {
+    project: "Evenly",
+    link: "https://evenly.a4w3.app",
+    pitch: "Split a bill with friends on Avalanche. Each pays an equal share in AVAX; see who has paid.",
+  },
 };
 
 export default async function handler(req, res) {
@@ -55,7 +61,7 @@ export default async function handler(req, res) {
       const rows = await rpc("agent4_gallery");
       const items = (Array.isArray(rows) ? rows : [])
         .filter(i => i.team !== "TEST delete me")
-        .map(i => (LINK_FIX[i.contract] ? { ...i, link: LINK_FIX[i.contract] } : i))
+        .map(i => (FIX[i.contract] ? { ...i, ...FIX[i.contract] } : i))
         // Workshop teams first, team1's own examples last
         .sort((a, b) => (a.event === "Other") - (b.event === "Other"));
       return send(res, 200, { open: true, items });
