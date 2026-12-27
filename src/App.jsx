@@ -1,417 +1,162 @@
 import { useEffect, useRef, useState } from "react";
+import "./App.css";
 
-const C = {
-  bg: "#F5F0E8", bg2: "#EDE7D9", ink: "#1A1612", ink2: "#4A3F35",
-  ink3: "#8A7D72", accent: "#E85D26", accent2: "#F2A65A",
-  cream: "#FBF7F0", border: "#D4C9B8",
-};
-
-const OFFERINGS = [
-  { num:"01", icon:"📱", title:"Build Apps",
-    desc:"Native mobile apps for iOS and Android. From fitness trackers to coach CRMs — I build tools that real people actually use.",
-    tags:["iOS","Android","React Native","LINE Mini App"] },
-  { num:"02", icon:"🌐", title:"Design Websites",
-    desc:"Business websites and LINE bot systems built for the Thai market. Fast, professional, and actually drives customers.",
-    tags:["Landing Pages","LINE OA","Web Apps","Thai Market"] },
-  { num:"03", icon:"⛓️", title:"Web3 Events Bangkok",
-    desc:"Your go-to for crypto and blockchain events in Bangkok. 15 events in 6 months as Avalanche Team1 Thailand Lead.",
-    tags:["Avalanche","Community","Bangkok","Bootcamps"] },
+const PROBLEMS = [
+  { id: "bench", title: "The bench is taken", answer: "Swap it in two taps. You only see lifts your gym has the equipment for." },
+  { id: "paste", title: "My program is stuck in a chat", answer: "Copy the text. IronMap spots it on your clipboard and turns it into sessions." },
+  { id: "crew", title: "Nobody would notice if I skipped", answer: "Join a crew with a code. They see who checked in today, and so do you." },
 ];
 
-/* Pricing section — kept for future use
-const PRICING = [
-  { name:"Starter", price:"฿15K", period:"one-time setup", featured:false,
-    features:["Single-page website","Mobile responsive design","LINE OA basic setup","Contact form + Google Maps","1 round of revisions"] },
-  { name:"Growth", price:"฿35K", period:"setup + ฿6.5K/month optional", featured:true,
-    features:["Multi-page website","LINE bot with auto-replies","Product or service catalogue","Lead capture + CRM integration","Monthly maintenance available","3 rounds of revisions"] },
-  { name:"Pro", price:"฿65K", period:"setup + ฿9.5K/month optional", featured:false,
-    features:["Full web app or mobile app","Advanced LINE bot system","Admin dashboard","Order management or booking","Priority support + SLA","Unlimited revisions"] },
+const EVENTS = [
+  { photo: "/home/money.jpg", alt: "Guests on a hotel lawn at night under string lights", title: "Money 20/20 side event", text: "April. Over 370 people asked for a place on this lawn. Guests rated it 4.86 out of 5." },
+  { photo: "/home/halloween.jpg", alt: "A speaker on stage in front of a seated crowd under Halloween decorations", title: "Avalanche Halloween", text: "October, with Bitkub. Costumes, and an on-chain puzzle running through the night." },
+  { photo: "/home/chula.jpg", alt: "Students at laptops watching a team present", title: "Hackathon at Chula", text: "September. One day to ship something, with builders from six universities." },
+  { photo: "/home/seabw.jpg", alt: "Four speakers on a blue conference stage", title: "SEA Blockchain Week", text: "May. On the panel for Team1." },
+  { photo: "/home/cubs.jpg", alt: "A group of students standing together after a workshop", title: "First Steps into Web3", text: "November, with Chula’s blockchain society. For people who had never tried any of it." },
 ];
-*/
 
-function useReveal() {
-  const ref = useRef();
-  const [visible, setVisible] = useState(false);
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Plays a muted video only while it is on screen, and never under reduced motion. */
+function useVisiblePlayback() {
+  const video = useRef(null);
   useEffect(() => {
-    if (ref.current) {
-      const rect = ref.current.getBoundingClientRect();
-      if (rect.top < window.innerHeight) { setVisible(true); return; }
-    }
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisible(true); }, { threshold: 0 });
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
+    const el = video.current;
+    const seen = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !reducedMotion()) el.play().catch(() => {});
+      else el.pause();
+    });
+    seen.observe(el);
+    return () => seen.disconnect();
   }, []);
-  return [ref, visible];
+  return video;
 }
 
-function Reveal({ children, delay=0, style={} }) {
-  const [ref, visible] = useReveal();
+function ScreenVideo({ src, poster, label }) {
+  const video = useVisiblePlayback();
+  return <video ref={video} src={src} poster={poster} muted loop playsInline aria-label={label} />;
+}
+
+/** Santi's settle screen. The orb video is one 8.2s breath (3s in, 5.2s out), drawn by the app's own renderer. */
+function SantiWatch() {
+  const video = useVisiblePlayback();
+  const last = useRef(0);
+  const [inhale, setInhale] = useState(true);
+  const [bpm, setBpm] = useState(false);
+  const onTime = e => {
+    const now = e.currentTarget.currentTime;
+    if (now < last.current) setBpm(shown => !shown); // every other breath shows the heart rate
+    last.current = now;
+    setInhale(now < 3);
+  };
   return (
-    <div ref={ref} style={{ opacity:visible?1:0, transform:visible?"none":"translateY(24px)", transition:`opacity 0.7s ease ${delay}s, transform 0.7s ease ${delay}s`, ...style }}>
-      {children}
-    </div>
+    <div className="watch" role="img" aria-label="Santi on Apple Watch: a glowing blue orb that swells as you inhale and shrinks as you exhale"><div className="scr"><video ref={video} src="/home/santi.mp4" poster="/home/santi.webp" muted loop playsInline onTimeUpdate={onTime}></video><svg viewBox="0 0 200 240" preserveAspectRatio="none"><rect x="5" y="5" width="190" height="230" rx="45" opacity=".12" /><path d="M100 5H150A45 45 0 0 1 195 50V190A45 45 0 0 1 150 235H118" opacity=".6" /></svg><span className="tm">2:41</span><span className="ck">9:41</span><span className={bpm ? "ft hr" : "ft"}>{bpm ? "● 62 bpm" : inhale ? "inhale" : "exhale"}</span></div></div>
   );
 }
 
-function CommunityCard({ item }) {
-  const [photoIdx, setPhotoIdx] = useState(0);
-  useEffect(() => {
-    if (!item.photos || item.photos.length < 2) return;
-    const t = setInterval(() => setPhotoIdx(i => (i+1) % item.photos.length), 3500);
-    return () => clearInterval(t);
-  }, [item.photos]);
-
+function RecallCard() {
+  const [guess, setGuess] = useState("");
+  const [reply, setReply] = useState("Hint: it’s lit up in a taxi window.");
+  const check = e => {
+    e.preventDefault();
+    if (!guess.trim()) return;
+    setReply(/free|avail|vacan|empty|unoccup/i.test(guess)
+      ? "Yes. Free, as in available. So am I."
+      : "Not quite. It means free, or available.");
+  };
   return (
-    <div className="work-card community-card-grid" style={{ background:C.bg, border:`1px solid ${C.border}`, borderRadius:14, overflow:"hidden", display:"grid", gridTemplateColumns:"1fr 1fr" }}>
-      <div style={{ position:"relative", overflow:"hidden", minHeight:260 }}>
-        <img src={item.photos[photoIdx]} alt={item.title} style={{ width:"100%", height:"100%", objectFit:"cover" }} />
-        <div style={{ position:"absolute", inset:0, background:"linear-gradient(90deg,transparent 60%,rgba(245,240,232,0.95))" }} />
-        {item.badge && (
-          <div style={{ position:"absolute", top:12, left:12, background:"rgba(26,22,18,0.75)", backdropFilter:"blur(8px)", borderRadius:100, padding:"4px 12px", fontSize:10, fontWeight:700, color:"#F2A65A", letterSpacing:1.5 }}>
-            {item.badge}
-          </div>
-        )}
-        {item.photos.length > 1 && (
-          <div style={{ position:"absolute", bottom:12, left:12, display:"flex", gap:4 }}>
-            {item.photos.map((_,i) => (
-              <div key={i} style={{ width:photoIdx===i?20:6, height:6, borderRadius:3, background:photoIdx===i?C.accent:"rgba(255,255,255,0.4)", transition:"width 0.3s ease" }} />
-            ))}
-          </div>
-        )}
-      </div>
-      <div style={{ padding:"32px 28px", display:"flex", flexDirection:"column", justifyContent:"space-between" }}>
-        <div>
-          <h3 style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:24, marginBottom:12, letterSpacing:-0.5 }}>{item.title}</h3>
-          <p style={{ fontSize:14, color:C.ink2, lineHeight:1.7, fontWeight:300, marginBottom:20 }}>{item.desc}</p>
-          <div style={{ display:"flex", flexWrap:"wrap", gap:6 }}>
-            {item.tags.map(t => (
-              <span key={t} style={{ fontSize:11, padding:"4px 10px", background:C.bg2, borderRadius:100, color:C.ink2 }}>{t}</span>
-            ))}
-          </div>
-        </div>
-        <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", fontSize:11, color:C.ink3, marginTop:20 }}>
-          <div style={{ display:"flex", alignItems:"center", gap:6 }}>
-            <span style={{ width:6, height:6, borderRadius:"50%", background:C.accent, display:"inline-block", animation:"blink 2s ease-in-out infinite" }} />
-            {item.status}
-          </div>
-          {item.link && <a href={item.link} target="_blank" rel="noopener noreferrer" style={{ color:C.accent, fontWeight:600, textDecoration:"none", fontSize:12 }}>View events →</a>}
-        </div>
-      </div>
-    </div>
+    <div className="card"><big lang="th">ว่าง</big><form onSubmit={check}><input value={guess} onChange={e => setGuess(e.target.value)} aria-label="What does ว่าง mean?" placeholder="In English?" autoComplete="off" autoCapitalize="off" /><button>Check</button></form><output>{reply}</output></div>
   );
 }
-
-const WORK_ITEMS = [
-  { title:"IronMap", desc:"Equipment-aware gym training. Filters exercises to what your gym actually has, rest timer on Dynamic Island + Apple Watch, community accountability groups via join codes.", tag:"iOS + ANDROID", tagColor:"#E8FF47", hero:"/ironmap-og.png", status:"Live — App Store, Google Play & Solana", link:"https://ironmap.vercel.app", appStore:true },
-  { title:"CoachProof", desc:"Mobile CRM for weight management coaches. Tanita body composition tracking, structured before/after photos, client progress visualization, and sales pitch support.", tag:"iOS APP", tagColor:"#10B981", hero:"/coachproof-og.jpg", status:"TestFlight live — external testing", link:"https://coachproof.vercel.app", appStore:true },
-  { title:"EIS Chill Pai Nai", desc:"Bangkok Wednesday basketball league tracker. Live standings, box scores, and player stat cards — built from STATASTIC screenshots.", tag:"WEB APP", tagColor:"#4EA8FF", hero:"/eis-preview1.png", status:"Live — updated weekly", link:"https://eis-league.vercel.app" },
-];
-
-const COMMUNITY_ITEMS = [
-  { title:"Hmong Cyber", desc:"Co-founded a youth development platform for Hmong hill tribe communities in Phitsanulok. 3 seasons of coding, media production, culinary arts, and hospitality training — 100+ students, 50+ volunteer teachers, 300+ hours taught. Ran the Hmong Cyber Festival celebrating culture and new skills.", photos:["/hmong-coding.jpg","/hmong-festival.jpg","/hmong-teaching.jpg","/hmong-tiedye.jpg","/hmong-booth1.jpg","/hmong-booth2.jpg","/hmong-booth3.jpg"], badge:"CO-FOUNDER", tags:["Phitsanulok","Youth Dev","Education","Social Impact","Blockchain Thailand"], status:"Active" },
-  { title:"Team1 Thailand", desc:"Avalanche's builder network in Thailand — 15 events in 6 months as Team1 Thailand Lead: builder bootcamps, a 140+ Money 20/20 side event, the 200+ Padel Rave, and more. Ratings 4.86–4.91/5.", photos:["/avalanche-group.jpg","/avalanche-speaker.jpg","/avalanche-bootcamp.jpg"], badge:"TEAM1 THAILAND LEAD", tags:["Bangkok","Avalanche","Team1","Web3"], status:"15 events in 6 months", link:"https://www.shamwise.com/mediakit" },
-];
 
 export default function Shamwise() {
+  const [problem, setProblem] = useState("bench");
+  const reel = useRef(null);
+  const step = direction => reel.current.scrollBy({
+    left: direction * (reel.current.firstElementChild.offsetWidth + 14),
+    behavior: reducedMotion() ? "auto" : "smooth",
+  });
+  const onReelKey = e => {
+    const direction = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (direction) { e.preventDefault(); step(direction); }
+  };
+
   return (
-    <div style={{ fontFamily:"'DM Sans','Outfit',sans-serif", background:C.bg, color:C.ink, overflowX:"hidden" }}>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
-        *{box-sizing:border-box;margin:0;padding:0}
-        @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-        @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-        @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
-        .nav-link{color:${C.ink2};text-decoration:none;font-size:13px;letter-spacing:0.5px;transition:color 0.2s}
-        .nav-link:hover{color:${C.accent}}
-        .offering-card{background:${C.cream};transition:background 0.25s}
-        .offering-card:hover{background:${C.bg2}}
-        .work-card{transition:transform 0.25s,box-shadow 0.25s;cursor:pointer}
-        .work-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(26,22,18,0.12)}
-        .cta-btn{transition:transform 0.2s,box-shadow 0.2s;display:inline-flex;align-items:center;gap:10px}
-        .cta-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(232,93,38,0.3)}
-        @media(max-width:768px){
-          .hero-grid{grid-template-columns:1fr !important}
-          .hero-right{display:none !important}
-          .nav-links{display:none !important}
-          .nav-badge{display:none !important}
-          .offerings-grid{grid-template-columns:1fr !important}
-          .about-grid{grid-template-columns:1fr !important;gap:40px !important}
-          .community-card-grid{grid-template-columns:1fr !important}
-          .contact-btns{flex-direction:column !important;align-items:center}
-          .footer-inner{flex-direction:column !important;gap:16px !important;text-align:center}
-          .footer-links{flex-direction:column !important;align-items:center !important;gap:8px !important}
-          .section-pad{padding-left:20px !important;padding-right:20px !important}
-          .nav-bar{padding-left:20px !important;padding-right:20px !important}
-        }
-        @media(max-width:480px){
-          .hero-heading{font-size:42px !important}
-        }
-      `}</style>
-
-      {/* NAV */}
-      <nav className="nav-bar" style={{ position:"sticky", top:0, zIndex:100, padding:"18px 48px", display:"flex", alignItems:"center", justifyContent:"space-between", background:`${C.bg}ee`, backdropFilter:"blur(8px)", borderBottom:`1px solid ${C.border}` }}>
-        <span style={{ fontFamily:"'Syne',sans-serif", fontWeight:800, fontSize:17, letterSpacing:-0.5 }}>Shamwise Studios</span>
-        <div className="nav-links" style={{ display:"flex", gap:32 }}>
-          {["offerings","portfolio","about","contact"].map(s => (
-            <a key={s} href={`#${s}`} className="nav-link" style={{ textTransform:"capitalize" }}>{s}</a>
-          ))}
+    <>
+      <header className="hero">
+       <div className="txt">
+        <nav aria-label="Main"><b>shamwise</b><a className="hide" href="#apps">Apps</a><a className="hide" href="#rooms">Events</a><a className="hide" href="#hire">Hire me</a><a href="#go">Contact</a></nav>
+        <h1>I make things people show up for.</h1>
+        <p>I’m Sam. I build apps and run events in Bangkok. The hard part of both is the same: getting someone to turn up on an ordinary Tuesday.</p>
+        <div className="row"><a className="btn" href="#go">Start a project</a><span className="free"><span className="led" lang="th">ว่าง</span>Open for new projects</span></div>
+       </div>
+       <figure><img src="/home/padel.jpg" alt="A crowd with padel rackets around a giant blue penguin mascot on an indoor court" fetchPriority="high" /><div className="ph"><img src="/home/set.webp" alt="IronMap on a phone, logging a set of bench press" /></div><figcaption>Team1 × Pudgy Padel Night, May 2026</figcaption></figure>
+      </header>
+      <main>
+      <section className="iron" id="apps">
+       <div>
+        <h2>The program isn’t the hard part.</h2>
+        <p className="lead">Gym apps assume the day goes to plan. I built IronMap for the days it doesn’t. Pick what went wrong.</p>
+        <div className="prob">
+         {PROBLEMS.map(p => (
+          <button key={p.id} type="button" aria-pressed={p.id === problem} onClick={() => setProblem(p.id)}>
+           <strong>{p.title}</strong><span><i>{p.answer}</i></span>
+          </button>
+         ))}
         </div>
-        <div className="nav-badge" style={{ background:C.ink, color:C.bg, padding:"8px 18px", borderRadius:100, fontSize:12, fontWeight:600 }}>Available for projects</div>
-      </nav>
-
-      {/* HERO */}
-      <section className="section-pad hero-grid" style={{ padding:"80px 48px 72px", display:"grid", gridTemplateColumns:"1fr 1fr", gap:48, alignItems:"end", background:C.bg, position:"relative", overflow:"hidden" }}>
-        <div style={{ position:"absolute", top:-80, right:-80, width:400, height:400, borderRadius:"50%", background:`radial-gradient(circle,${C.accent2}30 0%,transparent 70%)`, pointerEvents:"none" }} />
-        <div style={{ position:"relative" }}>
-          <div style={{ fontSize:11, letterSpacing:3, color:C.accent, textTransform:"uppercase", marginBottom:20, display:"flex", alignItems:"center", gap:10, animation:"fadeUp 0.8s ease 0.2s both" }}>
-            <span style={{ width:24, height:1, background:C.accent, display:"inline-block" }} /> Bangkok, Thailand
-          </div>
-          <h1 className="hero-heading" style={{ fontFamily:"'Syne',sans-serif", fontWeight:800, fontSize:"clamp(48px,5.5vw,80px)", lineHeight:0.95, letterSpacing:-3, marginBottom:28, animation:"fadeUp 0.8s ease 0.35s both" }}>
-            Build<br />
-            <span style={{ fontFamily:"'Instrument Serif',serif", fontStyle:"italic", fontWeight:400, color:C.accent, letterSpacing:-2 }}>things</span><br />
-            that work.
-          </h1>
-          <p style={{ fontSize:16, lineHeight:1.7, color:C.ink2, maxWidth:380, marginBottom:32, fontWeight:300, animation:"fadeUp 0.8s ease 0.5s both" }}>
-            Apps, websites, and Web3 events — built by a solo studio that ships real products, not just mockups.
-          </p>
-          <a href="#contact" className="cta-btn" style={{ background:C.accent, color:"white", padding:"15px 32px", borderRadius:100, fontSize:14, fontWeight:600, textDecoration:"none", animation:"fadeUp 0.8s ease 0.65s both" }}>
-            Start a project <span style={{ fontSize:18 }}>→</span>
-          </a>
-        </div>
-        <div className="hero-right" style={{ display:"flex", flexDirection:"column", alignItems:"flex-end", gap:20, animation:"fadeUp 0.8s ease 0.6s both" }}>
-          <div style={{ fontFamily:"'Instrument Serif',serif", fontStyle:"italic", fontSize:56, color:C.ink3, textAlign:"right", lineHeight:1 }}>Bangkok<br />based.</div>
-          <div style={{ display:"flex", gap:10, flexWrap:"wrap", justifyContent:"flex-end" }}>
-            {["IronMap on 3 App Stores","15 Events in 6 Months","Team1 Thailand Lead"].map(t => (
-              <span key={t} style={{ background:C.ink, color:C.bg2, padding:"6px 14px", borderRadius:100, fontSize:11, fontWeight:500 }}>{t}</span>
-            ))}
-          </div>
-        </div>
+        <div className="stores"><a href="https://apps.apple.com/app/ironmap-your-gym-your-tribe/id6760124588"><img src="/home/appstore.svg" alt="Download IronMap on the App Store" /></a><a href="https://play.google.com/store/apps/details?id=com.ironmap.app"><img src="/home/play.svg" alt="Get IronMap on Google Play" /></a><span>Also on the Solana dApp Store. <a href="https://ironmap.shamwise.com">See IronMap</a></span></div>
+       </div>
+       <div className="ph"><ScreenVideo key={problem} src={`/home/${problem}.mp4`} poster={`/home/${problem}.webp`} label="IronMap screen recording" /></div>
       </section>
 
-      {/* MARQUEE */}
-      <div style={{ background:C.ink, padding:"13px 0", overflow:"hidden", borderTop:`1px solid ${C.border}` }}>
-        <div style={{ display:"flex", whiteSpace:"nowrap", animation:"marquee 18s linear infinite" }}>
-          {[...Array(2)].map((_,ri) =>
-            ["Mobile Apps","Web Design","LINE Bot Systems","Web3 Events","Bangkok","Avalanche","iOS & Android","React Native"].map((item,i) => (
-              <span key={`${ri}-${i}`} style={{ display:"inline-flex", alignItems:"center", gap:20, padding:"0 28px", fontSize:12, letterSpacing:2, color:C.bg2, textTransform:"uppercase", fontWeight:500 }}>
-                {item} <span style={{ width:5, height:5, borderRadius:"50%", background:C.accent, display:"inline-block" }} />
-              </span>
-            ))
-          )}
-        </div>
-      </div>
-
-      {/* OFFERINGS */}
-      <section id="offerings" className="section-pad" style={{ padding:"80px 48px", background:C.cream }}>
-        <div style={{ fontSize:10, letterSpacing:4, color:C.ink3, marginBottom:48, display:"flex", alignItems:"center", gap:12 }}>
-          WHAT I DO <span style={{ width:60, height:1, background:C.border, display:"inline-block" }} />
-        </div>
-        <div className="offerings-grid" style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:2, background:C.border, border:`1px solid ${C.border}`, borderRadius:16, overflow:"hidden" }}>
-          {OFFERINGS.map((o,i) => (
-            <Reveal key={o.num} delay={i*0.1}>
-              <div className="offering-card" style={{ padding:"36px 32px", height:"100%" }}>
-                <div style={{ fontFamily:"'Instrument Serif',serif", fontSize:52, color:C.border, lineHeight:1, marginBottom:20 }}>{o.num}</div>
-                <div style={{ fontSize:26, marginBottom:14 }}>{o.icon}</div>
-                <h3 style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:20, marginBottom:12, letterSpacing:-0.5 }}>{o.title}</h3>
-                <p style={{ fontSize:13, lineHeight:1.7, color:C.ink2, marginBottom:20, fontWeight:300 }}>{o.desc}</p>
-                <div style={{ display:"flex", flexWrap:"wrap", gap:6 }}>
-                  {o.tags.map(t => <span key={t} style={{ fontSize:11, padding:"4px 10px", background:C.bg2, borderRadius:100, color:C.ink2 }}>{t}</span>)}
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+      <section className="apps" aria-label="More apps">
+       <article className="cp"><div className="v"><img src="/home/coachproof.jpg" alt="CoachProof app icon" /></div><h3>CoachProof</h3><p>Weight coaches do great work, then dig through LINE chats to prove it. This keeps every client’s measurements and before-and-after photos one tap away.</p><a href="https://coachproof.vercel.app">Join the iOS beta</a></article>
+       <article className="sa"><div className="v"><SantiWatch /></div><h3>Santi</h3><p>Being told to calm down never helped anyone. Your watch taps out a slower breath, then shows you your heart rate coming down.</p><a href="https://santi-theta.vercel.app">Coming to Apple Watch</a></article>
+       <article className="ei"><div className="v"><div className="score"><div><span>International Custard Pudding</span><b>132</b></div><div><span>G.Fitness</span><b>127</b></div></div></div><h3>EIS Chill Pai Nai</h3><p>A friendly basketball league still deserves real stats. Standings, box scores and player cards for all of season one, down to this final.</p><a href="https://eis-league.vercel.app">See season one</a></article>
+       <article className="re"><div className="v"><RecallCard /></div><h3>Recall</h3><p>You remember a word by almost forgetting it. Recall brings Thai and Spanish words back at that moment.</p><a href="https://playrecall.vercel.app">Play Recall</a></article>
       </section>
 
-      {/* PORTFOLIO */}
-      <section id="portfolio" className="section-pad" style={{ padding:"80px 48px", background:C.bg }}>
-        <div style={{ fontSize:10, letterSpacing:4, color:C.ink3, marginBottom:48, display:"flex", alignItems:"center", gap:12 }}>
-          RECENT WORK <span style={{ width:60, height:1, background:C.border, display:"inline-block" }} />
+      <section className="rooms" id="rooms">
+       <div className="top"><h2>Free events are easy to skip. Most people don’t skip ours.</h2><div><p>I lead Team1 Thailand, Avalanche’s builder community here. A sign-up costs nothing, so I care about who walks in.</p><p>That’s why we pick rooms worth leaving home for, and build the guest list by hand.</p></div></div>
+       <div className="bars" role="img" aria-label="2,000 people registered and 1,400 came, a 70 percent show-up rate. Most free events sit near half."><div className="a">2,000 signed up in six months</div><div className="b">1,400 came</div><small>Most free events stop near here</small></div>
+        <div className="reel" ref={reel} tabIndex={0} role="region" aria-label="Event photos" onKeyDown={onReelKey}>
+         {EVENTS.map(e => (
+          <figure key={e.title}><img src={e.photo} alt={e.alt} loading="lazy" /><figcaption><b>{e.title}</b>{e.text}</figcaption></figure>
+         ))}
         </div>
-        <div style={{ display:"flex", flexDirection:"column", gap:20, maxWidth:1200, margin:"0 auto" }}>
-          {WORK_ITEMS.map((item,i) => (
-            <Reveal key={item.title} delay={i*0.08}>
-              <a href={item.link} target="_blank" rel="noopener noreferrer" className="work-card" style={{ display:"block", borderRadius:14, overflow:"hidden", textDecoration:"none", color:"white", background:"#1A1612", border:"1px solid #2D2620" }}>
-                <div style={{ overflow:"hidden", background:"#0D0A08", padding:"16px 24px 0" }}>
-                  <img src={item.hero} alt={item.title} style={{ width:"100%", display:"block", borderRadius:"8px 8px 0 0" }} />
-                </div>
-                <div style={{ padding:"20px 28px 18px" }}>
-                  <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", marginBottom:10 }}>
-                    <div style={{ display:"flex", alignItems:"center", gap:10 }}>
-                      <span style={{ fontSize:10, padding:"3px 10px", borderRadius:100, fontWeight:700, background:`${item.tagColor}18`, color:item.tagColor, border:`1px solid ${item.tagColor}33` }}>{item.tag}</span>
-                      <h3 style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:18, letterSpacing:-0.5 }}>{item.title}</h3>
-                    </div>
-                    {item.appStore && (
-                      <div style={{ display:"flex", alignItems:"center", gap:8 }}>
-                        <span style={{ fontSize:9, color:"#8A7D72", fontWeight:600 }}>🍎 App Store</span>
-                        {item.tag.includes("ANDROID") && <span style={{ fontSize:9, color:"#8A7D72", fontWeight:600 }}>🤖 Play Store</span>}
-                      </div>
-                    )}
-                  </div>
-                  <p style={{ fontSize:13, color:"rgba(255,255,255,0.55)", lineHeight:1.6, marginBottom:14, fontWeight:300 }}>{item.desc}</p>
-                  <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
-                    <div style={{ display:"flex", alignItems:"center", gap:6, fontSize:11, color:"rgba(255,255,255,0.4)" }}>
-                      <span style={{ width:6, height:6, borderRadius:"50%", background:C.accent, display:"inline-block", animation:"blink 2s ease-in-out infinite" }} />
-                      {item.status}
-                    </div>
-                    <span style={{ fontSize:11, fontWeight:600, color:C.accent, display:"flex", alignItems:"center", gap:4 }}>
-                      View project <span>→</span>
-                    </span>
-                  </div>
-                </div>
-              </a>
-            </Reveal>
-          ))}
-        </div>
+       <div className="ctl"><div><button type="button" onClick={() => step(-1)} aria-label="Previous photo"><svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="3"><path d="M14 4l-7 7 7 7" /></svg></button><button type="button" onClick={() => step(1)} aria-label="Next photo"><svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="3"><path d="M8 4l7 7-7 7" /></svg></button></div><a href="https://luma.com/team1th">Come to the next one</a><a href="/mediakit">Sponsor an event</a></div>
       </section>
 
-      {/* COMMUNITY */}
-      <section className="section-pad" style={{ padding:"80px 48px", background:C.cream }}>
-        <div style={{ fontSize:10, letterSpacing:4, color:C.ink3, marginBottom:48, display:"flex", alignItems:"center", gap:12 }}>
-          COMMUNITY <span style={{ width:60, height:1, background:C.border, display:"inline-block" }} />
-        </div>
-        <div style={{ display:"flex", flexDirection:"column", gap:16 }}>
-          {COMMUNITY_ITEMS.map((item,i) => (
-            <Reveal key={item.title} delay={i*0.08}>
-              <CommunityCard item={item} />
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <section className="hm"><div><h2>Talent isn’t only in Bangkok.</h2><p>So I co-founded Hmong Cyber, in the hills of Phitsanulok. Over three seasons, 50+ volunteers taught coding, media, cooking and hospitality to more than 100 young people from Hmong communities.</p></div><img src="/home/hmong.jpg" alt="Five young men around a table with laptops, misty green mountains behind them" loading="lazy" /></section>
 
-      {/* COMING SOON */}
-      <section className="section-pad" style={{ padding:"80px 48px", background:C.bg }}>
-        <div style={{ fontSize:10, letterSpacing:4, color:C.ink3, marginBottom:48, display:"flex", alignItems:"center", gap:12 }}>
-          COMING SOON <span style={{ width:60, height:1, background:C.border, display:"inline-block" }} />
-        </div>
-        <Reveal>
-          <div style={{ background:C.ink, borderRadius:14, overflow:"hidden", padding:"48px 40px", display:"flex", alignItems:"center", gap:40, border:`1px solid #2D2620` }}>
-            <div style={{ width:100, height:100, borderRadius:"50%", background:"radial-gradient(circle at 38% 35%, #A8F0B8CC, #5BC98A66 50%, #7EE8A233)", boxShadow:"0 0 60px rgba(126,232,162,0.15)", flexShrink:0 }} />
-            <div style={{ flex:1 }}>
-              <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:10 }}>
-                <span style={{ fontSize:10, padding:"3px 10px", borderRadius:100, fontWeight:700, background:"rgba(126,232,162,0.12)", color:"#7EE8A2", border:"1px solid rgba(126,232,162,0.25)" }}>watchOS + iOS</span>
-                <h3 style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:24, letterSpacing:-0.5, color:"#E8F5EC" }}>Santi</h3>
-              </div>
-              <p style={{ fontSize:14, color:"rgba(255,255,255,0.55)", lineHeight:1.7, fontWeight:300, marginBottom:12 }}>
-                A nervous system coach on your wrist. Haptic-guided breathing, real-time heart rate proof, emotional check-ins mapped to planets. Apple Watch first — your body knows the way.
-              </p>
-              <div style={{ display:"flex", alignItems:"center", gap:16 }}>
-                <div style={{ display:"flex", alignItems:"center", gap:6, fontSize:11, color:"#8A7D72" }}>
-                  <span style={{ width:6, height:6, borderRadius:"50%", background:"#7EE8A2", display:"inline-block", animation:"blink 2s ease-in-out infinite" }} />
-                  Beta coming soon
-                </div>
-                <a href="https://santi-theta.vercel.app" target="_blank" rel="noopener noreferrer" style={{ color:"#7EE8A2", fontWeight:600, textDecoration:"none", fontSize:12 }}>View site →</a>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+      <section className="hire" id="hire"><img src="/home/sam.jpg" alt="Sam speaking into a microphone at a Team1 event" loading="lazy" /><div><h2>You talk to me, and I build it.</h2><dl>
+       <div><dt>Apps</dt><dd>iPhone, Apple Watch and Android. I ship my own to the same stores, so I know where the last mile hurts.</dd></div>
+       <div><dt>Websites</dt><dd>Sites, web apps and LINE bots for the Thai market, where your customers message before they buy.</dd></div>
+       <div><dt>Events</dt><dd>Workshops, launches and side events in Bangkok, from forty seats to two hundred.</dd></div></dl></div></section>
 
-          <div style={{ background:C.ink, borderRadius:14, overflow:"hidden", border:`1px solid #2D2620`, marginTop:20 }}>
-            <div style={{ padding:"32px 40px 20px", display:"flex", alignItems:"center", justifyContent:"space-between" }}>
-              <div style={{ display:"flex", alignItems:"center", gap:10 }}>
-                <span style={{ fontSize:10, padding:"3px 10px", borderRadius:100, fontWeight:700, background:"rgba(196,89,42,0.15)", color:"#C4592A", border:"1px solid rgba(196,89,42,0.3)" }}>WEB APP</span>
-                <h3 style={{ fontFamily:"'Syne',sans-serif", fontWeight:700, fontSize:24, letterSpacing:-0.5, color:"#F8F5EE" }}>Recall</h3>
-              </div>
-              <div style={{ display:"flex", alignItems:"center", gap:6, fontSize:11, color:"#8A7D72" }}>
-                <span style={{ width:6, height:6, borderRadius:"50%", background:"#C4592A", display:"inline-block" }} />
-                Live
-              </div>
-            </div>
-            <p style={{ padding:"0 40px 16px", fontSize:14, color:"rgba(255,255,255,0.55)", lineHeight:1.7, fontWeight:300 }}>
-              Spanish and Thai vocabulary trainer with spaced repetition. Type the translation, get instant feedback, repeat at the right intervals.
-            </p>
-            <div style={{ borderTop:"1px solid #2D2620", background:"#F8F5EE", borderRadius:"0 0 14px 14px", display:"flex", justifyContent:"center", padding:"24px 0", overscrollBehavior:"contain" }}>
-              <iframe
-                src="https://playrecall.vercel.app"
-                title="Recall — Spanish vocabulary trainer"
-                style={{ width:"100%", maxWidth:420, height:600, border:"1px solid #E0DBD2", borderRadius:12, boxShadow:"0 8px 32px rgba(0,0,0,0.08)" }}
-              />
-            </div>
-          </div>
-      </section>
-
-      {/* ABOUT */}
-      <section id="about" className="section-pad" style={{ padding:"80px 48px", background:C.ink, color:C.bg }}>
-        <div className="about-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:80, alignItems:"center" }}>
-          <div>
-            <div style={{ fontSize:10, letterSpacing:4, color:"#4A3F35", marginBottom:32, display:"flex", alignItems:"center", gap:12 }}>
-              ABOUT <span style={{ width:60, height:1, background:"#2D2620", display:"inline-block" }} />
-            </div>
-            <h2 style={{ fontFamily:"'Syne',sans-serif", fontWeight:800, fontSize:"clamp(32px,3.5vw,52px)", letterSpacing:-2, lineHeight:1.05, marginBottom:24 }}>
-              A builder<br />
-              <span style={{ fontFamily:"'Instrument Serif',serif", fontStyle:"italic", fontWeight:400, color:C.accent2 }}>who ships.</span>
-            </h2>
-            <p style={{ fontSize:15, lineHeight:1.8, color:"#8A7D72", marginBottom:20, fontWeight:300 }}>
-              I'm Sam — the person behind Shamwise Studios. I build apps, websites, and run Web3 events out of Bangkok. I don't have a big team or a fancy office. What I have is the ability to take an idea and make it real, fast.
-            </p>
-            <p style={{ fontSize:15, lineHeight:1.8, color:"#8A7D72", marginBottom:32, fontWeight:300 }}>
-              While building IronMap (now live on the App Store, Google Play and Solana dApp Store), CoachProof, and Santi, I realised I could help local businesses get the same quality of digital presence. So I started doing that too.
-            </p>
-            <div style={{ display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:20, padding:24, background:"#0D0A08", borderRadius:12, border:"1px solid #2D2620" }}>
-              {[["3","Apps in TestFlight"],["15","Events run"],["BKK","Based in Bangkok"]].map(([num,label]) => (
-                <div key={label}>
-                  <div style={{ fontFamily:"'Syne',sans-serif", fontWeight:900, fontSize:30, color:C.accent2, lineHeight:1, letterSpacing:-1, marginBottom:4 }}>{num}</div>
-                  <div style={{ fontSize:11, color:"#4A3F35", letterSpacing:0.5, lineHeight:1.4 }}>{label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <Reveal>
-            <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
-              {[
-                { icon:"📱", title:"I build things I'd actually use", body:"IronMap and CoachProof came from real problems I saw in the fitness world. That's the filter I apply to every project." },
-                { icon:"🇹🇭", title:"Deep in the Bangkok ecosystem", body:"LINE, local payment flows, Thai business culture — I build for the market, not against it." },
-                { icon:"⛓️", title:"Web3 projects welcome", body:"Running Avalanche events in Bangkok with Avalanche Team1 means I'm plugged into the regional crypto scene." },
-              ].map(card => (
-                <div key={card.title} style={{ background:"#0D0A08", border:"1px solid #2D2620", borderRadius:12, padding:"20px 22px", transition:"border-color 0.2s" }}
-                  onMouseEnter={e=>e.currentTarget.style.borderColor="#4A3F35"}
-                  onMouseLeave={e=>e.currentTarget.style.borderColor="#2D2620"}>
-                  <div style={{ fontSize:22, marginBottom:8 }}>{card.icon}</div>
-                  <div style={{ fontFamily:"'Syne',sans-serif", fontWeight:600, fontSize:14, marginBottom:6, color:C.bg2 }}>{card.title}</div>
-                  <div style={{ fontSize:13, color:"#4A3F35", lineHeight:1.6, fontWeight:300 }}>{card.body}</div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* CONTACT */}
-      <section id="contact" className="section-pad" style={{ padding:"80px 48px", background:C.bg, textAlign:"center" }}>
-        <div style={{ fontSize:10, letterSpacing:4, color:C.ink3, marginBottom:32, display:"flex", alignItems:"center", justifyContent:"center", gap:12 }}>
-          LET'S WORK <span style={{ width:60, height:1, background:C.border, display:"inline-block" }} />
-        </div>
-        <h2 style={{ fontFamily:"'Syne',sans-serif", fontWeight:800, fontSize:"clamp(36px,5vw,72px)", letterSpacing:-3, lineHeight:0.95, marginBottom:20 }}>
-          Got a project<br />
-          <span style={{ fontFamily:"'Instrument Serif',serif", fontStyle:"italic", fontWeight:400, color:C.accent }}>in mind?</span>
-        </h2>
-        <p style={{ fontSize:15, color:C.ink2, maxWidth:420, margin:"0 auto 36px", lineHeight:1.7, fontWeight:300 }}>
-          No long forms. Just send a message and we'll figure out if we're a good fit.
-        </p>
-        <div className="contact-btns" style={{ display:"flex", justifyContent:"center", gap:12, flexWrap:"wrap" }}>
-          {[
-            { label:"💬 LINE: shamfaad",   href:"https://line.me/ti/p/~shamfaad",       s:{ background:C.ink, color:C.bg } },
-            { label:"✉️ Email",            href:"mailto:shamwise8@gmail.com",            s:{ background:"transparent", border:`1px solid ${C.border}`, color:C.ink2 } },
-            { label:"✈️ Telegram",         href:"https://t.me/shamwise8",               s:{ background:"transparent", border:`1px solid ${C.border}`, color:C.ink2 } },
-            { label:"𝕏 @shamwise8",        href:"https://x.com/shamwise8",              s:{ background:"transparent", border:`1px solid ${C.border}`, color:C.ink2 } },
-          ].map(btn => (
-            <a key={btn.label} href={btn.href} target="_blank" rel="noopener noreferrer" style={{ display:"inline-flex", alignItems:"center", gap:8, padding:"14px 28px", borderRadius:100, fontSize:14, fontWeight:500, textDecoration:"none", transition:"all 0.2s", ...btn.s }}>{btn.label}</a>
-          ))}
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="section-pad" style={{ background:C.ink, padding:"24px 48px" }}>
-        <div className="footer-inner" style={{ display:"flex", alignItems:"center", justifyContent:"space-between" }}>
-        <span style={{ fontFamily:"'Syne',sans-serif", fontWeight:800, fontSize:15, color:C.bg2 }}>Shamwise Studios</span>
-        <span style={{ fontSize:12, color:"#2D2620" }}>© 2026 — All rights reserved</span>
-        <div className="footer-links" style={{ display:"flex", alignItems:"center", gap:16 }}>
-          <a href="https://x.com/shamwise8" target="_blank" rel="noopener noreferrer" style={{ fontSize:12, color:C.bg2, textDecoration:"none", transition:"color 0.2s" }}>𝕏 @shamwise8</a>
-          <a href="https://t.me/shamwise8" target="_blank" rel="noopener noreferrer" style={{ fontSize:12, color:C.bg2, textDecoration:"none", transition:"color 0.2s" }}>✈️ Telegram</a>
-          <span style={{ fontFamily:"'Instrument Serif',serif", fontStyle:"italic", fontSize:14, color:C.ink3 }}>Bangkok, Thailand</span>
-        </div>
-        </div>
-      </footer>
-    </div>
+      <section className="go" id="go"><div className="in"><div className="c"><h2>Where to?</h2><p>No long forms. Send a message and we’ll work out if it’s a good fit.</p><div className="row"><a className="btn y" href="https://t.me/shamwise8">Message me on Telegram</a></div>
+       <ul><li><a href="https://line.me/ti/p/~shamfaad">LINE: shamfaad</a></li><li><a href="mailto:shamwise8@gmail.com">shamwise8@gmail.com</a></li><li><a href="https://x.com/shamwise8">@shamwise8 on X</a></li></ul></div>
+      <svg viewBox="0 0 640 470" role="img" aria-label="A pink Bangkok taxi at night with a red sign in the window reading ว่าง, which means free">
+      <defs><linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#3b2350" /><stop offset="1" stopColor="#12071a" /></linearGradient><linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#ff77b3" /><stop offset="1" stopColor="#e83f88" /></linearGradient><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff3b8" stopOpacity=".55" /><stop offset="1" stopColor="#fff3b8" stopOpacity="0" /></linearGradient><clipPath id="ws"><path d="M196 92Q320 74 444 92Q470 138 486 192Q320 176 154 192Q170 138 196 92Z" /></clipPath></defs>
+      <ellipse cx="320" cy="424" rx="270" ry="24" fill="#0d0513" />
+      <path d="M92 392h84v24q0 14-14 14h-54q-16 0-16-16zM464 392h84v22q0 16-16 16h-54q-14 0-14-14z" fill="#0a0410" />
+      <path d="M118 196q-46-14-54 6-4 20 12 26l44 2zM522 196q46-14 54 6 4 20-12 26l-44 2z" fill="#d23379" />
+      <path d="M184 82Q320 58 456 82Q492 134 510 200L556 236Q578 256 578 300V386Q578 406 556 406H84Q62 406 62 386V300Q62 256 84 236L130 200Q148 134 184 82Z" fill="url(#bd)" />
+      <path d="M196 92Q320 74 444 92Q470 138 486 192Q320 176 154 192Q170 138 196 92Z" fill="url(#gl)" />
+      <g clipPath="url(#ws)"><path d="M380 60L300 210h54L440 60z" fill="#fff" opacity=".07" /><path d="M226 200v-34q0-20 20-20h26q20 0 20 20v34zM352 200v-34q0-20 20-20h26q20 0 20 20v34z" fill="#0c0412" /><path d="M320 78v22" stroke="#0c0412" strokeWidth="4" /><rect x="296" y="98" width="48" height="13" rx="5" fill="#0c0412" /></g>
+      <rect x="176" y="128" width="112" height="54" rx="7" fill="#170403" stroke="#4a1612" strokeWidth="3" /><text x="232" y="168" textAnchor="middle" fontFamily="Mitr,Noto Sans Thai,sans-serif" fontWeight="600" fontSize="36" fill="#ff4a33">ว่าง</text>
+      <path d="M94 240Q320 204 546 240" fill="none" stroke="#ffb0d3" strokeWidth="4" strokeLinecap="round" />
+      <path d="M196 226Q184 262 190 292M444 226Q456 262 450 292" fill="none" stroke="#c92f74" strokeWidth="3" strokeLinecap="round" />
+      <path d="M78 268Q132 262 184 296Q176 318 140 318Q92 316 78 300ZM562 268Q508 262 456 296Q464 318 500 318Q548 316 562 300Z" fill="#fffbe6" /><circle cx="118" cy="293" r="15" fill="#ffe27a" /><circle cx="522" cy="293" r="15" fill="#ffe27a" />
+      <path d="M200 298H440L428 330H212Z" fill="#2a0a1c" /><path d="M206 309H434M210 320H430" stroke="#8d7a86" strokeWidth="3" />
+      <path d="M62 346H578" stroke="#c92f74" strokeWidth="3" /><path d="M176 372H464L452 396H188Z" fill="#2a0a1c" />
+      <rect x="246" y="342" width="148" height="42" rx="4" fill="#ffd91a" stroke="#1c0714" strokeWidth="3" /><text x="320" y="371" textAnchor="middle" fontFamily="Mitr,sans-serif" fontWeight="600" fontSize="23" fill="#1c0714">sham 8888</text>
+      <circle cx="104" cy="368" r="10" fill="#fff3b8" /><circle cx="536" cy="368" r="10" fill="#fff3b8" />
+      <path d="M242 66L254 30Q256 24 262 24H378Q384 24 386 30L398 66Z" fill="#ffd91a" /><text x="320" y="55" textAnchor="middle" fontFamily="Mitr,sans-serif" fontWeight="600" fontSize="23" fill="#1c0714">TAXI-METER</text>
+      <path d="M84 318L-20 470H200L176 318ZM464 318L440 470H660L556 318Z" fill="url(#bm)" />
+      </svg></div></section>
+      </main>
+      <footer><span>Shamwise Studios, Bangkok</span><a href="/team1thailand">Team1 Thailand</a><a href="/mediakit">Media kit</a><a href="/links">All links</a></footer>
+    </>
   );
 }
