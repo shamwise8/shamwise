@@ -117,8 +117,8 @@ export default function Shamwise() {
       </section>
 
       <section className="rooms" id="rooms">
-       <div className="top"><h2>Free events are easy to skip. Most people don’t skip ours.</h2><div><p>I lead Team1 Thailand, Avalanche’s builder community here. A sign-up costs nothing, so I care about who walks in.</p><p>That’s why we pick rooms worth leaving home for, and build the guest list by hand.</p></div></div>
-       <div className="bars" role="img" aria-label="2,000 people registered and 1,400 came, a 70 percent show-up rate. Most free events sit near half."><div className="a">2,000 signed up in six months</div><div className="b">1,400 came</div><small>Most free events stop near here</small></div>
+       <div className="top"><h2>Rooms worth leaving home for.</h2><div><p>I lead Team1 Thailand, Avalanche’s builder community here. We ran 38 events in 2026. A sign-up costs nothing, so I care about who walks in.</p><p>So we choose each place carefully, and build the guest list by hand.</p></div></div>
+       <div className="bars" role="img" aria-label="In 2026, 3,759 people signed up, 2,700 were on the guest list and 2,069 came."><div className="a">3,759 signed up in 2026</div><div className="g">2,700 on the list</div><div className="b">2,069 came</div></div>
         <div className="reel" ref={reel} tabIndex={0} role="region" aria-label="Event photos" onKeyDown={onReelKey}>
          {EVENTS.map(e => (
           <figure key={e.title}><img src={e.photo} alt={e.alt} loading="lazy" /><figcaption><b>{e.title}</b>{e.text}</figcaption></figure>
