@@ -8,7 +8,7 @@ const PROBLEMS = [
 ];
 
 const EVENTS = [
-  { photo: "/home/money.jpg", alt: "Guests on a hotel lawn at night under string lights", title: "Money 20/20 side event", text: "April. 269 people signed up for a night on this lawn. Guests rated it 4.86 out of 5." },
+  { photo: "/home/money.jpg", alt: "Guests on a hotel lawn at night under string lights", title: "Money 20/20 side event", text: "April. A night on this lawn, with 269 people on the guest list. Guests rated it 4.86 out of 5." },
   { photo: "/home/halloween.jpg", alt: "A speaker on stage in front of a seated crowd under Halloween decorations", title: "Avalanche Halloween", text: "October, with Bitkub. Costumes, and an on-chain puzzle running through the night." },
   { photo: "/home/chula.jpg", alt: "Students at laptops watching a team present", title: "Hackathon at Chula", text: "September. One day to ship something, with builders from six universities." },
   { photo: "/home/seabw.jpg", alt: "Four speakers on a blue conference stage", title: "SEA Blockchain Week", text: "May. On the panel for Team1." },
