@@ -45,7 +45,8 @@ function lastLink(text) {
 }
 
 const segments = (t) => String(t || "")
-  .split(/\n\s*---\s*\n|\n[ \t]*\n[ \t]*\n+/).map((x) => x.trim()).filter(Boolean);
+  .split(/\n\s*---\s*\n|\n[ \t]*\n[ \t]*\n+/).map((x) => x.trim()).filter(Boolean)
+  .map((x) => x.replaceAll("\u200B", "")); // a post that is only media is held open by a zero-width space
 const URL_RE = /https?:\/\/\S+|(?:^|\s)(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/\S*)?/gi;
 function tweetLen(s) {
   let n = 0;
@@ -256,7 +257,7 @@ export default async function handler(req, res) {
       const mine = media.filter((m) => Math.min(m.seg ?? 0, segs.length - 1) === j).slice(0, 4);
       const cells = mine.map((m) => `<span class="cell">${m.type === "video"
         ? `<video src="${esc(m.url)}" muted playsinline controls></video>`
-        : `<img src="${esc(m.url)}" alt="" loading="lazy" />`}</span>`).join("");
+        : `<img src="${esc(m.url)}" alt="${esc(m.alt || "")}" loading="lazy" />`}</span>`).join("");
       const n = tweetLen(seg);
       return `<div class="tw">
         <div class="rail">${mark}${j < segs.length - 1 ? `<div class="line"></div>` : ""}</div>

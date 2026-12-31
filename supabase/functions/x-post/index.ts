@@ -41,19 +41,53 @@ async function freshToken(admin: any, acc: any) {
   return t.access_token;
 }
 
-async function uploadMedia(token: string, url: string, isVideo: boolean) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`could not read attachment (${res.status})`);
+const API = "https://api.x.com/2/media/upload";
+const CHUNK = 4 * 1024 * 1024;
+type Media = { url: string; type?: string; alt?: string; seg?: number };
+
+async function x(token: string, url: string, init: RequestInit = {}) {
+  const r = await fetch(url, { ...init, headers: { Authorization: `Bearer ${token}`, ...(init.headers ?? {}) } });
+  const raw = await r.text();
+  if (!r.ok) throw new Error(`X refused it (${r.status}): ${raw.slice(0, 200)}`);
+  return raw ? JSON.parse(raw) : {};
+}
+const asJson = (b: unknown): RequestInit => ({ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
+
+// Video and GIF go up in pieces and are then converted by X, which has to finish before they can be posted.
+async function uploadChunked(token: string, blob: Blob, type: string, category: string) {
+  const id = (await x(token, `${API}/initialize`, asJson({ media_type: type, total_bytes: blob.size, media_category: category })))?.data?.id;
+  if (!id) throw new Error("X did not accept the upload");
+  for (let i = 0; i * CHUNK < blob.size; i++) {
+    const fd = new FormData();
+    fd.append("segment_index", String(i));
+    fd.append("media", blob.slice(i * CHUNK, (i + 1) * CHUNK));
+    await x(token, `${API}/${id}/append`, { method: "POST", body: fd });
+  }
+  let info = (await x(token, `${API}/${id}/finalize`, { method: "POST" }))?.data?.processing_info;
+  const until = Date.now() + 90_000;
+  while (info && info.state !== "succeeded") {
+    if (info.state === "failed") throw new Error(info.error?.message ?? "X could not process this file");
+    if (Date.now() > until) throw new Error("X is still processing the video. Try again in a few minutes");
+    await new Promise((r) => setTimeout(r, Math.min(Math.max(info.check_after_secs ?? 2, 1), 10) * 1000));
+    info = (await x(token, `${API}?command=STATUS&media_id=${id}`))?.data?.processing_info;
+  }
+  return id as string;
+}
+
+async function uploadMedia(token: string, m: Media) {
+  const res = await fetch(m.url);
+  if (!res.ok) throw new Error(`could not read the file (${res.status})`);
   const blob = await res.blob();
+  const type = blob.type.split(";")[0];
+  if (m.type === "video") return uploadChunked(token, blob, type || "video/mp4", "tweet_video");
+  if (m.type === "gif" || type === "image/gif") return uploadChunked(token, blob, "image/gif", "tweet_gif");
   const fd = new FormData();
   fd.append("media", blob);
-  fd.append("media_category", isVideo ? "tweet_video" : "tweet_image");
-  const up = await fetch("https://api.x.com/2/media/upload", {
-    method: "POST", headers: { Authorization: `Bearer ${token}` }, body: fd,
-  });
-  if (!up.ok) throw new Error(`media upload failed (${up.status}): ${(await up.text()).slice(0, 200)}`);
-  const j = await up.json();
-  return j?.data?.id || j?.id || j?.media_id_string;
+  fd.append("media_category", "tweet_image");
+  const j = await x(token, API, { method: "POST", body: fd });
+  const id = j?.data?.id;
+  if (!id) throw new Error("X did not accept the image");
+  return id as string;
 }
 
 Deno.serve(async (req) => {
@@ -93,20 +127,36 @@ Deno.serve(async (req) => {
   if (segs.length > MAX_TWEETS) return json({ error: `Thread is ${segs.length} tweets — the cap is ${MAX_TWEETS}` }, 400);
 
   const token = await freshToken(admin, acc);
+  const bare = segs.map((s) => s.replaceAll("\u200B", "").trim()); // a post that is only media holds a zero-width space
   const media = Array.isArray(draft.media) ? draft.media : [];
+  const warnings: string[] = [];
+
+  // Upload everything before the first post goes out, so a bad file can never leave half a thread behind.
+  const uploaded: string[][] = [];
+  for (let i = 0; i < segs.length; i++) {
+    const mine: Media[] = media.filter((m: Media) => Math.min(m.seg ?? 0, segs.length - 1) === i).slice(0, 4);
+    if (!bare[i] && !mine.length) return json({ error: `Post ${i + 1} is empty`, posted: [] }, 400);
+    try {
+      uploaded.push(await Promise.all(mine.map(async (m) => {
+        const id = await uploadMedia(token, m);
+        if (m.alt && m.type !== "video") {
+          // a missing description is not worth stopping the post for, but say so
+          await x(token, "https://api.x.com/2/media/metadata", asJson({ id, metadata: { alt_text: { text: String(m.alt).slice(0, 1000) } } }))
+            .catch(() => warnings.push(`Alt text on post ${i + 1} was not saved. Add it on X.`));
+        }
+        return id;
+      })));
+    } catch (e) {
+      return json({ error: `Media on post ${i + 1}: ${(e as Error).message}`, posted: [] }, 502);
+    }
+  }
+
   const ids: string[] = [];
   let reply: string | null = null;
 
   for (let i = 0; i < segs.length; i++) {
-    const mine = media.filter((x: any) => Math.min(x.seg ?? 0, segs.length - 1) === i).slice(0, 4);
-    let mediaIds: string[] = [];
-    try {
-      for (const mm of mine) mediaIds.push(await uploadMedia(token, mm.url, mm.type === "video"));
-    } catch (e) {
-      return json({ error: `Tweet ${i + 1}: ${e.message}`, posted: ids }, 502);
-    }
-    const payload: Record<string, unknown> = { text: segs[i] };
-    if (mediaIds.length) payload.media = { media_ids: mediaIds };
+    const payload: Record<string, unknown> = bare[i] ? { text: bare[i] } : {};
+    if (uploaded[i].length) payload.media = { media_ids: uploaded[i] };
     if (reply) payload.reply = { in_reply_to_tweet_id: reply };
 
     const r = await fetch("https://api.x.com/2/tweets", {
@@ -117,7 +167,7 @@ Deno.serve(async (req) => {
     if (!r.ok) {
       const detail = (await r.text()).slice(0, 300);
       // partial threads happen; say exactly what did go out
-      return json({ error: `Tweet ${i + 1} rejected by X (${r.status}): ${detail}`, posted: ids }, 502);
+      return json({ error: `Post ${i + 1} was rejected by X (${r.status}): ${detail}`, posted: ids }, 502);
     }
     const id = (await r.json())?.data?.id;
     ids.push(id);
@@ -138,6 +188,6 @@ Deno.serve(async (req) => {
   return json({
     ok: true, tweet_ids: ids,
     url: `https://x.com/${acc.handle.replace("@", "")}/status/${ids[0]}`,
-    tweets: segs.length, with_links: withLinks, est_cost_usd: +cost.toFixed(4),
+    tweets: segs.length, with_links: withLinks, est_cost_usd: +cost.toFixed(4), warnings,
   });
 });
