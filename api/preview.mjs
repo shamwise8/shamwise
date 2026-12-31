@@ -45,7 +45,8 @@ function lastLink(text) {
 }
 
 const segments = (t) => String(t || "")
-  .split(/\n\s*---\s*\n|\n[ \t]*\n[ \t]*\n+/).map((x) => x.trim()).filter(Boolean);
+  .split(/\n\s*---\s*\n|\n[ \t]*\n[ \t]*\n+/).map((x) => x.trim()).filter(Boolean)
+  .map((x) => x.replaceAll("\u200B", "")); // a post that is only media is held open by a zero-width space
 const clip = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -219,7 +220,7 @@ export default async function handler(req, res) {
     const mine = media.filter((m) => Math.min(m.seg ?? 0, segs.length - 1) === i).slice(0, 4);
     const cells = mine.map((m) => `<span class="cell">${m.type === "video"
       ? `<video src="${esc(m.url)}" muted playsinline controls></video>`
-      : `<img src="${esc(m.url)}" alt="" loading="lazy" />`}</span>`).join("");
+      : `<img src="${esc(m.url)}" alt="${esc(m.alt || "")}" loading="lazy" />`}</span>`).join("");
     return `<div class="tw">
       <div class="rail">${mark}${i < segs.length - 1 ? `<div class="line"></div>` : ""}</div>
       <div class="main">

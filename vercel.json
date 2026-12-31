@@ -73,5 +73,20 @@
       "destination": "/agent4",
       "permanent": false
     }
+  ],
+  "headers": [
+    {
+      "source": "/postbox/sw.js",
+      "headers": [
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/postbox"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
   ]
 }

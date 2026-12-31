@@ -1,0 +1,22 @@
+{
+  "id": "/postbox",
+  "name": "Postbox",
+  "short_name": "Postbox",
+  "description": "Write posts with your team, get them approved, and publish.",
+  "start_url": "/postbox",
+  "scope": "/postbox",
+  "display": "standalone",
+  "background_color": "#0f0f10",
+  "theme_color": "#0f0f10",
+  "categories": ["productivity", "social"],
+  "icons": [
+    { "src": "/postbox/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/postbox/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/postbox/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [{ "name": "New post", "url": "/postbox?new=1", "icons": [{ "src": "/postbox/icons/icon-192.png", "sizes": "192x192" }] }],
+  "share_target": {
+    "action": "/postbox/share", "method": "POST", "enctype": "multipart/form-data",
+    "params": { "title": "title", "text": "text", "url": "url", "files": [{ "name": "media", "accept": ["image/*", "video/mp4", "video/quicktime"] }] }
+  }
+}
