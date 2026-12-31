@@ -8,7 +8,7 @@ const PROBLEMS = [
 ];
 
 const EVENTS = [
-  { photo: "/home/money.jpg", alt: "Guests on a hotel lawn at night under string lights", title: "Money 20/20 side event", text: "April. Over 370 people asked for a place on this lawn. Guests rated it 4.86 out of 5." },
+  { photo: "/home/money.jpg", alt: "Guests on a hotel lawn at night under string lights", title: "Money 20/20 side event", text: "April. A night on this lawn, with 269 people on the guest list. Guests rated it 4.86 out of 5." },
   { photo: "/home/halloween.jpg", alt: "A speaker on stage in front of a seated crowd under Halloween decorations", title: "Avalanche Halloween", text: "October, with Bitkub. Costumes, and an on-chain puzzle running through the night." },
   { photo: "/home/chula.jpg", alt: "Students at laptops watching a team present", title: "Hackathon at Chula", text: "September. One day to ship something, with builders from six universities." },
   { photo: "/home/seabw.jpg", alt: "Four speakers on a blue conference stage", title: "SEA Blockchain Week", text: "May. On the panel for Team1." },
@@ -117,8 +117,8 @@ export default function Shamwise() {
       </section>
 
       <section className="rooms" id="rooms">
-       <div className="top"><h2>Free events are easy to skip. Most people don’t skip ours.</h2><div><p>I lead Team1 Thailand, Avalanche’s builder community here. A sign-up costs nothing, so I care about who walks in.</p><p>That’s why we pick rooms worth leaving home for, and build the guest list by hand.</p></div></div>
-       <div className="bars" role="img" aria-label="2,000 people registered and 1,400 came, a 70 percent show-up rate. Most free events sit near half."><div className="a">2,000 signed up in six months</div><div className="b">1,400 came</div><small>Most free events stop near here</small></div>
+       <div className="top"><h2>Rooms worth leaving home for.</h2><div><p>I lead Team1 Thailand, Avalanche’s builder community here. We ran 38 events in 2026. A sign-up costs nothing, so I care about who walks in.</p><p>So we choose each place carefully, and build the guest list by hand.</p></div></div>
+       <div className="bars" role="img" aria-label="In 2026, 3,759 people signed up, 2,700 were on the guest list and 2,069 came."><div className="a">3,759 signed up in 2026</div><div className="g">2,700 on the list</div><div className="b">2,069 came</div></div>
         <div className="reel" ref={reel} tabIndex={0} role="region" aria-label="Event photos" onKeyDown={onReelKey}>
          {EVENTS.map(e => (
           <figure key={e.title}><img src={e.photo} alt={e.alt} loading="lazy" /><figcaption><b>{e.title}</b>{e.text}</figcaption></figure>
